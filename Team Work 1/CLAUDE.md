@@ -7,9 +7,11 @@ The assignment text is in `ASSIGNMENT.md` (verbatim). It is the authoritative so
 ## Team Work 1 rules
 - Every number we report comes from `TW1_evaluate.m`. Exploration: small N. Anything claimed (report, presentation, tables, figures): N = 1000 (see OPEN_QUESTIONS Q11).
 - Baseline agent is **`trained15`** from `trainedDDPG.mat` (NOT trained05/trained10).
+- Our agent is trained **from scratch** and compared with trained15; trained15 is the baseline to beat, not a starting point (professor, OPEN_QUESTIONS Q1).
+- Speed measurements (episodes/min) always start from the same MATLAB session state: a freshly started MATLAB session (OPEN_QUESTIONS Q8).
 - `TW1_evaluate.m` itself is never modified (assignment: "use it unmodified for every number you report"). A renamed copy may be used for exploration only, after team approval; no number from it is ever reported.
 - Original course files (`reinforcementlearning_course_files/`) MAY be modified when the work requires it (e.g. the velocity limit in `whrobot.slx`), but: ask first, prefer a renamed copy (the headline result must be measured on the unmodified model), and record the change in `PROJECT_LOG.md` (file, block, parameter, old/new value).
-- **Always evaluate with the ORIGINAL `rewardfun` on the path**: `TW1_evaluate` classifies success by the sign of the terminal reward, so a modified reward on the path can misclassify episodes.
+- **Working assumption (OPEN_QUESTIONS Q2, still open): train with any reward (renamed copy), but evaluate with the ORIGINAL `rewardfun` on the path**: `TW1_evaluate` classifies success by the sign of the terminal reward, so a modified reward on the path can misclassify episodes. Must be settled before the first evaluation of an agent trained with a modified reward (M2).
 
 ## Layout and tooling
 - `tw1_setup(milestone)`: call first in every script. Adds paths, sends Simulink build artefacts (generated code, accelerator mex, `slprj`) to `cache/` inside the project (machine-specific, regenerable, excluded from git) and creates `results/<milestone>/`.
@@ -34,7 +36,7 @@ The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB
 - rewardfun sign bug CONFIRMED by calling the real function: action [1;1] adds +0.02 (bonus). Other terms as expected (omega=2: -0.004, madeit +5, collided -2).
 - trained15: DDPG, gamma 0.99, minibatch 128, buffer 1e6, tau 1e-3, LR 5e-5 (actor and critic), OU noise std 0.3 (no decay). Actor 6-256-256-2 (tanh), 68k params; critic 134k params. Saturates actions (e.g. [-0.985; -1]).
 - trained15, N = 20, seed 0: 90 % success (2 crashes), 7.92 s. N = 200, seed 1: 99.0 %, 7.264 +/- 0.141 s, penalised 7.49 s. The N = 20 run was bad luck: a live example of why N = 20 is useless.
-- robotmodel.mat: `env` has NO ResetFcn (always the fixed start x0 = -3, y0 = 3, theta0 = 0.7). Its `agent` is a DIFFERENT trained DDPG with a custom 6-100-100-100-2 actor (21k params), same hyperparameters as trained15. N = 200, seed 1: 99.0 %, 6.511 +/- 0.146 s, penalised 6.75 s, i.e. about -10 % vs trained15. Not our agent: use only as a clue (architecture matters) and report it transparently.
+- robotmodel.mat: `env` has NO ResetFcn (always the fixed start x0 = -3, y0 = 3, theta0 = 0.7). Its `agent` is a DIFFERENT trained DDPG with a custom 6-100-100-100-2 actor (21k params), same hyperparameters as trained15. N = 200, seed 1: 99.0 %, 6.511 +/- 0.146 s, penalised 6.75 s, i.e. about -10 % vs trained15. Not our agent: reference only, not used unless the professor asks for it (OPEN_QUESTIONS Q5).
 - Reproducibility: rerunning with the same seeds gives episode-by-episode identical results.
 - Evaluation speed (accelerator, visualization ON): about 150-190 episodes/min at N = 200 but about 80 at N = 1000 on Roberto's machine; also about 83 at N = 200 right after a long run in the same MATLAB session. The speed varies with N or with the session state (OPEN_QUESTIONS Q8). The first run of a session is slower (accelerator compilation).
 

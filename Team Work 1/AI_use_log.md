@@ -8,7 +8,7 @@ Records AI contributions that shape the content of the work: explanations that c
 Not recorded: routine mechanics (copying or moving files, path fixes, folder listings, re-runs only to double-check, wording or typo edits) and infrastructure set-up, unless the AI made a substantive design choice.
 
 ## End-of-session routine
-1. Claude drafts one row per AI contribution of the session, including the verification and decision fields, plus the AI errors/incidents and the team decisions of the session.
+1. Claude drafts one row per AI contribution of the session, including its Annex 2 scope and the verification and decision fields, plus the AI errors/incidents and the team decisions of the session.
 2. Claude proposes a concrete way to verify each row.
 3. The team member verifies and tells Claude (in Spanish) what was checked, how, and what was decided, or "not verified".
 4. Claude writes the final text in English and shows it; it is written to this file only after the team member validates or modifies it.
@@ -16,8 +16,31 @@ Not recorded: routine mechanics (copying or moving files, path fixes, folder lis
 ## Organisation
 One `##` section per stage (F = familiarization, then M0 ... M6 = the assignment milestones, numbered as on ATENEA), sessions as `###` inside it, in date order. When a stage closes, add a short **stage summary** at the top of its section (the AI contributions worth mentioning in the declaration); after that the section is not edited. Reorganised and renumbered on 2026-11-20 (see `PROJECT_LOG.md`, M0).
 
-**Categories:** analysis · finding · code · execution · documentation · infrastructure.
 **Status:** verified · partially verified · not verified.
+
+## Annex 2 - UPC AI-use declaration (what this log must provide)
+Source: Annex 2 of the UPC "Marc d'actuació per a la integritat acadèmica en l'avaluació dels estudis de grau i màster" (2026-07-21). It is accepted through Atenea with the final delivery; work submitted without it is not evaluated. Form fields and where each one comes from:
+
+| Annex 2 field | Source in this log |
+|---|---|
+| Option A (no AI used) / Option B (AI used as allowed by the course) | Option B: the assignment allows AI ("The AI is part of the team") |
+| Tools used | Tools table below |
+| Scope of use (tick all that apply) | "Annex 2 scope" column: tick every value that appears in any row |
+| Detailed description of the process (how the AI results were validated and integrated) | Stage summaries, plus the "Human verification" and "Decision" columns |
+| Authorship commitment; responsibility; commitment to attend an authorship-verification interview | Accepted by each team member at submission (see the checklist below) |
+
+**Annex 2 scope values** (the form's checkboxes; original Catalan in brackets). A row can have several values, e.g. `TEXT + TRANS`.
+- `STRUCT`: structuring the work / brainstorming (Estructuració del treball / pluja d'idees).
+- `TEXT`: writing or improving the text (Redacció o millora de l'estil del text).
+- `CODE-GEN`: generating programming code (Generació del codi de programació).
+- `CODE-REV`: reviewing or correcting programming code (Revisió o correcció de codi de programació).
+- `TRANS`: translation or spelling and typography (Traducció o correcció ortogràfica i tipogràfica). Documents the AI writes in English from our Spanish instructions are `TEXT + TRANS`.
+- `OTHER: <what>` (Altres, especifiqueu): `OTHER: analysis` (of course files, results or statistics), `OTHER: simulation runs` (MATLAB runs executed by the AI), `OTHER: explanations` (concepts or procedures explained to us).
+
+**Before the final delivery**
+1. No row left "not verified" or "partially verified" without a stated reason.
+2. Both team members can explain every row (code, results and decisions): the professor may call either of us, together or separately, to an authorship-verification interview, and failing to explain the work means a 0.
+3. Fill Annex 2 on Atenea from this log: Option B, the tools, every scope value that appears in the log, and a description built from the stage summaries.
 
 ## Tools
 
@@ -35,16 +58,16 @@ One `##` section per stage (F = familiarization, then M0 ... M6 = the assignment
 ### 2026-11-19 - Session 1 (Roberto Moullec)
 Tools: Claude (desktop app, Claude Opus 5.5). Milestone: F (familiarization).
 
-| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
 |---|---|---|---|---|---|---|
-| S1-01 | analysis | Described the environment from the course files: geometry, dynamics, observations, actions, random start | CLAUDE.md "Environment facts" | Opened `whrobot.slx` (robot subsystem) and `randomstart`; compared with the description | - | verified |
-| S1-02 | finding | Found that the effort term of `rewardfun` has the wrong sign (`- ...` + `- 0.01*sum(a.^2)` = +0.01) | F log, section 2 | Read the two lines of `rewardfun`; ran the `1 - ... / - 2` test (result 3); checked F log section 2 | Document it in M2 with the test as evidence | verified |
-| S1-03 | finding | Found that `TW1_evaluate` classifies success by the sign of the terminal reward, computed by whatever `rewardfun` is on the path; edge case madeit + collided counts as success | OPEN_QUESTIONS Q2; rule in CLAUDE.md | Read `succeeded(completed) = ...` in `TW1_evaluate` and the reward function block of `whrobot.slx` | Always evaluate with the original `rewardfun`; notifying the professor still open (Q2) | verified |
-| S1-04 | analysis | Statistical reasoning: success-rate CI ~ +/-0.5 pp at N = 1000 (so the realistic route is lower time), CI of the difference ~ +/-0.09 s, penalised baseline ~ 7.40 s | CLAUDE.md, OPEN_QUESTIONS Q3 | Recomputed by hand (1.96 sqrt(p(1-p)/N), etc.) | CI criterion still open (Q3) | verified |
-| S1-05 | code | Wrote `F_familiarization_checks.m` (v1, v2), `tw1_setup.m`, `tw1_run_logged.m` | project root | Read the code; ran `tw1_setup("F")` in MATLAB | Adopted as project tooling | verified |
-| S1-06 | execution | Ran the F checks: trained15 N = 200 seed 1: 99.0 %, 7.264 +/- 0.141 s; reruns with the same seeds identical | results/F/ | Read `F_checks_log.txt`; re-ran one evaluation (about 70 s) and compared it with the log | - | verified |
-| S1-07 | finding | Found that `robotmodel.mat` holds a different trained agent (actor 6-100-100-100-2), about 10 % faster than trained15 (N = 200), and an env without ResetFcn | F log sections 4 and 6; OPEN_QUESTIONS Q5 | Read F log sections 4 and 6; ran `load robotmodel; env` in MATLAB (ResetFcn empty) | Use only as a clue; mentioning it still open (Q5) | verified |
-| S1-08 | documentation | Drafted CLAUDE.md, PROJECT_LOG.md, OPEN_QUESTIONS.md, AI_use_log.md | project root | Read all four | Approved after requested changes (names, severity, scope, work rules) | verified |
+| S1-01 | OTHER: analysis | Described the environment from the course files: geometry, dynamics, observations, actions, random start | CLAUDE.md "Environment facts" | Opened `whrobot.slx` (robot subsystem) and `randomstart`; compared with the description | - | verified |
+| S1-02 | CODE-REV | Found that the effort term of `rewardfun` has the wrong sign (`- ...` + `- 0.01*sum(a.^2)` = +0.01) | F log, section 2 | Read the two lines of `rewardfun`; ran the `1 - ... / - 2` test (result 3); checked F log section 2 | Document it in M2 with the test as evidence | verified |
+| S1-03 | CODE-REV | Found that `TW1_evaluate` classifies success by the sign of the terminal reward, computed by whatever `rewardfun` is on the path; edge case madeit + collided counts as success | OPEN_QUESTIONS Q2; rule in CLAUDE.md | Read `succeeded(completed) = ...` in `TW1_evaluate` and the reward function block of `whrobot.slx` | Always evaluate with the original `rewardfun`; notifying the professor still open (Q2) | verified |
+| S1-04 | OTHER: analysis | Statistical reasoning: success-rate CI ~ +/-0.5 pp at N = 1000 (so the realistic route is lower time), CI of the difference ~ +/-0.09 s, penalised baseline ~ 7.40 s | CLAUDE.md, OPEN_QUESTIONS Q3 | Recomputed by hand (1.96 sqrt(p(1-p)/N), etc.) | CI criterion still open (Q3) | verified |
+| S1-05 | CODE-GEN | Wrote `F_familiarization_checks.m` (v1, v2), `tw1_setup.m`, `tw1_run_logged.m` | project root | Read the code; ran `tw1_setup("F")` in MATLAB | Adopted as project tooling | verified |
+| S1-06 | OTHER: simulation runs | Ran the F checks: trained15 N = 200 seed 1: 99.0 %, 7.264 +/- 0.141 s; reruns with the same seeds identical | results/F/ | Read `F_checks_log.txt`; re-ran one evaluation (about 70 s) and compared it with the log | - | verified |
+| S1-07 | OTHER: analysis | Found that `robotmodel.mat` holds a different trained agent (actor 6-100-100-100-2), about 10 % faster than trained15 (N = 200), and an env without ResetFcn | F log sections 4 and 6; OPEN_QUESTIONS Q5 | Read F log sections 4 and 6; ran `load robotmodel; env` in MATLAB (ResetFcn empty) | Use only as a clue; mentioning it still open (Q5) | verified |
+| S1-08 | TEXT + TRANS | Drafted CLAUDE.md, PROJECT_LOG.md, OPEN_QUESTIONS.md, AI_use_log.md | project root | Read all four | Approved after requested changes (names, severity, scope, work rules) | verified |
 
 **AI errors / incidents**
 - Acted (folder access, file writes, simulations) without explaining first. Detected by Roberto; fixed with the "explain before acting / narrate while acting" rules.
@@ -66,9 +89,9 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: F (familiarization).
 Tools: Claude (version not recorded). Milestone: M0 (baseline; called "Hito 0" in Victor's notes).
 Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto Moullec with Claude. The verification column must be validated by Victor.
 
-| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
 |---|---|---|---|---|---|---|
-| V1-01 | analysis | Explained the steps to evaluate the baseline with `TW1_evaluate`, the use of the random seed, and how to interpret the results | Baseline run trained15, N = 1000, seed 0 (`results/M0/*_victor_R2024b.*`) | (pending: Victor) | - | not verified (pending Victor) |
+| V1-01 | OTHER: explanations | Explained the steps to evaluate the baseline with `TW1_evaluate`, the use of the random seed, and how to interpret the results | Baseline run trained15, N = 1000, seed 0 (`results/M0/*_victor_R2024b.*`) | (pending: Victor) | - | not verified (pending Victor) |
 
 **Team decisions this session (human)**
 - Baseline evaluated by Victor: trained15, N = 1000, seed 0 -> 98.9 %, 7.235 +/- 0.063 s, penalised 7.486 s (1496 s wall clock).
@@ -78,13 +101,13 @@ Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto 
 ### 2026-11-19/20 - Session 2 (Roberto Moullec)
 Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (baseline).
 
-| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
 |---|---|---|---|---|---|---|
-| S2-01 | code | Wrote `M0_baseline.m`: output split into [required by M0] and [added for rigour]; Wilson CIs of the outcome rates, normal and bootstrap CIs of the penalised mean, comparison with the professor's reference, exact reproduction check against Victor's run | `M0_baseline.m` | Read the script; checked the Wilson and bootstrap formulas | Adopted as the M0 script | verified |
-| S2-02 | execution | Ran M0 (trained15, N = 1000, seed 0): 98.9 % success, 7.235 +/- 0.063 s, penalised 7.486 s; identical to Victor's run | `results/M0/` | Read `M0_baseline_log.txt`; opened the figure | These are the baseline numbers for later comparisons | verified |
-| S2-03 | finding | Found that the evaluation speed depends on N (about 80 episodes/min at N = 1000 vs about 170 at N = 200), which corrected the comparison with Victor (about 2x slower, not 4-5x) | OPEN_QUESTIONS Q7, Q8 | Compared the wall-clock times in the M0 and F logs | Keep as open question Q8, to resolve in M1 | verified |
-| S2-04 | analysis | Identified readability problems in the `TW1_evaluate` figure (overlapping pie labels; histogram bins not aligned with the 0.25 s time grid) | OPEN_QUESTIONS Q9 | Opened `M0_baseline_figure.png` | Use only the `TW1_evaluate` figure for now (Q9) | verified |
-| S2-05 | documentation | Updated OPEN_QUESTIONS (working assumptions for M0, Q6-Q9), migrated Victor's notes to this log, added the M0 entries to PROJECT_LOG and the M0 results to CLAUDE.md | project root | Read the files | Approved | verified |
+| S2-01 | CODE-GEN | Wrote `M0_baseline.m`: output split into [required by M0] and [added for rigour]; Wilson CIs of the outcome rates, normal and bootstrap CIs of the penalised mean, comparison with the professor's reference, exact reproduction check against Victor's run | `M0_baseline.m` | Read the script; checked the Wilson and bootstrap formulas | Adopted as the M0 script | verified |
+| S2-02 | OTHER: simulation runs | Ran M0 (trained15, N = 1000, seed 0): 98.9 % success, 7.235 +/- 0.063 s, penalised 7.486 s; identical to Victor's run | `results/M0/` | Read `M0_baseline_log.txt`; opened the figure | These are the baseline numbers for later comparisons | verified |
+| S2-03 | OTHER: analysis | Found that the evaluation speed depends on N (about 80 episodes/min at N = 1000 vs about 170 at N = 200), which corrected the comparison with Victor (about 2x slower, not 4-5x) | OPEN_QUESTIONS Q7, Q8 | Compared the wall-clock times in the M0 and F logs | Keep as open question Q8, to resolve in M1 | verified |
+| S2-04 | OTHER: analysis | Identified readability problems in the `TW1_evaluate` figure (overlapping pie labels; histogram bins not aligned with the 0.25 s time grid) | OPEN_QUESTIONS Q9 | Opened `M0_baseline_figure.png` | Use only the `TW1_evaluate` figure for now (Q9) | verified |
+| S2-05 | TEXT + TRANS | Updated OPEN_QUESTIONS (working assumptions for M0, Q6-Q9), migrated Victor's notes to this log, added the M0 entries to PROJECT_LOG and the M0 results to CLAUDE.md | project root | Read the files | Approved | verified |
 
 **AI errors / incidents**
 - Misread "confirmo todo" and left the S1-06 verification incomplete. Detected by Roberto; corrected.

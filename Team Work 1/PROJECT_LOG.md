@@ -241,3 +241,18 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: the renamed files above, `tw1_setup.m`, `tw1_run_logged.m`, `README.md`, `CLAUDE.md` (root and Team Work 1), `ASSIGNMENT.md`, `OPEN_QUESTIONS.md`, `PROJECT_LOG.md`, `AI_use_log.md`.
 - Verification: no stale milestone reference left (search over all `.md` and `.m` files); both scripts re-run on Roberto's machine (R2025b) after the change, through `tw1_run_logged`. M0: log identical to the previous one except names, date and wall-clock time (732 s vs 747 s); `M0_baseline_results.mat` identical except `meta.date`; still identical episode by episode to Victor's run. F: the three reproducibility checks identical (trained15 N=20 seed 0 and N=200 seed 1; robotmodel agent N=200 seed 1); the other two `.mat` files and Victor's files unchanged. Observation: in this F run the evaluation speed at N = 200 was about 83 episodes/min, half the 172 measured on 2026-11-19, just after the N = 1000 M0 run in the same MATLAB session; added to Q8 as a second hypothesis.
 - Links: OPEN_QUESTIONS (milestone references in Q1, Q2, Q8, Q11; new observation in Q8).
+
+### 2026-11-20 - Answers to the open questions; AI-use log adapted to Annex 2
+- Type: decision
+- Author: Roberto Moullec with Claude.
+- Why: Roberto asked the professor the open questions on 2026-11-20.
+- What:
+  - Answered by the professor: Q1 (train our agent from scratch and compare it with trained15). Q2: the professor gave no specific rule ("do things that make sense"); it stays open, with the working assumption "train with any reward, evaluate with the original `rewardfun`", to be settled by M2.
+  - Team decisions (Roberto): Q5 (the `robotmodel.mat` agent is not used unless asked), Q8 (speed always measured from the same MATLAB session state: a freshly started session), Q9 (no extra figure for now). Q4 resolved: Annex 2 is in the UPC "Marc d'actuació per a la integritat acadèmica en l'avaluació" (2026-07-21), found by Roberto.
+  - Still waiting for the professor: Q3, Q10, Q11.
+  - `AI_use_log.md` adapted to Annex 2: the "Category" column replaced by "Annex 2 scope" (the form's checkboxes) and the 14 existing rows reclassified; new header section mapping each form field to the log, and a pre-delivery checklist (every row verified; both members able to explain every row, since the professor may call an authorship-verification interview).
+  - `OPEN_QUESTIONS.md`: new "Needed by" column (the point in the work where each question must be answered before going on) and a "Next blocking points" list, checked at the start of every milestone.
+  - New rules: `Team Work 1/CLAUDE.md` (train from scratch, Q1; working assumption on evaluation with the original reward, Q2; speed measured from a fresh MATLAB session, Q8); root `CLAUDE.md` ("keep it simple"; check blocking questions at the start of every milestone; full git workflow section, team decisions).
+- Files affected: `OPEN_QUESTIONS.md`, `AI_use_log.md`, `CLAUDE.md` (root and Team Work 1), `PROJECT_LOG.md`.
+- Verification: files read back after writing; no row of `AI_use_log.md` left with an old category.
+- Links: OPEN_QUESTIONS Q1-Q11.
