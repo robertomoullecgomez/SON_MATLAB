@@ -7,14 +7,18 @@ Records AI contributions that shape the content of the work: explanations that c
 
 Not recorded: routine mechanics (copying or moving files, path fixes, folder listings, re-runs only to double-check, wording or typo edits) and infrastructure set-up, unless the AI made a substantive design choice.
 
-## End-of-session routine
-1. Claude drafts one row per AI contribution of the session, including its Annex 2 scope and the verification and decision fields, plus the AI errors/incidents and the team decisions of the session.
+## How this log is kept (per milestone)
+**End of every work session:** Claude appends 2-3 plain draft notes to the current milestone's section, under "Session notes (draft)": date, team member, what the AI did. No table and no verification yet; the point is that nothing is lost between sessions or between team members.
+
+**End of every milestone (closing routine):**
+1. Claude turns the session notes into final rows, one per AI contribution, with all fields (Annex 2 scope, verification, decision), plus the AI errors/incidents and the team decisions of the milestone. The draft notes are then removed.
 2. Claude proposes a concrete way to verify each row.
 3. The team member verifies and tells Claude (in Spanish) what was checked, how, and what was decided, or "not verified".
 4. Claude writes the final text in English and shows it; it is written to this file only after the team member validates or modifies it.
+5. Claude adds the stage summary; the section is then closed.
 
 ## Organisation
-One `##` section per stage (F = familiarization, then M0 ... M6 = the assignment milestones, numbered as on ATENEA), sessions as `###` inside it, in date order. When a stage closes, add a short **stage summary** at the top of its section (the AI contributions worth mentioning in the declaration); after that the section is not edited. Reorganised and renumbered on 2026-11-20 (see `PROJECT_LOG.md`, M0).
+One `##` section per stage (F = familiarization, then M0 ... M6 = the assignment milestones, numbered as on ATENEA), sessions as `###` inside it, in date order (F and M0 were logged per session, before the per-milestone rule). When a stage closes, add a short **stage summary** at the top of its section (the AI contributions worth mentioning in the declaration); after that the section is not edited. Reorganised and renumbered on 2026-11-20 (see `PROJECT_LOG.md`, M0).
 
 **Status:** verified · partially verified · not verified.
 
@@ -85,6 +89,8 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: F (familiarization).
 
 ## M0 - Reproduce the baseline
 
+**Stage summary (closed 2026-11-20):** AI contributions in M0: explanation of the evaluation procedure (Victor, pending his verification); the M0 baseline script and run (identical to Victor's run); the evaluation-speed findings (Q7, Q8); the questions for the professor; the milestone renumbering and the log reorganisation; the adaptation of this log to Annex 2. Every row verified by Roberto except V1-01 (pending Victor).
+
 ### 2026-11-18 - Session V1 (Victor Gargallo)
 Tools: Claude (version not recorded). Milestone: M0 (baseline; called "Hito 0" in Victor's notes).
 Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto Moullec with Claude. The verification column must be validated by Victor.
@@ -119,3 +125,31 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (baseline).
 - Victor's run integrated as M0; his `registro.docx` is not kept in the project.
 - A single AI tool (Claude) for the whole project; GitHub Copilot is not used.
 - Only the `TW1_evaluate` figure for now (Q9); evaluation speed left for M1 (Q8).
+
+---
+
+### 2026-11-20 - Session 3 (Roberto Moullec)
+Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (baseline, closing work).
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| S3-01 | TEXT + OTHER: explanations | Drafted the questions for the professor, each with the source of the doubt; explained Q3 (which CI) and the two "better" criteria | Questions asked on 2026-11-20 | Used the questions with the professor; the explanations were enough to ask Q3 | Q1-Q5 and Q8-Q11 asked | verified |
+| S3-02 | OTHER: analysis | Found that the assignment PDF numbers the milestones 1-7 and the ATENEA page 0-6; checked word by word that the rest of the text is identical | `ASSIGNMENT.md` note | Compared the milestone lists in the PDF and on ATENEA | Follow ATENEA (0-6); familiarization stage = F | verified |
+| S3-03 | CODE-GEN + TEXT + TRANS | Renumbered the milestones in scripts, documents and logs (`git mv` of scripts and results) and reorganised `PROJECT_LOG` and this log by stage | Commit `6f2e454` | Opened `results/` and two logs; reviewed the diff of commit `6f2e454` | Adopted | verified |
+| S3-04 | CODE-REV + CODE-GEN | Found that `F_familiarization_checks.m` could not be re-run and fixed it (v3); re-ran F and M0 with identical results | `F_familiarization_checks.m` v3; `results/F`, `results/M0` | Read section 7 of `F_checks_log.txt` (three "identical: 1") and the "IDENTICAL" line of `M0_baseline_log.txt` | Adopted | verified |
+| S3-05 | OTHER: analysis | Observed that the evaluation speed halves at N = 200 right after a long run in the same MATLAB session (second hypothesis in Q8) | OPEN_QUESTIONS Q8 | Compared episodes/min in the new F log with the M0 log | Speed always measured from a fresh MATLAB session (Q8) | verified |
+| S3-06 | OTHER: analysis + TEXT + TRANS | Read the UPC Annex 2 and adapted this log to it (scope column, field mapping, pre-delivery checklist) | Header of this log | Compared the header with Annex 2 in the UPC document | Adopted; Q4 resolved | verified |
+| S3-07 | TEXT + TRANS | Updated `OPEN_QUESTIONS` (answers, "Needed by" column, next blocking points); wrote the git workflow section and the per-milestone log rule in `CLAUDE.md` | `OPEN_QUESTIONS.md`, `CLAUDE.md` | Read the `OPEN_QUESTIONS` table and the "Git workflow" section | Adopted | verified |
+
+**AI errors / incidents**
+- Claimed `ASSIGNMENT.md` was not verbatim (milestone numbering); wrong, the PDF itself numbers them 1-7. Detected by Claude when checking the PDF, before any change.
+- Recorded team decisions (Q4, Q5, Q8, Q9) as professor answers and marked Q2 as resolved. Detected by Roberto; corrected.
+- Applied "logs per milestone" as "write every session, tidy at the close". Detected by Roberto; replaced by the per-milestone rule (option B).
+- The first re-run of the F script failed and overwrote its log. Detected by Claude; restored from a backup copy, byte-identical.
+- Explained Q3 in terms of "our agent" without saying it does not exist yet. Clarified on Roberto's request.
+
+**Team decisions this session (human)**
+- Milestones numbered 0-6 as on ATENEA; familiarization stage = F.
+- Logs organised by stage; AI-use log kept per milestone (session notes, final rows at the close).
+- Keep it simple: use the tools the course provides.
+- Train our agent from scratch (professor, Q1); Q2 kept open with a working assumption; Q5, Q8, Q9 decided by the team.

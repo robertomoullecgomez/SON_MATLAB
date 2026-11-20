@@ -162,6 +162,8 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 
 ## M0 - Reproduce the baseline
 
+**Stage summary (closed 2026-11-20):** baseline reproduced (trained15, N = 1000, seed 0: 98.9 %, 7.235 +/- 0.063 s, penalised 7.486 s), identical on R2024b (Victor) and R2025b (Roberto). GitHub repository created. Milestones renumbered 0-6 (F = familiarization). Logs organised by stage; AI-use log kept per milestone and adapted to Annex 2; git workflow documented. Professor: train from scratch (Q1). Open questions carried over: Q6, Q7 (needed by M1), Q2 (M2), Q3, Q11 (M3), Q10 (M5).
+
 ### 2026-11-20 - Victor's M0 baseline integrated and reproduced
 - Type: decision
 - Author: Roberto Moullec with Claude (Victor's files reviewed and integrated; Victor not present).
@@ -256,3 +258,10 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `OPEN_QUESTIONS.md`, `AI_use_log.md`, `CLAUDE.md` (root and Team Work 1), `PROJECT_LOG.md`.
 - Verification: files read back after writing; no row of `AI_use_log.md` left with an old category.
 - Links: OPEN_QUESTIONS Q1-Q11.
+
+### 2026-11-20 - AI-use log kept per milestone
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: Roberto wants the logs updated per milestone, not per session (Claude had applied the earlier rule as "write every session, tidy at the close").
+- What: team decision (option B): at the end of every session Claude only appends 2-3 plain draft notes to the current milestone's section of `AI_use_log.md`; at the end of every milestone the notes become the final rows, which are verified and validated in one go, and the stage summary is added. Rules updated in the root `CLAUDE.md` and in the header of `AI_use_log.md`.
+- Files affected: `CLAUDE.md`, `AI_use_log.md`, `PROJECT_LOG.md`.
