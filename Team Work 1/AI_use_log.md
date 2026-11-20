@@ -1,0 +1,89 @@
+# AI-use log - SON Team Work 1
+
+Raw material for the mandatory UPC AI-use declaration (Annex 2). Both team members log here.
+
+## Scope
+Records AI contributions that shape the content of the work: explanations that changed our understanding, findings, code written, experiments run, documents drafted, strategy proposals. One row per contribution we would mention in the AI-use declaration or the presentation (typically 3-8 rows per session).
+
+Not recorded: routine mechanics (copying or moving files, path fixes, folder listings, re-runs only to double-check, wording or typo edits) and infrastructure set-up, unless the AI made a substantive design choice.
+
+## End-of-session routine
+1. Claude drafts one row per AI contribution of the session, including the verification and decision fields, plus the AI errors/incidents and the team decisions of the session.
+2. Claude proposes a concrete way to verify each row.
+3. The team member verifies and tells Claude (in Spanish) what was checked, how, and what was decided, or "not verified".
+4. Claude writes the final text in English and shows it; it is written to this file only after the team member validates or modifies it.
+
+**Categories:** analysis · finding · code · execution · documentation · infrastructure.
+**Status:** verified · partially verified · not verified.
+
+## Tools
+
+| Tool | Version / model | Used by | Period | Purpose |
+|---|---|---|---|---|
+| Claude (desktop app) | Claude Opus 5.5, app 2.37337.1 | Roberto Moullec | 2026-11-19 → | analysis, code, MATLAB execution, documentation |
+| Claude | version not recorded | Victor Gargallo | 2026-11-18 → | explanations (evaluation procedure, seed, interpretation of results) |
+
+---
+
+## 2026-11-19 - Session 1 (Roberto Moullec)
+Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (familiarization).
+
+| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| S1-01 | analysis | Described the environment from the course files: geometry, dynamics, observations, actions, random start | CLAUDE.md "Environment facts" | Opened `whrobot.slx` (robot subsystem) and `randomstart`; compared with the description | - | verified |
+| S1-02 | finding | Found that the effort term of `rewardfun` has the wrong sign (`- ...` + `- 0.01*sum(a.^2)` = +0.01) | M0 log, section 2 | Read the two lines of `rewardfun`; ran the `1 - ... / - 2` test (result 3); checked M0 log section 2 | Document it in M3 with the test as evidence | verified |
+| S1-03 | finding | Found that `TW1_evaluate` classifies success by the sign of the terminal reward, computed by whatever `rewardfun` is on the path; edge case madeit + collided counts as success | OPEN_QUESTIONS Q2; rule in CLAUDE.md | Read `succeeded(completed) = ...` in `TW1_evaluate` and the reward function block of `whrobot.slx` | Always evaluate with the original `rewardfun`; notifying the professor still open (Q2) | verified |
+| S1-04 | analysis | Statistical reasoning: success-rate CI ~ +/-0.5 pp at N = 1000 (so the realistic route is lower time), CI of the difference ~ +/-0.09 s, penalised baseline ~ 7.40 s | CLAUDE.md, OPEN_QUESTIONS Q3 | Recomputed by hand (1.96 sqrt(p(1-p)/N), etc.) | CI criterion still open (Q3) | verified |
+| S1-05 | code | Wrote `M0_familiarization_checks.m` (v1, v2), `tw1_setup.m`, `tw1_run_logged.m` | project root | Read the code; ran `tw1_setup("M0")` in MATLAB | Adopted as project tooling | verified |
+| S1-06 | execution | Ran the M0 checks: trained15 N = 200 seed 1: 99.0 %, 7.264 +/- 0.141 s; reruns with the same seeds identical | results/M0/ | Read `M0_checks_log.txt`; re-ran one evaluation (about 70 s) and compared it with the log | - | verified |
+| S1-07 | finding | Found that `robotmodel.mat` holds a different trained agent (actor 6-100-100-100-2), about 10 % faster than trained15 (N = 200), and an env without ResetFcn | M0 log sections 4 and 6; OPEN_QUESTIONS Q5 | Read M0 log sections 4 and 6; ran `load robotmodel; env` in MATLAB (ResetFcn empty) | Use only as a clue; mentioning it still open (Q5) | verified |
+| S1-08 | documentation | Drafted CLAUDE.md, PROJECT_LOG.md, OPEN_QUESTIONS.md, AI_use_log.md | project root | Read all four | Approved after requested changes (names, severity, scope, work rules) | verified |
+
+**AI errors / incidents**
+- Acted (folder access, file writes, simulations) without explaining first. Detected by Roberto; fixed with the "explain before acting / narrate while acting" rules.
+- Assumed `diary` would work through the MATLAB connection; the M0 log was empty. Detected by Claude (0-byte file); fixed with `tw1_run_logged` (evalc).
+- The file-copy tool wrote stale versions of 4 files. Detected by Claude (MATLAB kept running the old `tw1_setup`); all files re-copied and verified byte by byte; new verification rule.
+- Deleted `C:\SON_cache` while Simulink still pointed to it (no data lost, regenerable files). Detected by Claude; fixed by re-running `tw1_setup`.
+
+**Team decisions this session (human)**
+- Work rules: explain before acting, narrate while acting, end-of-session AI-log routine.
+- Cache inside the project (option B); project moved out of OneDrive and renamed `SON_MATLAB`.
+- GitHub repository for both team works, to be created by Roberto (date to be decided by the team).
+- Structure and scope of AI_use_log, PROJECT_LOG and OPEN_QUESTIONS.
+
+---
+
+## 2026-11-18 - Session V1 (Victor Gargallo)
+Tools: Claude (version not recorded). Milestone: M1 (baseline; called "Hito 0" in Victor's notes).
+Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto Moullec with Claude. The verification column must be validated by Victor.
+
+| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| V1-01 | analysis | Explained the steps to evaluate the baseline with `TW1_evaluate`, the use of the random seed, and how to interpret the results | Baseline run trained15, N = 1000, seed 0 (`results/M1/*_victor_R2024b.*`) | (pending: Victor) | - | not verified (pending Victor) |
+
+**Team decisions this session (human)**
+- Baseline evaluated by Victor: trained15, N = 1000, seed 0 -> 98.9 %, 7.235 +/- 0.063 s, penalised 7.486 s (1496 s wall clock).
+
+---
+
+## 2026-11-19/20 - Session 2 (Roberto Moullec)
+Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M1 (baseline).
+
+| ID | Category | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| S2-01 | code | Wrote `M1_baseline.m`: output split into [required by M1] and [added for rigour]; Wilson CIs of the outcome rates, normal and bootstrap CIs of the penalised mean, comparison with the professor's reference, exact reproduction check against Victor's run | `M1_baseline.m` | Read the script; checked the Wilson and bootstrap formulas | Adopted as the M1 script | verified |
+| S2-02 | execution | Ran M1 (trained15, N = 1000, seed 0): 98.9 % success, 7.235 +/- 0.063 s, penalised 7.486 s; identical to Victor's run | `results/M1/` | Read `M1_baseline_log.txt`; opened the figure | These are the baseline numbers for later comparisons | verified |
+| S2-03 | finding | Found that the evaluation speed depends on N (about 80 episodes/min at N = 1000 vs about 170 at N = 200), which corrected the comparison with Victor (about 2x slower, not 4-5x) | OPEN_QUESTIONS Q7, Q8 | Compared the wall-clock times in the M1 and M0 logs | Keep as open question Q8, to resolve in M2 | verified |
+| S2-04 | analysis | Identified readability problems in the `TW1_evaluate` figure (overlapping pie labels; histogram bins not aligned with the 0.25 s time grid) | OPEN_QUESTIONS Q9 | Opened `M1_baseline_figure.png` | Use only the `TW1_evaluate` figure for now (Q9) | verified |
+| S2-05 | documentation | Updated OPEN_QUESTIONS (working assumptions for M1, Q6-Q9), migrated Victor's notes to this log, added the M1 entries to PROJECT_LOG and the M1 results to CLAUDE.md | project root | Read the files | Approved | verified |
+
+**AI errors / incidents**
+- Misread "confirmo todo" and left the S1-06 verification incomplete. Detected by Roberto; corrected.
+- Claimed Victor's evaluation was 4-5x slower, comparing runs with different N. Detected by Claude after the M1 run; corrected to about 2x (Q7, Q8).
+- Presented some inferred items (comparison with the reference, script, success-rate CI, evaluation time) as M1 requirements. Detected by Roberto; outputs now separate [required by M1] from [added for rigour].
+
+**Team decisions this session (human)**
+- Seed 0 for M1, so that Victor's run can be reproduced exactly.
+- Victor's run integrated as M1; his `registro.docx` is not kept in the project.
+- A single AI tool (Claude) for the whole project; GitHub Copilot is not used.
+- Only the `TW1_evaluate` figure for now (Q9); evaluation speed left for M2 (Q8).

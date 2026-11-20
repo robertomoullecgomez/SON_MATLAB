@@ -1,0 +1,218 @@
+=== M0_familiarization_checks | started 2026-11-19 18:07:55 | MATLAB 25.2.0.2998904 (R2025b) ===
+
+=== 1. MATLAB version and toolboxes ===
+  MATLAB 25.2.0.2998904 (R2025b)
+  Simulink                         installed: 1
+  Reinforcement Learning Toolbox   installed: 1
+  Deep Learning Toolbox            installed: 1
+
+=== 2. rewardfun term checks ===
+  r(s0, a=0)                 = -0.0300   (expected 0.06 + 0.05 - 0.14 = -0.03)
+  effect of action [1;1]     = +0.0200   (-0.02 if penalty, +0.02 if bonus)
+  effect of omega = 2 rad/s  = -0.0040   (expected -0.004)
+  effect of madeit           = +5.0000   (expected +5)
+  effect of collided         = -2.0000   (expected -2)
+  -> CONFIRMED: larger actions INCREASE the reward (effort term acts as a bonus).
+
+=== 3. trainedDDPG.mat / trained15 ===
+  Name           Size            Bytes  Class                   Attributes
+
+  trained02      1x1                 8  rl.agent.rlDDPGAgent              
+  trained05      1x1                 8  rl.agent.rlDDPGAgent              
+  trained10      1x1                 8  rl.agent.rlDDPGAgent              
+  trained15      1x1                 8  rl.agent.rlDDPGAgent              
+
+  [trained15] class rl.agent.rlDDPGAgent
+  SampleTime 0.25 | DiscountFactor 0.99 | MiniBatchSize 128 | ExperienceBufferLength 1e+06 | TargetSmoothFactor 0.001
+  LearnRate actor 5e-05 | critic 5e-05
+  Exploration noise options:
+  <a href="matlab:helpPopup('rl.option.OrnsteinUhlenbeckActionNoise')" style="font-weight:bold">OrnsteinUhlenbeckActionNoise</a> with properties:
+
+                 InitialAction: 0
+                          Mean: 0
+        MeanAttractionConstant: 0.1500
+    StandardDeviationDecayRate: 0
+             StandardDeviation: 0.3000
+          StandardDeviationMin: 0
+
+  Actor network:
+  7×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'input_1'       Feature Input     6 features
+     2   'fc_1'          Fully Connected   256 fully connected layer
+     3   'relu_body'     ReLU              ReLU
+     4   'fc_body'       Fully Connected   256 fully connected layer
+     5   'body_output'   ReLU              ReLU
+     6   'output'        Fully Connected   2 fully connected layer
+     7   'tanh'          Tanh              Hyperbolic tangent
+  Critic network:
+  9×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'concat'        Concatenation     Concatenation of 2 inputs along dimension 1
+     2   'relu_body'     ReLU              ReLU
+     3   'fc_body'       Fully Connected   256 fully connected layer
+     4   'body_output'   ReLU              ReLU
+     5   'input_1'       Feature Input     6 features
+     6   'fc_1'          Fully Connected   256 fully connected layer
+     7   'input_2'       Feature Input     2 features
+     8   'fc_2'          Fully Connected   256 fully connected layer
+     9   'output'        Fully Connected   1 fully connected layer
+  Learnable parameters: actor 68098 | critic 134145
+
+=== 4. robotmodel.mat ===
+  Name         Size            Bytes  Class                          Attributes
+
+  actInfo      1x1               542  rl.util.rlNumericSpec                    
+  agent        1x1                 8  rl.agent.rlDDPGAgent                     
+  env          1x1                 8  rl.env.SimulinkEnvWithAgent              
+  obsInfo      1x1               542  rl.util.rlNumericSpec                    
+
+  env:
+<a href=""matlab: help rl.env.SimulinkEnvWithAgent"">SimulinkEnvWithAgent</a> with properties:
+
+           Model : whrobot
+      AgentBlock : whrobot/controller
+        ResetFcn : []
+  UseFastRestart : on
+
+  env.ResetFcn is empty (fixed start position): 1
+  [robotmodel agent] class rl.agent.rlDDPGAgent
+  SampleTime 0.25 | DiscountFactor 0.99 | MiniBatchSize 128 | ExperienceBufferLength 1e+06 | TargetSmoothFactor 0.001
+  LearnRate actor 5e-05 | critic 5e-05
+  Exploration noise options:
+  <a href="matlab:helpPopup('rl.option.OrnsteinUhlenbeckActionNoise')" style="font-weight:bold">OrnsteinUhlenbeckActionNoise</a> with properties:
+
+                 InitialAction: 0
+                          Mean: 0
+        MeanAttractionConstant: 0.1500
+    StandardDeviationDecayRate: 0
+             StandardDeviation: 0.3000
+          StandardDeviationMin: 0
+
+  Actor network:
+  9×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'obs'     Feature Input     6 features
+     2   'fc1'     Fully Connected   100 fully connected layer
+     3   'relu1'   ReLU              ReLU
+     4   'fc2'     Fully Connected   100 fully connected layer
+     5   'relu2'   ReLU              ReLU
+     6   'fc3'     Fully Connected   100 fully connected layer
+     7   'relu3'   ReLU              ReLU
+     8   'act'     Fully Connected   2 fully connected layer
+     9   'scact'   Tanh              Hyperbolic tangent
+  Critic network:
+  11×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+
+     1   'obs'     Feature Input     6 features
+     2   'fc1'     Fully Connected   100 fully connected layer
+     3   'relu1'   ReLU              ReLU
+     4   'fc2'     Fully Connected   100 fully connected layer
+     5   'add'     Addition          Element-wise addition of 2 inputs
+     6   'relu2'   ReLU              ReLU
+     7   'fc3'     Fully Connected   100 fully connected layer
+     8   'relu3'   ReLU              ReLU
+     9   'value'   Fully Connected   1 fully connected layer
+    10   'act'     Feature Input     2 features
+    11   'fcact'   Fully Connected   100 fully connected layer
+  Learnable parameters: actor 21102 | critic 21301
+  actor weights identical to trained02: 0
+  actor weights identical to trained05: 0
+  actor weights identical to trained10: 0
+  actor weights identical to trained15: 0
+  action on sample obs [0.4 0.4 0 1 0 0]: trained15 [-0.985 -1] | robotmodel agent [-1 0.957]
+
+=== 5. whrobot.slx ===
+  SolverType       Variable-step
+  SolverName       VariableStepAuto
+  RelTol           1e-6
+  AbsTol           auto
+  MaxStep          auto
+  StopTime         30
+  SimulationMode   normal
+  Model workspace variables:
+    D        = 1.5
+    L        = 1.4
+    dt       = 0.25
+    h        = 1.8
+    m        = 2
+    theta0   = 0.7
+    v0       = 0.2
+    w        = 1.2
+    w0       = 0
+    x0       = -3
+    y0       = 3
+  Integrator blocks:
+    whrobot/robot/Integrator1    IC=v0      LimitOutput=on  Upper=5      Lower=-5     Wrap=off
+    whrobot/robot/Integrator2    IC=w0      LimitOutput=on  Upper=2*pi   Lower=-2*pi  Wrap=off
+    whrobot/robot/Integrator5    IC=x0      LimitOutput=off Upper=inf    Lower=-inf   Wrap=off
+    whrobot/robot/Integrator7    IC=theta0  LimitOutput=off Upper=pi/2   Lower=-inf   Wrap=on
+    whrobot/robot/Integrator9    IC=y0      LimitOutput=off Upper=inf    Lower=-inf   Wrap=off
+
+=== 6. Evaluations ===
+
+Evaluating "trained15 N=20 seed 0" over 20 simulations...
+--------------------------------------------------------
+ trained15 N=20 seed 0   (N = 20, 40 s wall clock)
+--------------------------------------------------------
+  Success               18     90.0 %
+  Crash                  2     10.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   7.917 s   (95% CI +/- 0.488)
+  Median / std        7.750 s / 1.057 s
+  Min / max            6.50 s / 10.00 s
+  Penalised mean     10.125 s   (failures counted as 30 s)
+--------------------------------------------------------
+
+Evaluating "trained15 N=200 seed 1" over 200 simulations...
+--------------------------------------------------------
+ trained15 N=200 seed 1   (N = 200, 70 s wall clock)
+--------------------------------------------------------
+  Success              198     99.0 %
+  Crash                  2      1.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   7.264 s   (95% CI +/- 0.141)
+  Median / std        7.250 s / 1.012 s
+  Min / max            4.25 s / 10.25 s
+  Penalised mean      7.491 s   (failures counted as 30 s)
+--------------------------------------------------------
+
+Evaluating "robotmodel agent N=20 seed 2" over 20 simulations...
+--------------------------------------------------------
+ robotmodel agent N=20 seed 2   (N = 20, 7 s wall clock)
+--------------------------------------------------------
+  Success               20    100.0 %
+  Crash                  0      0.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.300 s   (95% CI +/- 0.376)
+  Median / std        6.250 s / 0.857 s
+  Min / max            5.00 s / 8.25 s
+  Penalised mean      6.300 s   (failures counted as 30 s)
+--------------------------------------------------------
+
+Evaluating "robotmodel agent N=200 seed 1" over 200 simulations...
+--------------------------------------------------------
+ robotmodel agent N=200 seed 1   (N = 200, 62 s wall clock)
+--------------------------------------------------------
+  Success              198     99.0 %
+  Crash                  2      1.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.511 s   (95% CI +/- 0.146)
+  Median / std        6.500 s / 1.045 s
+  Min / max            4.50 s / 14.25 s
+  Penalised mean      6.746 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Visualization window opened during evaluation: 1
+  trained15 N=20 seed 0                29.8 episodes/min
+  trained15 N=200 seed 1              172.5 episodes/min
+  robotmodel agent N=20 seed 2        165.4 episodes/min
+  robotmodel agent N=200 seed 1       192.3 episodes/min
+
+=== 7. Reproducibility vs first session ===
+  trained15 N=20 seed 0              first: 7.9167 s (18 ok)  now: 7.9167 s (18 ok)  identical: 1
+  trained15 N=200 seed 1             first: 7.2639 s (198 ok)  now: 7.2639 s (198 ok)  identical: 1
+  robotmodel agent N=200 seed 1      first: 6.5114 s (198 ok)  now: 6.5114 s (198 ok)  identical: 1
+
+Results saved in C:\Users\rober\OneDrive\Escritorio\SON\Team Work 1\results\M0\M0_checks_results.mat
+
+=== finished | wall clock 213.2 s | status OK ===

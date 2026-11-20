@@ -1,0 +1,50 @@
+=== M1_baseline | started 2026-11-20 00:01:34 | MATLAB 25.2.0.2998904 (R2025b) ===
+
+Evaluating "baseline trained15 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ baseline trained15 (N=1000, seed 0)   (N = 1000, 747 s wall clock)
+--------------------------------------------------------
+  Success              989     98.9 %
+  Crash                 11      1.1 %
+  Timeout                0      0.0 %
+  Mean time to goal   7.235 s   (95% CI +/- 0.063)
+  Median / std        7.250 s / 1.017 s
+  Min / max            4.50 s / 10.00 s
+  Penalised mean      7.486 s   (failures counted as 30 s)
+--------------------------------------------------------
+
+=== [required by M1] ===
+  Success   989 / 1000 =  98.9 %
+  Crash      11 / 1000 =   1.1 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal (successes only): 7.235 s, 95 % CI +/- 0.063 s  [7.172, 7.299]
+  Histogram: see M1_baseline_figure.png / .fig
+
+=== [added for rigour] 95 % CIs of the outcome rates (Wilson) ===
+  Success   98.9 %   [98.04, 99.38] %
+  Crash      1.1 %   [ 0.62,  1.96] %
+  Timeout    0.0 %   [ 0.00,  0.38] %
+  (Wilson interval: correct near 0 % or 100 %, where the normal approximation fails.)
+
+=== [added for rigour] Penalised mean time (failures counted as 30 s) ===
+  Penalised mean: 7.486 s
+  95 % CI, normal approximation: +/- 0.160 s  [7.326, 7.646]
+  95 % CI, bootstrap (10000 resamples): [7.334, 7.651]
+  (Failures at 30 s make this distribution very skewed: the bootstrap CI is the reliable one.)
+
+=== [added for rigour] Comparison with the professor's reference ===
+  Success rate: ours 98.9 % vs ref 99.3 %  diff -0.40 pp, 95 % CI of the difference +/- 0.83 pp -> consistent
+  Mean time:    ours 7.235 s vs ref 7.24 s  diff -0.005 s, 95 % CI of the difference +/- 0.090 s -> consistent
+  (Assumption: the reference has the same standard deviation as ours. See OPEN_QUESTIONS Q3.)
+
+=== [added for rigour] Reproduction of Victor's run (R2024b, seed 0) ===
+  Victor: 989 / 11 / 0, 7.2353 s | ours: 989 / 11 / 0, 7.2353 s
+  Same counts: 1 | same episode times (all 989): 1 -> IDENTICAL
+
+=== Wall-clock time (information only) ===
+  This run: 747 s (80 episodes/min) | MATLAB 25.2.0.2998904 (R2025b) | PCWIN64
+  Victor's run: 1496 s (40 episodes/min)
+
+Saved: M1_baseline_results.mat, M1_baseline_figure.fig/.png in C:\Users\rober\SON_MATLAB\Team Work 1\results\M1
+
+=== finished | wall clock 823.4 s | status OK ===

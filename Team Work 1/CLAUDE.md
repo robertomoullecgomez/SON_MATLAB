@@ -1,0 +1,52 @@
+# SON - Team Work 1 (Reinforcement Learning, warehouse robot)
+
+General rules for both team works (working conventions, pair work, git, tooling): see the root `CLAUDE.md`. This file: Team Work 1 specifics.
+
+The assignment text is in `ASSIGNMENT.md` (verbatim). It is the authoritative source: read it, do not rely on summaries.
+
+## Team Work 1 rules
+- Every number we report comes from `TW1_evaluate.m`. Exploration: small N. Anything claimed (report, presentation, tables, figures): N = 1000 (see OPEN_QUESTIONS Q11).
+- Baseline agent is **`trained15`** from `trainedDDPG.mat` (NOT trained05/trained10).
+- `TW1_evaluate.m` itself is never modified (assignment: "use it unmodified for every number you report"). A renamed copy may be used for exploration only, after team approval; no number from it is ever reported.
+- Original course files (`reinforcementlearning_course_files/`) MAY be modified when the work requires it (e.g. the velocity limit in `whrobot.slx`), but: ask first, prefer a renamed copy (the headline result must be measured on the unmodified model), and record the change in `PROJECT_LOG.md` (file, block, parameter, old/new value).
+- **Always evaluate with the ORIGINAL `rewardfun` on the path**: `TW1_evaluate` classifies success by the sign of the terminal reward, so a modified reward on the path can misclassify episodes.
+
+## Layout and tooling
+- `tw1_setup(milestone)`: call first in every script. Adds paths, sends Simulink build artefacts (generated code, accelerator mex, `slprj`) to `cache/` inside the project (machine-specific, regenerable, excluded from git) and creates `results/<milestone>/`.
+- `tw1_run_logged(script, logFile)`: run every milestone script through it, so its full output is saved (it uses `evalc`).
+- `results/<milestone>/`: logs (`*_log.txt`), results (`.mat`) and figures. M1-M7 are the assignment milestones; M0 is our own familiarization stage.
+- Logs of this work: `AI_use_log.md`, `PROJECT_LOG.md`, `OPEN_QUESTIONS.md` (this folder).
+
+## Environment facts (read from the files)
+- Observation (6): `[x, y, sin(theta), cos(theta), v, omega]`. Actions (2) in [-1, 1]: translational force, torque.
+- Model workspace: D = 1.5, L = 1.4, h = 1.8 (robot length), w = 1.2 (width), m = 2, dt = 0.25.
+- Dynamics: no friction. dv/dt = F/m (max 0.5 m/s^2), domega/dt = 12 F_rot / (m (h^2 + w^2)) (max ~1.28 rad/s^2). Saturations: v in [-5, 5] (block `whrobot/robot/Integrator1`), omega in [-2pi, 2pi].
+- Shelves: collision if a corner has y < D and |x| > L, or y > 3D and |x| < L. Goal: centre y < -1.5 (exit through the 2.8 m corridor).
+- Start (`randomstart`): |x0| in [2.5, 6] (random side), y0 in [2.6, 6], theta0 uniform, v0 and w0 ~ N(0, 1/3^2).
+- Solver: VariableStepAuto, RelTol = 1e-6. Visualization block calls `plotRobot` (drawnow) every step.
+- Episode: max 30 s = 120 agent steps.
+
+## rewardfun (per step)
+`0.06 exp(-3y/10) + 0.05 exp(-8(x/10)^2) - 0.14 - 0.001 omega^2 + 0.01 sum(a.^2) + 5 madeit - 2 collided`
+The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB parses as **+0.01 sum(a.^2)** (bonus, not penalty). Confirmed in MATLAB (M0). To be documented in milestone 3.
+
+## Stage 0 results (2026-11-19, MATLAB R2025b; full log: results/M0/M0_checks_log.txt)
+- rewardfun sign bug CONFIRMED by calling the real function: action [1;1] adds +0.02 (bonus). Other terms as expected (omega=2: -0.004, madeit +5, collided -2).
+- trained15: DDPG, gamma 0.99, minibatch 128, buffer 1e6, tau 1e-3, LR 5e-5 (actor and critic), OU noise std 0.3 (no decay). Actor 6-256-256-2 (tanh), 68k params; critic 134k params. Saturates actions (e.g. [-0.985; -1]).
+- trained15, N = 20, seed 0: 90 % success (2 crashes), 7.92 s. N = 200, seed 1: 99.0 %, 7.264 +/- 0.141 s, penalised 7.49 s. The N = 20 run was bad luck: a live example of why N = 20 is useless.
+- robotmodel.mat: `env` has NO ResetFcn (always the fixed start x0 = -3, y0 = 3, theta0 = 0.7). Its `agent` is a DIFFERENT trained DDPG with a custom 6-100-100-100-2 actor (21k params), same hyperparameters as trained15. N = 200, seed 1: 99.0 %, 6.511 +/- 0.146 s, penalised 6.75 s, i.e. about -10 % vs trained15. Not our agent: use only as a clue (architecture matters) and report it transparently.
+- Reproducibility: rerunning with the same seeds gives episode-by-episode identical results.
+- Evaluation speed (accelerator, visualization ON): about 150-190 episodes/min at N = 200 but about 80 at N = 1000 on Roberto's machine; speed depends on N (OPEN_QUESTIONS Q8). The first run of a session is slower (accelerator compilation).
+
+## M1 results (2026-11-20; script `M1_baseline.m`; full log: results/M1/M1_baseline_log.txt)
+- Baseline trained15, `TW1_evaluate` unmodified, N = 1000, seed 0: success 98.9 % (Wilson 95 % CI [98.04, 99.38] %), crash 1.1 %, timeout 0.0 %; mean time to goal 7.235 +/- 0.063 s (std 1.017 s, median 7.25 s, min 4.50 s, max 10.00 s); penalised mean 7.486 s (bootstrap 95 % CI [7.334, 7.651] s).
+- Identical episode by episode on MATLAB R2024b (Victor, 2026-11-18) and R2025b (Roberto, 2026-11-20).
+- Consistent with the professor's reference (99.3 %, 7.24 s): differences -0.40 pp and -0.005 s, inside the 95 % CI of the difference (assumes the reference has our standard deviation, OPEN_QUESTIONS Q3).
+- These are the baseline numbers for every later comparison (same seed and N).
+- Figures: only the `TW1_evaluate` figure is used for now (OPEN_QUESTIONS Q9).
+
+## Known issues / open points
+- `trainDDPGrobot.mlx` indexes `simout(succeeded)` with a vector of the wrong length (fixed in `TW1_evaluate`). Do not reuse its numbers.
+- Edge case: madeit and collided in the same step gives reward ~ +3 > 0, counted as success.
+- "Better than the 95 % CI" is ambiguous; we use the stricter criterion: CI of the difference of means.
+- Success-rate CI at p = 99.3 %, N = 1000 is about +/-0.5 pp, so the realistic route is lower mean time.

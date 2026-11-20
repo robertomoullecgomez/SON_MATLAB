@@ -1,0 +1,15 @@
+# Simulink / MATLAB build artefacts (regenerable, machine-specific)
+cache/
+slprj/
+*.slxc
+*.mex*
+*.asv
+*.autosave
+*.slx.r20*
+*.bak
+
+# OS and Office temporary files
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

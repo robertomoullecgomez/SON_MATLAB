@@ -1,0 +1,218 @@
+# Project log - SON Team Work 1
+
+## Scope
+Records why the project is set up and run the way it is: folder structure and locations, repository and git conventions, shared helper code (`tw1_setup`, `tw1_run_logged`), ANY modification of an original course file, team decisions and conventions, and incidents that could affect files or results.
+
+Not recorded: experiment results (`results/` and the future experiments log), AI contributions as such (`AI_use_log.md`), open questions (`OPEN_QUESTIONS.md`), and small changes that the git history already explains.
+
+Rule of thumb: would the other team member need this to work correctly, or to understand why something is the way it is?
+
+## Rules
+- Append only, newest entry at the bottom. Never rewrite history: a correction is a new entry.
+- Every entry names its author (team member, and whether with Claude or by hand).
+
+## Entry template
+```
+## YYYY-MM-DD - Title
+- Type: infrastructure | decision | convention | incident
+- Author: <member> (with Claude / by hand)
+- Why:
+- What:
+- Files affected:
+- Verification:
+- Links: (OPEN_QUESTIONS IDs, results files, AI_use_log IDs)
+```
+
+---
+
+## 2026-11-19 - Simulink cache moved out of OneDrive
+- Type: infrastructure
+- Author: Roberto Moullec with Claude (desktop app + MATLAB MCP).
+- Why: the project folder is synced by OneDrive; Simulink build artefacts change on every
+  compilation and would be uploaded continuously during long training runs.
+- What: new helper `tw1_setup.m` sets Simulink CacheFolder and CodeGenFolder to
+  `C:\SON_cache` (outside OneDrive) and adds the project paths; every script calls it first.
+  The old `Team Work 1\cache\` (28 files, 381.5 KB, regenerable) was deleted with `rmdir`.
+- Files affected: `tw1_setup.m` (new), `cache/` (deleted).
+- Verification: `Simulink.fileGenControl('getConfig')` reports C:\SON_cache; the old folder
+  no longer exists; the M0 rerun compiled the model into the new cache without errors.
+- Links: superseded by "Cache moved back inside the project (option B)".
+
+## 2026-11-19 - Output logging without diary
+- Type: infrastructure
+- Author: Roberto Moullec with Claude.
+- Why: `diary` writes nothing when MATLAB is driven through the MCP server (M0 log: 0 bytes).
+- What: `tw1_run_logged.m` runs a script inside `evalc` and writes its full output, with a
+  header and footer, to the log file. Test: 96 characters captured, 96 bytes written.
+- Files affected: `tw1_run_logged.m` (new).
+- Verification: the M0 v2 log (10 KB) contains every section.
+- Links: AI_use_log S1-05.
+
+## 2026-11-19 - M0 rerun (v2) and reproducibility
+- Type: infrastructure
+- Author: Roberto Moullec with Claude.
+- Why: the first M0 log was empty and some checks had been run ad hoc, outside the script.
+- What: M0 extended with the ad-hoc checks of the first session and rerun with the logger (213 s).
+- Files affected: `M0_familiarization_checks.m` (v2), `results/M0/M0_checks_log.txt`,
+  `results/M0/M0_checks_results.mat`.
+- Verification: same seed gives episode-by-episode identical results to the first session
+  (trained15 N=20 seed 0 and N=200 seed 1; robotmodel agent N=200 seed 1).
+- Links: AI_use_log S1-06.
+
+## 2026-11-19 - Pair-work adjustments
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: the project is done by two team members on two computers, each with Claude Code.
+- What:
+  - `tw1_setup.m`: cache folder is machine-specific: environment variable `SON_CACHE` if set,
+    otherwise `C:\SON_cache` (Windows) or `~/SON_cache` (macOS/Linux).
+  - `tw1_run_logged.m`: hyperlink filter fixed (`<a [^>]*>(.*?)</a>`), so logs are plain text.
+  - Test file `results\M0\evalc_test.txt` deleted.
+  - `AI_use_log.md` gained a "Team member" column; `CLAUDE.md` gained a pair-work section and
+    no longer contains machine-specific absolute paths.
+- Files affected: `tw1_setup.m`, `tw1_run_logged.m`, `AI_use_log.md`, `CLAUDE.md`,
+  `results/M0/evalc_test.txt` (deleted).
+- Verification: filter tested on both hyperlink formats found in the M0 log; `tw1_setup("M0")`
+  returns C:\SON_cache on Roberto's machine; Code Analyzer reports no issues.
+
+## 2026-11-19 - Cache moved back inside the project (option B)
+- Type: decision
+- Author: Roberto Moullec with Claude.
+- Why: team decision. With the project leaving OneDrive and going to git, the cache only needs
+  to stay out of the repository, which `.gitignore` does. Keeping it inside the project means
+  nothing is created outside the project folder on either computer.
+- What: `tw1_setup.m` now uses `<project>/cache/` (no `SON_CACHE` variable, no `C:\SON_cache`).
+  `C:\SON_cache` (28 regenerable files, 381 KB) deleted with `rmdir`. `cache/` must be listed
+  in `.gitignore` when the repository is created.
+  Incident: the first call ran the OLD `tw1_setup.m` (see next entry), so Simulink was briefly
+  pointed at the deleted folder and `C:\SON_cache` was re-created. Fixed by writing the correct
+  file and re-running `tw1_setup`; `C:\SON_cache` deleted again.
+- Files affected: `tw1_setup.m`, `C:\SON_cache` (deleted).
+- Verification: see "End-of-session verification" below.
+
+## 2026-11-19 - Incident: stale files written to the project folder
+- Type: incident
+- Author: Roberto Moullec with Claude.
+- Why (what happened): Claude's file-copy tool, when the same file was copied a second time,
+  wrote the FIRST version again. Found because MATLAB kept running the old `tw1_setup.m`.
+- What: all files re-copied under fresh names and compared byte by byte with the intended
+  version on disk. New rule (in `CLAUDE.md`): after writing any file, verify the on-disk
+  content; after changing a `.m` file, run `clear <name>; rehash` before calling it from MATLAB.
+- Files affected (device copy older than intended): `tw1_setup.m`, `tw1_run_logged.m`
+  (hyperlink fix missing), `CLAUDE.md` and `AI_use_log.md` (pre pair-work versions).
+  Not affected: `M0_familiarization_checks.m` (so the M0 v2 run used the correct script) and
+  `PROJECT_LOG.md`. The claude.ai project copy of `CLAUDE.md` was correct.
+- Verification: byte-by-byte comparison, see "End-of-session verification" below.
+
+## 2026-11-19 - Rule on original files clarified; open-questions file created
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- What:
+  - Original course files MAY be modified if the work requires it, but only with explicit team
+    approval, preferably on a renamed copy (the headline result must be measured on the
+    unmodified model), and every change is recorded here (file, block, parameter, old/new value).
+    `TW1_evaluate.m` is never modified (assignment rule).
+  - `OPEN_QUESTIONS.md` created: open questions with severity A (blocking / may affect the
+    grade), B (important), C (minor), owner and status.
+- Files affected: `CLAUDE.md`, `OPEN_QUESTIONS.md` (new).
+
+## 2026-11-19 - End-of-session verification
+- Type: infrastructure
+- Author: Roberto Moullec with Claude.
+- Verification: all 7 project files written this session (`CLAUDE.md`, `AI_use_log.md`,
+  `PROJECT_LOG.md`, `OPEN_QUESTIONS.md`, `tw1_setup.m`, `tw1_run_logged.m`,
+  `M0_familiarization_checks.m`) compared byte by byte with the intended versions: identical.
+  MATLAB: `tw1_setup("M0")` returns `<project>/cache`; Simulink CacheFolder points there;
+  `C:\SON_cache` no longer exists.
+
+## 2026-11-19 - Project moved out of OneDrive and renamed
+- Type: infrastructure
+- Author: Roberto Moullec (move and rename done by hand in Windows Explorer); verification by Claude.
+- Why: OneDrive and git must not manage the same folder (both sync and can overwrite each other);
+  GitHub will be the backup. The course PDFs and zip files are not project code, so they were left out.
+- What: `OneDrive\Escritorio\SON` moved to `C:\Users\rober\SON`, then renamed to
+  `C:\Users\rober\SON_MATLAB`, keeping only `Team Work 1/` (the course PDFs and zips stay elsewhere).
+  This folder will be the root of the GitHub repository (Team Work 1 and Team Work 2).
+  Machine-specific follow-up (Roberto): Claude desktop > Extensions > MATLAB > Initial Working
+  Folder set to the new path.
+- Files affected: whole project folder (location and name).
+- Verification: every file present with the same size and modification time as before the move;
+  the 7 project files identical byte by byte to the intended versions (checked after the move);
+  in MATLAB, `tw1_setup` and `rewardfun` resolve to the new location and Simulink's cache folder
+  is `<project>/cache`.
+
+## 2026-11-19 - Log conventions defined
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: decide what each log records, so the logs stay useful and short.
+- What: scope, rules and entry template of this file; structure and scope of `AI_use_log.md`
+  (tools table, one section per session, contributions table, AI errors/incidents, team
+  decisions). Claude drafts every AI-log field, including the verification, from what the team
+  member states; the team member validates or modifies it before it is written.
+- Files affected: `PROJECT_LOG.md`, `AI_use_log.md`, `CLAUDE.md`.
+
+## 2026-11-20 - Victor's M1 baseline integrated and reproduced
+- Type: decision
+- Author: Roberto Moullec with Claude (Victor's files reviewed and integrated; Victor not present).
+- Why: Victor had already run the baseline (his "Hito 0" = official milestone 1) on his own
+  machine; we keep his result, make it reproducible with a script, and check it.
+- What:
+  - Victor's result files copied unchanged (renamed only) to `results/M1/`:
+    `baseline_R.mat` -> `M1_baseline_trained15_N1000_seed0_victor_R2024b.mat` (variable `Rbase`),
+    `hito0_baseline_N1000.fig` -> `M1_baseline_trained15_N1000_seed0_victor_R2024b.fig`.
+  - Victor's `originales/` folder not copied: identical to the course files already in the project
+    (`TW1_evaluate.m` differs only in line endings; `trainDDPGrobot.mlx` only in saved outputs).
+  - Victor's `registro.docx` migrated to `AI_use_log.md` (session V1, pending Victor's validation);
+    the .docx itself is not kept in the project.
+  - New script `M1_baseline.m` (run through `tw1_run_logged`): output split into
+    [required by M1] and [added for rigour].
+  - `OPEN_QUESTIONS.md`: "working assumption for M1" added to every question; Q6 partially
+    resolved (Victor: Windows, MATLAB R2024b, Claude); Q7 added and corrected (evaluation speed).
+- Files affected: `M1_baseline.m` (new), `results/M1/` (new: Victor's two files,
+  `M1_baseline_log.txt`, `M1_baseline_results.mat`, `M1_baseline_figure.fig/.png`),
+  `OPEN_QUESTIONS.md`, `AI_use_log.md`.
+- Verification: copied files byte-identical to Victor's originals; Roberto's run (R2025b,
+  N = 1000, seed 0) gives the SAME counts and the same 989 episode times as Victor's (R2024b).
+- Links: results/M1/M1_baseline_log.txt; OPEN_QUESTIONS Q3, Q6, Q7; AI_use_log V1-01.
+
+## 2026-11-20 - Open questions Q8 and Q9 added
+- Type: decision
+- Author: Roberto Moullec with Claude.
+- What: Q7 split: Q7 keeps only Victor's slower evaluation; new Q8 (B) on why the evaluation
+  speed drops with N (to resolve in M2 with a fixed measurement protocol). New Q9 (C): whether a
+  clearer figure than the one from `TW1_evaluate` may be used. Team decision: for now, use only
+  the `TW1_evaluate` figure (no extra figure script).
+- Files affected: `OPEN_QUESTIONS.md`.
+
+## 2026-11-20 - Open question Q10 added
+- Type: decision
+- Author: Roberto Moullec with Claude.
+- What: new Q10 (A): which baseline value (ours 98.9 % or the professor's 99.3 %) defines the
+  "success rate no more than 1 point below the baseline" limit. Working assumption: the stricter
+  limit, success >= 98.3 %.
+- Files affected: `OPEN_QUESTIONS.md`.
+
+## 2026-11-20 - Repository files, CLAUDE.md split, verbatim assignment, Q11
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: prepare the GitHub repository (root = `SON_MATLAB/`, for both team works); keep general
+  rules in one place for both works; avoid relying on a summary of the assignment (a summary had
+  already blurred the "N = 1000 only for claims" rule).
+- What:
+  - Repository root files: `.gitignore` (Simulink cache and build artefacts, editor backups, OS
+    and Office temporary files), `.gitattributes` (`text=auto`; `.slx`, `.mlx`, `.mat`, `.fig`
+    and other binaries marked binary), `README.md` (contents, requirements, set-up on a new
+    computer, layout, working rules, course-material notice).
+  - `CLAUDE.md` split: general rules (working conventions, pair work, repository, tooling) in the
+    root `CLAUDE.md`; Team Work 1 specifics stay in `Team Work 1/CLAUDE.md`. Logs stay inside each
+    team work. All 62 lines of the old file checked: 48 kept verbatim, 14 intentionally reworded
+    or moved; the assignment summary was replaced by `ASSIGNMENT.md`.
+  - Rules made precise: `TW1_evaluate.m` itself is never modified, a renamed copy may be used
+    for exploration only (never for reported numbers); small N for exploration, N = 1000 for
+    anything claimed.
+  - `ASSIGNMENT.md`: the assignment PDF copied verbatim (checked word by word: 879/879 words).
+  - `OPEN_QUESTIONS.md`: Q11 (B) on whether every reported variant (e.g. the M4 sweep table)
+    needs N = 1000.
+- Files affected: `.gitignore`, `.gitattributes`, `README.md`, `CLAUDE.md` (root, new),
+  `Team Work 1/CLAUDE.md`, `Team Work 1/ASSIGNMENT.md` (new), `Team Work 1/OPEN_QUESTIONS.md`.
+- Verification: every written file compared byte by byte on disk.

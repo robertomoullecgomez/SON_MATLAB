@@ -1,0 +1,15 @@
+# Text files: line endings normalised by git
+* text=auto
+
+# MATLAB/Simulink and other binary files: never diff, never merge
+*.slx  binary
+*.mlx  binary
+*.mat  binary
+*.fig  binary
+*.mex* binary
+*.p    binary
+*.png  binary
+*.pdf  binary
+*.zip  binary
+*.docx binary
+*.pptx binary
