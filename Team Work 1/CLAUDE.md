@@ -16,6 +16,7 @@ The assignment text is in `ASSIGNMENT.md` (verbatim). It is the authoritative so
 ## Layout and tooling
 - `tw1_setup(milestone)`: call first in every script. Adds paths, sends Simulink build artefacts (generated code, accelerator mex, `slprj`) to `cache/` inside the project (machine-specific, regenerable, excluded from git) and creates `results/<milestone>/`.
 - `tw1_run_logged(script, logFile)`: run every milestone script through it, so its full output is saved (it uses `evalc`).
+- `scripts/`: milestone scripts (`M<k>_*.m`, `F_*.m`), one per milestone; `tw1_setup` and `tw1_run_logged` put it on the path. The helpers and `TW1_evaluate.m` stay in the project root.
 - `results/<milestone>/`: logs (`*_log.txt`), results (`.mat`) and figures. M0-M6 are the assignment milestones, numbered 0-6 as on ATENEA (the PDF numbers them 1-7, see `ASSIGNMENT.md`); F is our own familiarization stage (not a milestone).
 - Logs of this work: `AI_use_log.md`, `PROJECT_LOG.md`, `OPEN_QUESTIONS.md` (this folder).
 

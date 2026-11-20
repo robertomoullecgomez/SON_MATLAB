@@ -265,3 +265,15 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Why: Roberto wants the logs updated per milestone, not per session (Claude had applied the earlier rule as "write every session, tidy at the close").
 - What: team decision (option B): at the end of every session Claude only appends 2-3 plain draft notes to the current milestone's section of `AI_use_log.md`; at the end of every milestone the notes become the final rows, which are verified and validated in one go, and the stage summary is added. Rules updated in the root `CLAUDE.md` and in the header of `AI_use_log.md`.
 - Files affected: `CLAUDE.md`, `AI_use_log.md`, `PROJECT_LOG.md`.
+
+---
+
+## M1 - Make training affordable
+
+### 2026-11-20 - Milestone scripts moved to scripts/
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: one script per milestone (plus F) would fill the project root; Roberto proposed a scripts folder, like `results/`.
+- What: `F_familiarization_checks.m` and `M0_baseline.m` moved to `scripts/` with `git mv` (history follows the files). `tw1_setup.m` adds `scripts/` to the path; `tw1_run_logged.m` adds the project root and `scripts/` before looking for the script (a script run from `scripts/` must still find `tw1_setup`). The helpers and `TW1_evaluate.m` stay in the root. `README.md` and `Team Work 1/CLAUDE.md` updated. The commands to run the scripts do not change.
+- Files affected: `scripts/F_familiarization_checks.m`, `scripts/M0_baseline.m` (moved), `tw1_setup.m`, `tw1_run_logged.m`, `README.md`, `CLAUDE.md`, `PROJECT_LOG.md`.
+- Verification: in a fresh MATLAB session (no project folder on the path, current folder `Team Work 1/`), a temporary script in `scripts/` run through `tw1_run_logged` found `tw1_setup`, `TW1_evaluate`, `M0_baseline` and `F_familiarization_checks` while MATLAB was inside `scripts/`; temporary script and log deleted afterwards. Code Analyzer: no issues in `tw1_setup.m` and `tw1_run_logged.m`. No milestone script was re-run (their content did not change).

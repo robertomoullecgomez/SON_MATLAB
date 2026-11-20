@@ -30,7 +30,7 @@ Reinforcement Learning Toolbox and Deep Learning Toolbox.
 | `reinforcementlearning_course_files/` | Original course files (model, reward, agents) |
 | `TW1_evaluate.m` | Official evaluation harness (never modified) |
 | `tw1_setup.m`, `tw1_run_logged.m` | Shared helpers: setup, logged runs |
-| `M<k>_*.m` | One script per milestone; k = 0-6 as numbered on ATENEA (`ASSIGNMENT.md`). `F_*.m`: familiarization stage |
+| `scripts/` | Milestone scripts: `M<k>_*.m`, one per milestone, k = 0-6 as numbered on ATENEA (`ASSIGNMENT.md`); `F_*.m`: familiarization stage |
 | `results/M<k>/`, `results/F/` | Logs (`*_log.txt`), results (`.mat`), figures |
 | `CLAUDE.md` | Project rules and key facts (also read by Claude) |
 | `PROJECT_LOG.md` | Infrastructure changes, decisions, incidents |

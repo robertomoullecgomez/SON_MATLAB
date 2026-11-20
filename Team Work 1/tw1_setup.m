@@ -16,10 +16,11 @@ end
 
 P.root    = string(fileparts(mfilename("fullpath")));
 P.course  = fullfile(P.root, "reinforcementlearning_course_files");
+P.scripts = fullfile(P.root, "scripts");   % milestone scripts (M<k>_*.m, F_*.m)
 P.results = fullfile(P.root, "results", milestone);
 P.cache   = fullfile(P.root, "cache");
 
-addpath(P.root, P.course);
+addpath(P.root, P.course, P.scripts);
 if ~isfolder(P.results), mkdir(P.results); end
 if ~isfolder(P.cache),   mkdir(P.cache);   end
 Simulink.fileGenControl("set", "CacheFolder", P.cache, ...

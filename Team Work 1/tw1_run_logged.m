@@ -15,6 +15,9 @@ arguments
     logFile    (1,1) string
 end
 
+% milestone scripts live in scripts/ and call tw1_setup (project root): make both visible
+projRoot = fileparts(mfilename("fullpath"));
+addpath(projRoot, fullfile(projRoot, "scripts"));
 scriptPath = string(which(scriptName));
 if scriptPath == ""
     error("tw1_run_logged:notFound", "Script %s not found on the path.", scriptName);
