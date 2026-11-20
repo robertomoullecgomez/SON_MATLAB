@@ -11,7 +11,6 @@ Questions that block or condition decisions. Update the status when something ch
 - **M1** (training speed): Q6, Q7 (Victor's setup and speed), to decide who runs the long trainings.
 - **M2** (reward function: first training with a modified reward): Q2.
 - **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI).
-- **M5** (final comparison with the baseline): Q10.
 
 ## Summary
 
@@ -19,7 +18,7 @@ Questions that block or condition decisions. Update the status when something ch
 |---|---|---|---|---|---|---|
 | Q1 | A | Does "starting from trained15" require starting from its weights? | Team (ask professor) | resolved | Not relevant for M0: the baseline is trained15 by definition | - |
 | Q4 | A | Format of the UPC AI-use declaration (Annex 2) | Team | resolved | Keep logging in our own format (`AI_use_log.md`) | - |
-| Q10 | A | "Success rate no more than 1 point below the baseline": which baseline value, ours (98.9 %) or the professor's (99.3 %)? | Team (ask professor) | open | Use the stricter limit: success >= 98.3 % | M5: final comparison with the baseline |
+| Q10 | A | "Success rate no more than 1 point below the baseline": which baseline value, ours (98.9 %) or the professor's (99.3 %)? | Team | decided | Compare with our own measured baseline: success >= 97.9 % | - |
 | Q11 | B | Does every variant in a results table (e.g. the M3 sweep) need N = 1000? | Team (ask professor) | open | N = 1000 for everything shown in a table or figure of the report | M3: before planning the sweep's evaluation budget |
 | Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | asked | Train with any reward (renamed copy), evaluate with the original `rewardfun` | M2: first evaluation of an agent trained with a modified reward |
 | Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | open | Strict criterion: CI of the difference of means (used to compare with the professor's reference) | M3: first table comparing agents (at the latest M5) |
@@ -97,8 +96,8 @@ Questions that block or condition decisions. Update the status when something ch
 ### Q10 (A) - Which baseline value defines the "1 point below" limit?
 - **Context:** one of the two ways to be "better" is *"a lower mean time to goal, with a success rate no more than 1 point below the baseline"*. Our measured baseline (N = 1000, seed 0) is 98.9 %; the professor's reference is 99.3 %. The limit is therefore 97.9 % (ours) or 98.3 % (professor's). The same question applies to the mean time used as the reference (7.235 s vs 7.24 s), although there the difference is negligible.
 - **Impact:** defines when our final agent counts as better; an agent with, e.g., 98.0 % success would pass with one reading and fail with the other.
-- **Working assumption:** use the stricter limit, success >= 98.3 %, until the professor answers. Compare times against our own measured baseline (same protocol, same seed).
-- **Answer:** -
+- **Working assumption (until 2026-11-20):** use the stricter limit, success >= 98.3 %.
+- **Answer:** Team decision (Roberto, 2026-11-20), not an official answer from the professor: the baseline is our own measurement (trained15, `TW1_evaluate`, N = 1000, seed 0: 98.9 %, 7.235 s), because every comparison then uses the same protocol, seed and N. Success limit: >= 97.9 % (98.9 - 1). The report states this explicitly, noting that it is the less strict of the two readings.
 
 ### Q11 (B) - Does every reported variant need N = 1000?
 - **Context:** the assignment says *"Use a small number of simulations while you explore, but N = 1000 for anything you claim"*. Milestone 3 (M3) asks for a hyperparameter sweep with *"results in a table"*: if every variant in that table is a claim, each needs N = 1000 (about 13-25 min of evaluation per variant on our machines). The same applies to any number we mention, e.g. the `robotmodel.mat` agent (measured only with N = 200).
