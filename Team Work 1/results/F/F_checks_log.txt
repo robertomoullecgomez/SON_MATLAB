@@ -1,4 +1,4 @@
-=== M0_familiarization_checks | started 2026-11-19 18:07:55 | MATLAB 25.2.0.2998904 (R2025b) ===
+=== F_familiarization_checks | started 2026-11-20 11:27:23 | MATLAB 25.2.0.2998904 (R2025b) ===
 
 === 1. MATLAB version and toolboxes ===
   MATLAB 25.2.0.2998904 (R2025b)
@@ -26,7 +26,7 @@
   SampleTime 0.25 | DiscountFactor 0.99 | MiniBatchSize 128 | ExperienceBufferLength 1e+06 | TargetSmoothFactor 0.001
   LearnRate actor 5e-05 | critic 5e-05
   Exploration noise options:
-  <a href="matlab:helpPopup('rl.option.OrnsteinUhlenbeckActionNoise')" style="font-weight:bold">OrnsteinUhlenbeckActionNoise</a> with properties:
+  OrnsteinUhlenbeckActionNoise with properties:
 
                  InitialAction: 0
                           Mean: 0
@@ -36,7 +36,7 @@
           StandardDeviationMin: 0
 
   Actor network:
-  7×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+  7×1 Layer array with layers:
 
      1   'input_1'       Feature Input     6 features
      2   'fc_1'          Fully Connected   256 fully connected layer
@@ -46,7 +46,7 @@
      6   'output'        Fully Connected   2 fully connected layer
      7   'tanh'          Tanh              Hyperbolic tangent
   Critic network:
-  9×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+  9×1 Layer array with layers:
 
      1   'concat'        Concatenation     Concatenation of 2 inputs along dimension 1
      2   'relu_body'     ReLU              ReLU
@@ -68,7 +68,7 @@
   obsInfo      1x1               542  rl.util.rlNumericSpec                    
 
   env:
-<a href=""matlab: help rl.env.SimulinkEnvWithAgent"">SimulinkEnvWithAgent</a> with properties:
+SimulinkEnvWithAgent with properties:
 
            Model : whrobot
       AgentBlock : whrobot/controller
@@ -80,7 +80,7 @@
   SampleTime 0.25 | DiscountFactor 0.99 | MiniBatchSize 128 | ExperienceBufferLength 1e+06 | TargetSmoothFactor 0.001
   LearnRate actor 5e-05 | critic 5e-05
   Exploration noise options:
-  <a href="matlab:helpPopup('rl.option.OrnsteinUhlenbeckActionNoise')" style="font-weight:bold">OrnsteinUhlenbeckActionNoise</a> with properties:
+  OrnsteinUhlenbeckActionNoise with properties:
 
                  InitialAction: 0
                           Mean: 0
@@ -90,7 +90,7 @@
           StandardDeviationMin: 0
 
   Actor network:
-  9×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+  9×1 Layer array with layers:
 
      1   'obs'     Feature Input     6 features
      2   'fc1'     Fully Connected   100 fully connected layer
@@ -102,7 +102,7 @@
      8   'act'     Fully Connected   2 fully connected layer
      9   'scact'   Tanh              Hyperbolic tangent
   Critic network:
-  11×1 <a href="matlab:helpPopup('nnet.cnn.layer.Layer')" style="font-weight:bold">Layer</a> array with layers:
+  11×1 Layer array with layers:
 
      1   'obs'     Feature Input     6 features
      2   'fc1'     Fully Connected   100 fully connected layer
@@ -153,7 +153,7 @@
 
 Evaluating "trained15 N=20 seed 0" over 20 simulations...
 --------------------------------------------------------
- trained15 N=20 seed 0   (N = 20, 40 s wall clock)
+ trained15 N=20 seed 0   (N = 20, 47 s wall clock)
 --------------------------------------------------------
   Success               18     90.0 %
   Crash                  2     10.0 %
@@ -166,7 +166,7 @@ Evaluating "trained15 N=20 seed 0" over 20 simulations...
 
 Evaluating "trained15 N=200 seed 1" over 200 simulations...
 --------------------------------------------------------
- trained15 N=200 seed 1   (N = 200, 70 s wall clock)
+ trained15 N=200 seed 1   (N = 200, 145 s wall clock)
 --------------------------------------------------------
   Success              198     99.0 %
   Crash                  2      1.0 %
@@ -179,7 +179,7 @@ Evaluating "trained15 N=200 seed 1" over 200 simulations...
 
 Evaluating "robotmodel agent N=20 seed 2" over 20 simulations...
 --------------------------------------------------------
- robotmodel agent N=20 seed 2   (N = 20, 7 s wall clock)
+ robotmodel agent N=20 seed 2   (N = 20, 15 s wall clock)
 --------------------------------------------------------
   Success               20    100.0 %
   Crash                  0      0.0 %
@@ -192,7 +192,7 @@ Evaluating "robotmodel agent N=20 seed 2" over 20 simulations...
 
 Evaluating "robotmodel agent N=200 seed 1" over 200 simulations...
 --------------------------------------------------------
- robotmodel agent N=200 seed 1   (N = 200, 62 s wall clock)
+ robotmodel agent N=200 seed 1   (N = 200, 136 s wall clock)
 --------------------------------------------------------
   Success              198     99.0 %
   Crash                  2      1.0 %
@@ -203,16 +203,16 @@ Evaluating "robotmodel agent N=200 seed 1" over 200 simulations...
   Penalised mean      6.746 s   (failures counted as 30 s)
 --------------------------------------------------------
   Visualization window opened during evaluation: 1
-  trained15 N=20 seed 0                29.8 episodes/min
-  trained15 N=200 seed 1              172.5 episodes/min
-  robotmodel agent N=20 seed 2        165.4 episodes/min
-  robotmodel agent N=200 seed 1       192.3 episodes/min
+  trained15 N=20 seed 0                25.4 episodes/min
+  trained15 N=200 seed 1               82.6 episodes/min
+  robotmodel agent N=20 seed 2         80.7 episodes/min
+  robotmodel agent N=200 seed 1        88.4 episodes/min
 
-=== 7. Reproducibility vs first session ===
-  trained15 N=20 seed 0              first: 7.9167 s (18 ok)  now: 7.9167 s (18 ok)  identical: 1
-  trained15 N=200 seed 1             first: 7.2639 s (198 ok)  now: 7.2639 s (198 ok)  identical: 1
-  robotmodel agent N=200 seed 1      first: 6.5114 s (198 ok)  now: 6.5114 s (198 ok)  identical: 1
+=== 7. Reproducibility vs previous run ===
+  trained15 N=20 seed 0              previous: 7.9167 s (18 ok)  now: 7.9167 s (18 ok)  identical: 1
+  trained15 N=200 seed 1             previous: 7.2639 s (198 ok)  now: 7.2639 s (198 ok)  identical: 1
+  robotmodel agent N=200 seed 1      previous: 6.5114 s (198 ok)  now: 6.5114 s (198 ok)  identical: 1
 
-Results saved in C:\Users\rober\OneDrive\Escritorio\SON\Team Work 1\results\M0\M0_checks_results.mat
+Results saved in C:\Users\rober\SON_MATLAB\Team Work 1\results\F\F_checks_results.mat
 
-=== finished | wall clock 213.2 s | status OK ===
+=== finished | wall clock 397.3 s | status OK ===

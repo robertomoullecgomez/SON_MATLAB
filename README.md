@@ -6,7 +6,7 @@ Team: Roberto Moullec, Victor Gargallo.
 ## Contents
 | Folder | Work | Status |
 |---|---|---|
-| `Team Work 1/` | Warehouse robot (DDPG): develop an agent demonstrably better than MATLAB's `trained15` | M1 (baseline) done |
+| `Team Work 1/` | Warehouse robot (DDPG): develop an agent demonstrably better than MATLAB's `trained15` | M0 (baseline) done |
 | `Team Work 2/` | - | not started |
 
 ## Requirements
@@ -18,7 +18,7 @@ Reinforcement Learning Toolbox and Deep Learning Toolbox.
    `git clone https://github.com/robertomoullecgomez/SON_MATLAB.git`
 2. In MATLAB: `cd "SON_MATLAB/Team Work 1"`, then `P = tw1_setup("scratch")`
    (adds paths, sends Simulink build files to `cache/`, which git ignores).
-3. Optional check: `tw1_run_logged("M1_baseline", "results/M1/M1_baseline_log.txt")`
+3. Optional check: `tw1_run_logged("M0_baseline", "results/M0/M0_baseline_log.txt")`
    (about 15-25 min) must give exactly the numbers in the committed log. Re-running
    overwrites files in `results/`: if they are identical, discard them with `git restore`.
 4. Using Claude: set the MATLAB extension's Initial Working Folder to the repository root.
@@ -30,8 +30,8 @@ Reinforcement Learning Toolbox and Deep Learning Toolbox.
 | `reinforcementlearning_course_files/` | Original course files (model, reward, agents) |
 | `TW1_evaluate.m` | Official evaluation harness (never modified) |
 | `tw1_setup.m`, `tw1_run_logged.m` | Shared helpers: setup, logged runs |
-| `M<k>_*.m` | One script per milestone |
-| `results/M<k>/` | Logs (`*_log.txt`), results (`.mat`), figures |
+| `M<k>_*.m` | One script per milestone; k = 0-6 as numbered on ATENEA (`ASSIGNMENT.md`). `F_*.m`: familiarization stage |
+| `results/M<k>/`, `results/F/` | Logs (`*_log.txt`), results (`.mat`), figures |
 | `CLAUDE.md` | Project rules and key facts (also read by Claude) |
 | `PROJECT_LOG.md` | Infrastructure changes, decisions, incidents |
 | `AI_use_log.md` | AI contributions (for the mandatory AI-use declaration) |

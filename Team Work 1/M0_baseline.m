@@ -1,11 +1,12 @@
-%% M1_baseline.m
-% SON - Team Work 1 - Milestone 1: reproduce the baseline (trained15).
+%% M0_baseline.m
+% SON - Team Work 1 - Milestone 0: reproduce the baseline (trained15).
+% Renamed from M1_baseline.m on 2026-11-20 (milestones renumbered 0-6 as in ATENEA).
 %
 % Run through the logger so that the full output is saved:
-%   tw1_run_logged("M1_baseline", "results/M1/M1_baseline_log.txt")
+%   tw1_run_logged("M0_baseline", "results/M0/M0_baseline_log.txt")
 %
 % Output is split into:
-%   [required by M1]     what the assignment asks for milestone 1:
+%   [required by M0]     what the assignment asks for milestone 0:
 %                        the three outcome percentages, the mean time with its
 %                        95 % CI, and the histogram (trained15, unmodified
 %                        TW1_evaluate, N = 1000).
@@ -14,15 +15,15 @@
 %                        exact reproduction check against Victor's run
 %                        (R2024b, same seed).
 %
-% Writes only to results/M1/. Does not modify any course file.
+% Writes only to results/M0/. Does not modify any course file.
 
-P = tw1_setup("M1");
+P = tw1_setup("M0");
 
 N    = 1000;   % assignment: N = 1000 for anything reported
-seed = 0;      % same seed as Victor's run (results/M1/*_victor_R2024b.mat)
+seed = 0;      % same seed as Victor's run (results/M0/*_victor_R2024b.mat)
 z    = 1.96;   % 95 % two-sided
 REF  = struct("SuccessRate", 99.3, "MeanTime", 7.24, "N", 1000);  % assignment PDF
-victorFile = fullfile(P.results, "M1_baseline_trained15_N1000_seed0_victor_R2024b.mat");
+victorFile = fullfile(P.results, "M0_baseline_trained15_N1000_seed0_victor_R2024b.mat");
 
 %% Evaluation (TW1_evaluate, unmodified)
 S = load(fullfile(P.course, "trainedDDPG.mat"));
@@ -31,14 +32,14 @@ close all force
 R = TW1_evaluate(S.trained15, N, "Seed", seed, "Plot", true, "Label", label);
 figEval = findall(0, "Type", "figure", "Name", "TW1 evaluation - " + label);
 
-%% [required by M1] outcome percentages, mean time with 95 % CI, histogram
-fprintf("\n=== [required by M1] ===\n");
+%% [required by M0] outcome percentages, mean time with 95 % CI, histogram
+fprintf("\n=== [required by M0] ===\n");
 fprintf("  Success  %4d / %d = %5.1f %%\n", R.Nsuccess, N, 100*R.Nsuccess/N);
 fprintf("  Crash    %4d / %d = %5.1f %%\n", R.Ncrash,   N, 100*R.Ncrash/N);
 fprintf("  Timeout  %4d / %d = %5.1f %%\n", R.Ntimeout, N, 100*R.Ntimeout/N);
 fprintf("  Mean time to goal (successes only): %.3f s, 95 %% CI +/- %.3f s  [%.3f, %.3f]\n", ...
     R.MeanTime, R.CI95, R.MeanTime - R.CI95, R.MeanTime + R.CI95);
-fprintf("  Histogram: see M1_baseline_figure.png / .fig\n");
+fprintf("  Histogram: see M0_baseline_figure.png / .fig\n");
 
 %% [added for rigour] CIs of the outcome rates (Wilson score interval)
 fprintf("\n=== [added for rigour] 95 %% CIs of the outcome rates (Wilson) ===\n");
@@ -110,14 +111,14 @@ end
 
 %% Save
 if ~isempty(figEval)
-    savefig(figEval(1), fullfile(P.results, "M1_baseline_figure.fig"));
-    exportgraphics(figEval(1), fullfile(P.results, "M1_baseline_figure.png"), "Resolution", 200);
+    savefig(figEval(1), fullfile(P.results, "M0_baseline_figure.fig"));
+    exportgraphics(figEval(1), fullfile(P.results, "M0_baseline_figure.png"), "Resolution", 200);
 end
 meta = struct("date", string(datetime("now")), "matlab", version, "computer", computer, ...
     "N", N, "seed", seed, "reference", REF);
-save(fullfile(P.results, "M1_baseline_results.mat"), "R", "rates", "ciPenNormal", "ciPenBoot", ...
+save(fullfile(P.results, "M0_baseline_results.mat"), "R", "rates", "ciPenNormal", "ciPenBoot", ...
     "comparison", "reproduced", "meta");
-fprintf("\nSaved: M1_baseline_results.mat, M1_baseline_figure.fig/.png in %s\n", P.results);
+fprintf("\nSaved: M0_baseline_results.mat, M0_baseline_figure.fig/.png in %s\n", P.results);
 
 %% Local functions
 function [lo, hi] = wilsonCI(k, n, z)

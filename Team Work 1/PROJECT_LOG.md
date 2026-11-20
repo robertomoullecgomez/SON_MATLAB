@@ -8,12 +8,15 @@ Not recorded: experiment results (`results/` and the future experiments log), AI
 Rule of thumb: would the other team member need this to work correctly, or to understand why something is the way it is?
 
 ## Rules
-- Append only, newest entry at the bottom. Never rewrite history: a correction is a new entry.
+- Organised by stage: one `##` section per stage (F = familiarization, then M0 ... M6 = the assignment milestones, numbered as on ATENEA), entries as `###` inside it.
+- During a stage: append entries to its section, newest at the bottom. Never rewrite history: a correction is a new entry.
+- When a stage closes: review and tidy its section once, and add a short **stage summary** at the top (what was done, key decisions, open questions carried over). After that, the section is not edited.
+- One-off exception (2026-11-20): the whole log was reorganised by stage and renumbered; see the last entry of M0.
 - Every entry names its author (team member, and whether with Claude or by hand).
 
 ## Entry template
 ```
-## YYYY-MM-DD - Title
+### YYYY-MM-DD - Title
 - Type: infrastructure | decision | convention | incident
 - Author: <member> (with Claude / by hand)
 - Why:
@@ -25,7 +28,11 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 
 ---
 
-## 2026-11-19 - Simulink cache moved out of OneDrive
+## F - Familiarization (not an official milestone)
+
+**Stage summary (closed 2026-11-20):** familiarization with the course files and set-up of the shared tooling, before the first official milestone. Environment, `rewardfun` and `trained15` documented in `CLAUDE.md` (stage F results); `F_familiarization_checks.m` written and run. Tooling: `tw1_setup` (paths, Simulink cache inside the project), `tw1_run_logged` (evalc-based logs). Project moved out of OneDrive to `C:\Users\rober\SON_MATLAB` (future repository root). Conventions: rules on original course files, verification of every file write, scope of the three logs. Open questions carried over: Q1-Q6 (`OPEN_QUESTIONS.md`).
+
+### 2026-11-19 - Simulink cache moved out of OneDrive
 - Type: infrastructure
 - Author: Roberto Moullec with Claude (desktop app + MATLAB MCP).
 - Why: the project folder is synced by OneDrive; Simulink build artefacts change on every
@@ -35,31 +42,31 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   The old `Team Work 1\cache\` (28 files, 381.5 KB, regenerable) was deleted with `rmdir`.
 - Files affected: `tw1_setup.m` (new), `cache/` (deleted).
 - Verification: `Simulink.fileGenControl('getConfig')` reports C:\SON_cache; the old folder
-  no longer exists; the M0 rerun compiled the model into the new cache without errors.
+  no longer exists; the F rerun compiled the model into the new cache without errors.
 - Links: superseded by "Cache moved back inside the project (option B)".
 
-## 2026-11-19 - Output logging without diary
+### 2026-11-19 - Output logging without diary
 - Type: infrastructure
 - Author: Roberto Moullec with Claude.
-- Why: `diary` writes nothing when MATLAB is driven through the MCP server (M0 log: 0 bytes).
+- Why: `diary` writes nothing when MATLAB is driven through the MCP server (F log: 0 bytes).
 - What: `tw1_run_logged.m` runs a script inside `evalc` and writes its full output, with a
   header and footer, to the log file. Test: 96 characters captured, 96 bytes written.
 - Files affected: `tw1_run_logged.m` (new).
-- Verification: the M0 v2 log (10 KB) contains every section.
+- Verification: the F v2 log (10 KB) contains every section.
 - Links: AI_use_log S1-05.
 
-## 2026-11-19 - M0 rerun (v2) and reproducibility
+### 2026-11-19 - F rerun (v2) and reproducibility
 - Type: infrastructure
 - Author: Roberto Moullec with Claude.
-- Why: the first M0 log was empty and some checks had been run ad hoc, outside the script.
-- What: M0 extended with the ad-hoc checks of the first session and rerun with the logger (213 s).
-- Files affected: `M0_familiarization_checks.m` (v2), `results/M0/M0_checks_log.txt`,
-  `results/M0/M0_checks_results.mat`.
+- Why: the first F log was empty and some checks had been run ad hoc, outside the script.
+- What: F extended with the ad-hoc checks of the first session and rerun with the logger (213 s).
+- Files affected: `F_familiarization_checks.m` (v2), `results/F/F_checks_log.txt`,
+  `results/F/F_checks_results.mat`.
 - Verification: same seed gives episode-by-episode identical results to the first session
   (trained15 N=20 seed 0 and N=200 seed 1; robotmodel agent N=200 seed 1).
 - Links: AI_use_log S1-06.
 
-## 2026-11-19 - Pair-work adjustments
+### 2026-11-19 - Pair-work adjustments
 - Type: convention
 - Author: Roberto Moullec with Claude.
 - Why: the project is done by two team members on two computers, each with Claude Code.
@@ -67,15 +74,15 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   - `tw1_setup.m`: cache folder is machine-specific: environment variable `SON_CACHE` if set,
     otherwise `C:\SON_cache` (Windows) or `~/SON_cache` (macOS/Linux).
   - `tw1_run_logged.m`: hyperlink filter fixed (`<a [^>]*>(.*?)</a>`), so logs are plain text.
-  - Test file `results\M0\evalc_test.txt` deleted.
+  - Test file `results\F\evalc_test.txt` deleted.
   - `AI_use_log.md` gained a "Team member" column; `CLAUDE.md` gained a pair-work section and
     no longer contains machine-specific absolute paths.
 - Files affected: `tw1_setup.m`, `tw1_run_logged.m`, `AI_use_log.md`, `CLAUDE.md`,
-  `results/M0/evalc_test.txt` (deleted).
-- Verification: filter tested on both hyperlink formats found in the M0 log; `tw1_setup("M0")`
+  `results/F/evalc_test.txt` (deleted).
+- Verification: filter tested on both hyperlink formats found in the F log; `tw1_setup("F")`
   returns C:\SON_cache on Roberto's machine; Code Analyzer reports no issues.
 
-## 2026-11-19 - Cache moved back inside the project (option B)
+### 2026-11-19 - Cache moved back inside the project (option B)
 - Type: decision
 - Author: Roberto Moullec with Claude.
 - Why: team decision. With the project leaving OneDrive and going to git, the cache only needs
@@ -90,7 +97,7 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `tw1_setup.m`, `C:\SON_cache` (deleted).
 - Verification: see "End-of-session verification" below.
 
-## 2026-11-19 - Incident: stale files written to the project folder
+### 2026-11-19 - Incident: stale files written to the project folder
 - Type: incident
 - Author: Roberto Moullec with Claude.
 - Why (what happened): Claude's file-copy tool, when the same file was copied a second time,
@@ -100,11 +107,11 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   content; after changing a `.m` file, run `clear <name>; rehash` before calling it from MATLAB.
 - Files affected (device copy older than intended): `tw1_setup.m`, `tw1_run_logged.m`
   (hyperlink fix missing), `CLAUDE.md` and `AI_use_log.md` (pre pair-work versions).
-  Not affected: `M0_familiarization_checks.m` (so the M0 v2 run used the correct script) and
+  Not affected: `F_familiarization_checks.m` (so the F v2 run used the correct script) and
   `PROJECT_LOG.md`. The claude.ai project copy of `CLAUDE.md` was correct.
 - Verification: byte-by-byte comparison, see "End-of-session verification" below.
 
-## 2026-11-19 - Rule on original files clarified; open-questions file created
+### 2026-11-19 - Rule on original files clarified; open-questions file created
 - Type: convention
 - Author: Roberto Moullec with Claude.
 - What:
@@ -116,16 +123,16 @@ Rule of thumb: would the other team member need this to work correctly, or to un
     grade), B (important), C (minor), owner and status.
 - Files affected: `CLAUDE.md`, `OPEN_QUESTIONS.md` (new).
 
-## 2026-11-19 - End-of-session verification
+### 2026-11-19 - End-of-session verification
 - Type: infrastructure
 - Author: Roberto Moullec with Claude.
 - Verification: all 7 project files written this session (`CLAUDE.md`, `AI_use_log.md`,
   `PROJECT_LOG.md`, `OPEN_QUESTIONS.md`, `tw1_setup.m`, `tw1_run_logged.m`,
-  `M0_familiarization_checks.m`) compared byte by byte with the intended versions: identical.
-  MATLAB: `tw1_setup("M0")` returns `<project>/cache`; Simulink CacheFolder points there;
+  `F_familiarization_checks.m`) compared byte by byte with the intended versions: identical.
+  MATLAB: `tw1_setup("F")` returns `<project>/cache`; Simulink CacheFolder points there;
   `C:\SON_cache` no longer exists.
 
-## 2026-11-19 - Project moved out of OneDrive and renamed
+### 2026-11-19 - Project moved out of OneDrive and renamed
 - Type: infrastructure
 - Author: Roberto Moullec (move and rename done by hand in Windows Explorer); verification by Claude.
 - Why: OneDrive and git must not manage the same folder (both sync and can overwrite each other);
@@ -141,7 +148,7 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   in MATLAB, `tw1_setup` and `rewardfun` resolve to the new location and Simulink's cache folder
   is `<project>/cache`.
 
-## 2026-11-19 - Log conventions defined
+### 2026-11-19 - Log conventions defined
 - Type: convention
 - Author: Roberto Moullec with Claude.
 - Why: decide what each log records, so the logs stay useful and short.
@@ -151,40 +158,44 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   member states; the team member validates or modifies it before it is written.
 - Files affected: `PROJECT_LOG.md`, `AI_use_log.md`, `CLAUDE.md`.
 
-## 2026-11-20 - Victor's M1 baseline integrated and reproduced
+---
+
+## M0 - Reproduce the baseline
+
+### 2026-11-20 - Victor's M0 baseline integrated and reproduced
 - Type: decision
 - Author: Roberto Moullec with Claude (Victor's files reviewed and integrated; Victor not present).
-- Why: Victor had already run the baseline (his "Hito 0" = official milestone 1) on his own
+- Why: Victor had already run the baseline (his "Hito 0" = official milestone 0, M0) on his own
   machine; we keep his result, make it reproducible with a script, and check it.
 - What:
-  - Victor's result files copied unchanged (renamed only) to `results/M1/`:
-    `baseline_R.mat` -> `M1_baseline_trained15_N1000_seed0_victor_R2024b.mat` (variable `Rbase`),
-    `hito0_baseline_N1000.fig` -> `M1_baseline_trained15_N1000_seed0_victor_R2024b.fig`.
+  - Victor's result files copied unchanged (renamed only) to `results/M0/`:
+    `baseline_R.mat` -> `M0_baseline_trained15_N1000_seed0_victor_R2024b.mat` (variable `Rbase`),
+    `hito0_baseline_N1000.fig` -> `M0_baseline_trained15_N1000_seed0_victor_R2024b.fig`.
   - Victor's `originales/` folder not copied: identical to the course files already in the project
     (`TW1_evaluate.m` differs only in line endings; `trainDDPGrobot.mlx` only in saved outputs).
   - Victor's `registro.docx` migrated to `AI_use_log.md` (session V1, pending Victor's validation);
     the .docx itself is not kept in the project.
-  - New script `M1_baseline.m` (run through `tw1_run_logged`): output split into
-    [required by M1] and [added for rigour].
-  - `OPEN_QUESTIONS.md`: "working assumption for M1" added to every question; Q6 partially
+  - New script `M0_baseline.m` (run through `tw1_run_logged`): output split into
+    [required by M0] and [added for rigour].
+  - `OPEN_QUESTIONS.md`: "working assumption for M0" added to every question; Q6 partially
     resolved (Victor: Windows, MATLAB R2024b, Claude); Q7 added and corrected (evaluation speed).
-- Files affected: `M1_baseline.m` (new), `results/M1/` (new: Victor's two files,
-  `M1_baseline_log.txt`, `M1_baseline_results.mat`, `M1_baseline_figure.fig/.png`),
+- Files affected: `M0_baseline.m` (new), `results/M0/` (new: Victor's two files,
+  `M0_baseline_log.txt`, `M0_baseline_results.mat`, `M0_baseline_figure.fig/.png`),
   `OPEN_QUESTIONS.md`, `AI_use_log.md`.
 - Verification: copied files byte-identical to Victor's originals; Roberto's run (R2025b,
   N = 1000, seed 0) gives the SAME counts and the same 989 episode times as Victor's (R2024b).
-- Links: results/M1/M1_baseline_log.txt; OPEN_QUESTIONS Q3, Q6, Q7; AI_use_log V1-01.
+- Links: results/M0/M0_baseline_log.txt; OPEN_QUESTIONS Q3, Q6, Q7; AI_use_log V1-01.
 
-## 2026-11-20 - Open questions Q8 and Q9 added
+### 2026-11-20 - Open questions Q8 and Q9 added
 - Type: decision
 - Author: Roberto Moullec with Claude.
 - What: Q7 split: Q7 keeps only Victor's slower evaluation; new Q8 (B) on why the evaluation
-  speed drops with N (to resolve in M2 with a fixed measurement protocol). New Q9 (C): whether a
+  speed drops with N (to resolve in M1 with a fixed measurement protocol). New Q9 (C): whether a
   clearer figure than the one from `TW1_evaluate` may be used. Team decision: for now, use only
   the `TW1_evaluate` figure (no extra figure script).
 - Files affected: `OPEN_QUESTIONS.md`.
 
-## 2026-11-20 - Open question Q10 added
+### 2026-11-20 - Open question Q10 added
 - Type: decision
 - Author: Roberto Moullec with Claude.
 - What: new Q10 (A): which baseline value (ours 98.9 % or the professor's 99.3 %) defines the
@@ -192,7 +203,7 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   limit, success >= 98.3 %.
 - Files affected: `OPEN_QUESTIONS.md`.
 
-## 2026-11-20 - Repository files, CLAUDE.md split, verbatim assignment, Q11
+### 2026-11-20 - Repository files, CLAUDE.md split, verbatim assignment, Q11
 - Type: convention
 - Author: Roberto Moullec with Claude.
 - Why: prepare the GitHub repository (root = `SON_MATLAB/`, for both team works); keep general
@@ -211,8 +222,22 @@ Rule of thumb: would the other team member need this to work correctly, or to un
     for exploration only (never for reported numbers); small N for exploration, N = 1000 for
     anything claimed.
   - `ASSIGNMENT.md`: the assignment PDF copied verbatim (checked word by word: 879/879 words).
-  - `OPEN_QUESTIONS.md`: Q11 (B) on whether every reported variant (e.g. the M4 sweep table)
+  - `OPEN_QUESTIONS.md`: Q11 (B) on whether every reported variant (e.g. the M3 sweep table)
     needs N = 1000.
 - Files affected: `.gitignore`, `.gitattributes`, `README.md`, `CLAUDE.md` (root, new),
   `Team Work 1/CLAUDE.md`, `Team Work 1/ASSIGNMENT.md` (new), `Team Work 1/OPEN_QUESTIONS.md`.
 - Verification: every written file compared byte by byte on disk.
+
+### 2026-11-20 - Milestones renumbered 0-6; logs organised by stage
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: the assignment page on ATENEA numbers the milestones 0-6 (the PDF numbers them 1-7), and that is the numbering used in class (Victor's "Hito 0" = baseline). Our files used 1-7, plus "M0" for our familiarization stage, so every milestone reference was off by one.
+- What:
+  - Familiarization stage renamed F; our former M1 ... M7 are now M0 ... M6. Renamed with `git mv`: `M0_familiarization_checks.m` -> `F_familiarization_checks.m`; `results/M0/` -> `results/F/` (files `M0_*` -> `F_*`); `M1_baseline.m` -> `M0_baseline.m`; `results/M1/` -> `results/M0/` (files `M1_*` -> `M0_*`, Victor's two files included).
+  - Milestone references updated in both scripts, the comments of `tw1_setup.m` and `tw1_run_logged.m`, `README.md`, both `CLAUDE.md`, `OPEN_QUESTIONS.md`, and in the earlier entries of this log and of `AI_use_log.md` (so file names in old entries match the current files).
+  - `ASSIGNMENT.md`: milestone list numbered 0-6, plus a note on the sources (PDF and ATENEA have the same wording, checked word by word; the Terra VDI lab-access block on ATENEA is not copied: lab logistics with shared credentials).
+  - `F_familiarization_checks.m` v3: it could not be re-run (it expected the field `results.quick`, present only in the first-session file, so it failed on the file saved by v2; found when re-running it for this change). The loading of the previous results now accepts both formats; nothing else changed.
+  - This log and `AI_use_log.md` reorganised by stage (one section per stage); new rules in the header of both. Stage F closed with a summary. One-off exception to "never rewrite history", decided by Roberto.
+- Files affected: the renamed files above, `tw1_setup.m`, `tw1_run_logged.m`, `README.md`, `CLAUDE.md` (root and Team Work 1), `ASSIGNMENT.md`, `OPEN_QUESTIONS.md`, `PROJECT_LOG.md`, `AI_use_log.md`.
+- Verification: no stale milestone reference left (search over all `.md` and `.m` files); both scripts re-run on Roberto's machine (R2025b) after the change, through `tw1_run_logged`. M0: log identical to the previous one except names, date and wall-clock time (732 s vs 747 s); `M0_baseline_results.mat` identical except `meta.date`; still identical episode by episode to Victor's run. F: the three reproducibility checks identical (trained15 N=20 seed 0 and N=200 seed 1; robotmodel agent N=200 seed 1); the other two `.mat` files and Victor's files unchanged. Observation: in this F run the evaluation speed at N = 200 was about 83 episodes/min, half the 172 measured on 2026-11-19, just after the N = 1000 M0 run in the same MATLAB session; added to Q8 as a second hypothesis.
+- Links: OPEN_QUESTIONS (milestone references in Q1, Q2, Q8, Q11; new observation in Q8).

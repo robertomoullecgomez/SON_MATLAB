@@ -1,7 +1,11 @@
 # Team Work 1 - Assignment (verbatim)
 
-Source: "Instrucciones work 1.pdf" (SON professor, distributed with the course material).
+Source: "Instrucciones work 1.pdf" (SON professor, distributed with the course material), checked against the assignment page on ATENEA ("Work 1 - RL with Matlab").
 This is the authoritative text. It is copied verbatim: only line breaks were joined and markdown headings/lists were added; the wording, including its typos, is unchanged. Do not summarise or edit it.
+
+Notes on the sources (2026-11-20):
+- The PDF and the ATENEA page have the same wording (checked word by word); ATENEA adds only a title and a block on remote lab access (Terra VDI), which is not part of the assignment and is not copied here (it contains shared credentials).
+- **Milestone numbering:** the ATENEA page numbers the milestones 0-6; the PDF numbers them 1-7. We follow ATENEA (0-6), as used in class: M0 = reproduce the baseline ... M6 = presentation. Our own familiarization stage, before M0, is called F.
 
 ---
 
@@ -50,13 +54,13 @@ You are allowed to modify whrobot.slx — for example its velocity saturation li
 
 We will go through these one per session:
 
-1. Reproduce the baseline: the three outcome percentages, mean time with confidence interval, histogram.
-2. Make training affordable: measure your episodes/minute before optimising, optimise, measure again, report the factor. No optimisation counts unless you measured it.
-3. Understand the reward function. This one matters more than it looks. Go through rewardfun term by term and explain what each one rewards or penalises, including its sign and its order of magnitude. Do not change anything until you can explain all of it. Then propose one change and write down your prediction before you train.
-4. Hyperparameter sweep: one factor at a time, identical training budget for every variant, results in a table.
-5. Redesign the reward function. This is where the real improvement comes from.
-6. Final long training, final evaluation at N = 1000, comparison against the baseline, and the total training cost declared in episodes and hours.
-7. Presentation (10 minutes) plus your files and the AI-use declaration.
+0. Reproduce the baseline: the three outcome percentages, mean time with confidence interval, histogram.
+1. Make training affordable: measure your episodes/minute before optimising, optimise, measure again, report the factor. No optimisation counts unless you measured it.
+2. Understand the reward function. This one matters more than it looks. Go through rewardfun term by term and explain what each one rewards or penalises, including its sign and its order of magnitude. Do not change anything until you can explain all of it. Then propose one change and write down your prediction before you train.
+3. Hyperparameter sweep: one factor at a time, identical training budget for every variant, results in a table.
+4. Redesign the reward function. This is where the real improvement comes from.
+5. Final long training, final evaluation at N = 1000, comparison against the baseline, and the total training cost declared in episodes and hours.
+6. Presentation (10 minutes) plus your files and the AI-use declaration.
 
 ## A warning about copying recipes
 

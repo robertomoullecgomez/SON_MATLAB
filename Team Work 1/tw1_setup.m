@@ -8,7 +8,7 @@ function P = tw1_setup(milestone)
 %   cache\ is machine-specific and regenerable: it is excluded from git
 %   (.gitignore) and can be deleted at any time.
 %
-%   Example:  P = tw1_setup("M1");
+%   Example:  P = tw1_setup("M0");
 
 arguments
     milestone (1,1) string = "scratch"

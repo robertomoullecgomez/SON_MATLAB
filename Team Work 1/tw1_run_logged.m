@@ -8,7 +8,7 @@ function tw1_run_logged(scriptName, logFile)
 %   report is logged and the error is rethrown afterwards.
 %
 %   Example:
-%       tw1_run_logged("M0_familiarization_checks", "results\M0\M0_checks_log.txt")
+%       tw1_run_logged("M0_baseline", "results\M0\M0_baseline_log.txt")
 
 arguments
     scriptName (1,1) string

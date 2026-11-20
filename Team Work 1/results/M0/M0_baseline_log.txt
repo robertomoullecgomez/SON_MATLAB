@@ -1,8 +1,8 @@
-=== M1_baseline | started 2026-11-20 00:01:34 | MATLAB 25.2.0.2998904 (R2025b) ===
+=== M0_baseline | started 2026-11-20 11:11:46 | MATLAB 25.2.0.2998904 (R2025b) ===
 
 Evaluating "baseline trained15 (N=1000, seed 0)" over 1000 simulations...
 --------------------------------------------------------
- baseline trained15 (N=1000, seed 0)   (N = 1000, 747 s wall clock)
+ baseline trained15 (N=1000, seed 0)   (N = 1000, 732 s wall clock)
 --------------------------------------------------------
   Success              989     98.9 %
   Crash                 11      1.1 %
@@ -13,12 +13,12 @@ Evaluating "baseline trained15 (N=1000, seed 0)" over 1000 simulations...
   Penalised mean      7.486 s   (failures counted as 30 s)
 --------------------------------------------------------
 
-=== [required by M1] ===
+=== [required by M0] ===
   Success   989 / 1000 =  98.9 %
   Crash      11 / 1000 =   1.1 %
   Timeout     0 / 1000 =   0.0 %
   Mean time to goal (successes only): 7.235 s, 95 % CI +/- 0.063 s  [7.172, 7.299]
-  Histogram: see M1_baseline_figure.png / .fig
+  Histogram: see M0_baseline_figure.png / .fig
 
 === [added for rigour] 95 % CIs of the outcome rates (Wilson) ===
   Success   98.9 %   [98.04, 99.38] %
@@ -42,9 +42,9 @@ Evaluating "baseline trained15 (N=1000, seed 0)" over 1000 simulations...
   Same counts: 1 | same episode times (all 989): 1 -> IDENTICAL
 
 === Wall-clock time (information only) ===
-  This run: 747 s (80 episodes/min) | MATLAB 25.2.0.2998904 (R2025b) | PCWIN64
+  This run: 732 s (82 episodes/min) | MATLAB 25.2.0.2998904 (R2025b) | PCWIN64
   Victor's run: 1496 s (40 episodes/min)
 
-Saved: M1_baseline_results.mat, M1_baseline_figure.fig/.png in C:\Users\rober\SON_MATLAB\Team Work 1\results\M1
+Saved: M0_baseline_results.mat, M0_baseline_figure.fig/.png in C:\Users\rober\SON_MATLAB\Team Work 1\results\M0
 
-=== finished | wall clock 823.4 s | status OK ===
+=== finished | wall clock 801.2 s | status OK ===

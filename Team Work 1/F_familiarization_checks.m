@@ -1,27 +1,37 @@
-%% M0_familiarization_checks.m  (v2)
-% SON - Team Work 1 - Stage 0 (familiarization, not an official milestone).
+%% F_familiarization_checks.m  (v3)
+% SON - Team Work 1 - Stage F (familiarization, not an official milestone).
+% Renamed from M0_familiarization_checks.m on 2026-11-20 (milestones renumbered 0-6 as in ATENEA).
 %
 % Run through the logger so that the full output is saved:
-%   tw1_run_logged("M0_familiarization_checks", "results\M0\M0_checks_log.txt")
+%   tw1_run_logged("F_familiarization_checks", "results\F\F_checks_log.txt")
 %
 % Read-only with respect to the course files: no model or course file is
-% modified or saved. Writes only results\M0\M0_checks_results.mat.
+% modified or saved. Writes only results\F\F_checks_results.mat.
 %
 % v2 changes: uses tw1_setup (cache outside OneDrive), no diary, adds the
 % checks that were run ad hoc in the first session (robotmodel agent,
 % weight comparison, N = 200 evaluations) and a reproducibility check
 % against the results saved in the first session.
+% v3 changes (2026-11-20): re-runnable. The previous results are read from
+% either file format (first session: results.quick; v2 and later: results.eval).
 
-P = tw1_setup("M0");
+P = tw1_setup("F");
 results = struct();
 
-% results of the first session (2026-11-19), loaded BEFORE anything is overwritten
+% results of the previous run, loaded BEFORE anything is overwritten
 prev = struct();
-f = fullfile(P.results, "M0_checks_results.mat");
-if isfile(f), tmp = load(f); prev.quick = tmp.results.quick; end
-f = fullfile(P.results, "M0_trained15_N200_seed1.mat");
+f = fullfile(P.results, "F_checks_results.mat");
+if isfile(f)
+    tmp = load(f);
+    if isfield(tmp.results, "quick")          % file saved by the first session (v1)
+        prev.quick = tmp.results.quick;
+    elseif isfield(tmp.results, "eval")       % file saved by v2 or later
+        prev.quick = tmp.results.eval.t15_20;
+    end
+end
+f = fullfile(P.results, "F_trained15_N200_seed1.mat");
 if isfile(f), tmp = load(f); prev.t15_200 = tmp.R200; end
-f = fullfile(P.results, "M0_robotmodelAgent_N200_seed1.mat");
+f = fullfile(P.results, "F_robotmodelAgent_N200_seed1.mat");
 if isfile(f), tmp = load(f); prev.rm_200 = tmp.Rrm200; end
 
 %% 1. MATLAB version and required toolboxes
@@ -123,13 +133,13 @@ for name = string(fieldnames(R))'
 end
 
 %% 7. Reproducibility: same seed must give exactly the same episodes as in the first session
-fprintf("\n=== 7. Reproducibility vs first session ===\n");
+fprintf("\n=== 7. Reproducibility vs previous run ===\n");
 pairs = ["quick", "t15_20"; "t15_200", "t15_200"; "rm_200", "rm_200"];
 for k = 1:size(pairs, 1)
     if isfield(prev, pairs(k,1))
         a = prev.(pairs(k,1)); b = R.(pairs(k,2));
         same = isequal(a.T, b.T) && a.Nsuccess == b.Nsuccess && a.Ncrash == b.Ncrash;
-        fprintf("  %-34s first: %.4f s (%d ok)  now: %.4f s (%d ok)  identical: %d\n", ...
+        fprintf("  %-34s previous: %.4f s (%d ok)  now: %.4f s (%d ok)  identical: %d\n", ...
             b.Label, a.MeanTime, a.Nsuccess, b.MeanTime, b.Nsuccess, same);
     else
         fprintf("  %-34s no previous result found\n", R.(pairs(k,2)).Label);
@@ -137,8 +147,8 @@ for k = 1:size(pairs, 1)
 end
 
 %% Save
-save(fullfile(P.results, "M0_checks_results.mat"), "results");
-fprintf("\nResults saved in %s\n", fullfile(P.results, "M0_checks_results.mat"));
+save(fullfile(P.results, "F_checks_results.mat"), "results");
+fprintf("\nResults saved in %s\n", fullfile(P.results, "F_checks_results.mat"));
 
 %% Local function
 function printAgentConfig(name, agent)
