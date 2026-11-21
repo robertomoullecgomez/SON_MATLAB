@@ -8,7 +8,7 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M1** (training speed): Q6, Q7 (Victor's setup and speed), to decide who runs the long trainings.
+- **M1** (training speed): Q7 (Victor's speed), to decide who runs the long trainings.
 - **M2** (reward function: first training with a modified reward): Q2.
 - **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI).
 
@@ -23,8 +23,8 @@ Questions that block or condition decisions. Update the status when something ch
 | Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | asked | Train with any reward (renamed copy), evaluate with the original `rewardfun` | M2: first evaluation of an agent trained with a modified reward |
 | Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | open | Strict criterion: CI of the difference of means (used to compare with the professor's reference) | M3: first table comparing agents (at the latest M5) |
 | Q5 | B | Do we mention the `robotmodel.mat` agent, and can its architecture be our starting point? | Team (ask professor) | decided | Not part of M0 | - |
-| Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | partially resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | M1: before Victor's first reported run |
-| Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | open | Does not affect M0 results (only wall-clock time) | M1: deciding who runs the long trainings |
+| Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | - |
+| Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | partially resolved | Does not affect M0 results (only wall-clock time) | M1: deciding who runs the long trainings |
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
 
@@ -71,13 +71,16 @@ Questions that block or condition decisions. Update the status when something ch
 - **Known so far:** Victor uses Windows (PCWIN64) and MATLAB R2024b (from the headers of his result files), and Claude as AI tool. The first 18 successful episodes of his trained15 run (N = 1000, seed 0) are identical to Roberto's N = 20, seed 0 run on R2025b.
 - **Still to do:** Victor runs `F_familiarization_checks` once the repository exists.
 - **Working assumption for M0:** results do not depend on the MATLAB version.
-- **Answer:** partially resolved (see "Known so far").
+- **Answer:** resolved (Victor Gargallo with Claude, 2026-11-21). `F_familiarization_checks` run on Victor's machine (Windows 11, MATLAB R2024b, fresh session) through `tw1_run_logged`: status OK, same `rewardfun` checks, and the three reproducibility checks identical episode by episode to Roberto's R2025b results (trained15 N=20 seed 0 and N=200 seed 1; robotmodel agent N=200 seed 1). Log: `results/F/F_checks_log_victor_R2024b.txt`.
 
 ### Q7 (B) - Why is Victor's evaluation about 2 times slower?
 - **Context:** same evaluation (trained15, N = 1000, seed 0): Victor 1496 s (about 40 episodes/min, R2024b), Roberto 747 s (about 80 episodes/min, R2025b). An earlier "4-5 times" estimate compared against Roberto's N = 200 runs and was wrong (see Q8). Relevant to decide who runs the long training sessions.
 - **Questions for Victor:** (a) how was the evaluation launched (command window, script, live script)? (b) were other programs or MATLAB windows open while it ran (e.g. the robot visualization)? (c) which CPU (and RAM) does his computer have?
 - **Working assumption for M0:** does not affect the results, only the wall-clock time.
-- **Answer:** -
+- **Answers from Victor (2026-11-21):** (a) launched from the command window; (b) the robot visualization window was open, but the model opens it itself (`plotRobot` block), so it was open in Roberto's runs too; (c) Intel i7-1255U (10 cores, 12 threads, 15 W laptop CPU), 16 GB RAM.
+- **Fresh-session measurement (2026-11-21):** F on Victor's machine: trained15 N=200 seed 1 at 114 episodes/min (Roberto, fresh session on 2026-11-19: about 150-190); whole script 304 s (Roberto, 2026-11-19: 213 s). So in comparable conditions Victor's machine is about 1.5 times slower, not 2; the M0 gap probably also includes the session-state effect of Q8. Hypothesis (not measured): the 15 W CPU.
+- **Still to do:** team decision on who runs the long trainings (M1).
+- **Answer:** partially resolved (see the two entries above).
 
 ### Q8 (B) - Why does the evaluation speed drop when N grows?
 - **Context:** on Roberto's machine, evaluations with N = 200 ran at about 150-190 episodes/min, but the N = 1000 run (M0) ran at about 80 episodes/min. More episodes should not make each episode slower. Hypothesis (not verified): `sim` keeps the logged data of all episodes in memory.

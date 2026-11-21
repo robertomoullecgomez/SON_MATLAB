@@ -277,3 +277,16 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - What: `F_familiarization_checks.m` and `M0_baseline.m` moved to `scripts/` with `git mv` (history follows the files). `tw1_setup.m` adds `scripts/` to the path; `tw1_run_logged.m` adds the project root and `scripts/` before looking for the script (a script run from `scripts/` must still find `tw1_setup`). The helpers and `TW1_evaluate.m` stay in the root. `README.md` and `Team Work 1/CLAUDE.md` updated. The commands to run the scripts do not change.
 - Files affected: `scripts/F_familiarization_checks.m`, `scripts/M0_baseline.m` (moved), `tw1_setup.m`, `tw1_run_logged.m`, `README.md`, `CLAUDE.md`, `PROJECT_LOG.md`.
 - Verification: in a fresh MATLAB session (no project folder on the path, current folder `Team Work 1/`), a temporary script in `scripts/` run through `tw1_run_logged` found `tw1_setup`, `TW1_evaluate`, `M0_baseline` and `F_familiarization_checks` while MATLAB was inside `scripts/`; temporary script and log deleted afterwards. Code Analyzer: no issues in `tw1_setup.m` and `tw1_run_logged.m`. No milestone script was re-run (their content did not change).
+
+### 2026-11-21 - Victor's setup checked (Q6); his F results kept under his name
+- Type: infrastructure
+- Author: Victor Gargallo with Claude (desktop app)
+- Why: Q6 and Q7 are needed by M1 (who runs the long trainings).
+- What: `F_familiarization_checks` run on Victor's machine (R2024b, fresh session). The script
+  overwrites `results/F/F_checks_results.mat`; Victor's version was saved as
+  `F_checks_results_victor_R2024b.mat` and Roberto's restored with `git restore`. Log written
+  to `F_checks_log_victor_R2024b.txt` (Roberto's log untouched).
+- Files affected: `results/F/F_checks_log_victor_R2024b.txt` (new),
+  `results/F/F_checks_results_victor_R2024b.mat` (new), `OPEN_QUESTIONS.md`.
+- Verification: `git status` shows only the two new files; Roberto's `.mat` unchanged.
+- Links: OPEN_QUESTIONS Q6, Q7.

@@ -51,7 +51,7 @@ Source: Annex 2 of the UPC "Marc d'actuació per a la integritat acadèmica en l
 | Tool | Version / model | Used by | Period | Purpose |
 |---|---|---|---|---|
 | Claude (desktop app) | Claude Opus 5.5, app 2.37337.1 | Roberto Moullec | 2026-11-19 → | analysis, code, MATLAB execution, documentation |
-| Claude | version not recorded | Victor Gargallo | 2026-11-18 → | explanations (evaluation procedure, seed, interpretation of results) |
+| Claude (desktop app, Code tab) | Claude Opus 5.5 | Victor Gargallo | 2026-11-18 → | explanations (evaluation procedure, seed, interpretation of results), documentation |
 
 ---
 
@@ -89,15 +89,15 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: F (familiarization).
 
 ## M0 - Reproduce the baseline
 
-**Stage summary (closed 2026-11-20):** AI contributions in M0: explanation of the evaluation procedure (Victor, pending his verification); the M0 baseline script and run (identical to Victor's run); the evaluation-speed findings (Q7, Q8); the questions for the professor; the milestone renumbering and the log reorganisation; the adaptation of this log to Annex 2. Every row verified by Roberto except V1-01 (pending Victor).
+**Stage summary (closed 2026-11-20):** AI contributions in M0: explanation of the evaluation procedure (Victor); the M0 baseline script and run (identical to Victor's run); the evaluation-speed findings (Q7, Q8); the questions for the professor; the milestone renumbering and the log reorganisation; the adaptation of this log to Annex 2. Every row verified by Roberto, and V1-01 by Victor (2026-11-21).
 
 ### 2026-11-18 - Session V1 (Victor Gargallo)
-Tools: Claude (version not recorded). Milestone: M0 (baseline; called "Hito 0" in Victor's notes).
-Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto Moullec with Claude. The verification column must be validated by Victor.
+Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M0 (baseline; called "Hito 0" in Victor's notes).
+Source: Victor's `registro.docx`, migrated to this log on 2026-11-19 by Roberto Moullec with Claude. Validated by Victor Gargallo on 2026-11-21.
 
 | ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
 |---|---|---|---|---|---|---|
-| V1-01 | OTHER: explanations | Explained the steps to evaluate the baseline with `TW1_evaluate`, the use of the random seed, and how to interpret the results | Baseline run trained15, N = 1000, seed 0 (`results/M0/*_victor_R2024b.*`) | (pending: Victor) | - | not verified (pending Victor) |
+| V1-01 | OTHER: explanations | Explained the steps to evaluate the baseline with `TW1_evaluate`, the use of the random seed, how to interpret the results (including the confidence interval of the success rate) and how to save the figure | Baseline run trained15, N = 1000, seed 0 (`results/M0/*_victor_R2024b.*`) | Compared the result with the professor's reference (99.3 %, 7.24 s): consistent; looked at the figure and read the code of `TW1_evaluate` | Run accepted as the M0 baseline | verified |
 
 **Team decisions this session (human)**
 - Baseline evaluated by Victor: trained15, N = 1000, seed 0 -> 98.9 %, 7.235 +/- 0.063 s, penalised 7.486 s (1496 s wall clock).
@@ -153,3 +153,12 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (baseline, closing w
 - Logs organised by stage; AI-use log kept per milestone (session notes, final rows at the close).
 - Keep it simple: use the tools the course provides.
 - Train our agent from scratch (professor, Q1); Q2 kept open with a working assumption; Q5, Q8, Q9 decided by the team.
+
+---
+
+## M1 - Make training affordable
+
+### Session notes (draft)
+- 2026-11-21, Victor Gargallo (Claude desktop app, Code tab, Claude Opus 5.5): Claude guided the run of `F_familiarization_checks` on Victor's machine (R2024b, fresh session) and analysed its log: Q6 resolved (episodes identical to Roberto's R2025b run); Q7: about 1.5 times slower than Roberto in a fresh session, not 2. It proposed keeping Victor's F results under his name and restoring Roberto's `.mat`.
+- 2026-11-21, Victor Gargallo: Claude drafted and wrote the updates to `OPEN_QUESTIONS.md` (Q6, Q7, next blocking points) and `PROJECT_LOG.md`, and the final text of V1-01 and of Victor's tool row, validated by Victor.
+- 2026-11-21, Victor Gargallo: Claude advised against separate git branches per member (conflicts already covered by the pull/commit routine and the binary-file rule; results compared through per-member file names). To be discussed with Roberto.
