@@ -290,3 +290,19 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   `results/F/F_checks_results_victor_R2024b.mat` (new), `OPEN_QUESTIONS.md`.
 - Verification: `git status` shows only the two new files; Roberto's `.mat` unchanged.
 - Links: OPEN_QUESTIONS Q6, Q7.
+
+### 2026-11-23 - Q2 answered: modified reward used to train and to evaluate
+- Type: decision
+- Author: Roberto Moullec with Claude.
+- Why: the professor answered Q2 by email (reply to the email of 2026-11-20).
+- What: an agent trained with a modified `rewardfun` is evaluated with that same `rewardfun`. It is
+  our responsibility that the terminal-step reward is positive at the goal and negative at a crash;
+  this is checked before the first evaluation of every modified reward (including madeit and
+  collided in the same step). The earlier working assumption (evaluate with the original
+  `rewardfun`) is dropped; the baseline keeps its M0 numbers. Q2 no longer blocks M2.
+  Still to decide in M2: how the modified `rewardfun` is loaded (`whrobot.slx` calls `rewardfun`
+  by name, so a renamed copy is not used unless the model or the path is changed).
+- Files affected: `OPEN_QUESTIONS.md` (Q2 resolved, next blocking points), `CLAUDE.md` (rule on
+  the modified reward), `PROJECT_LOG.md`.
+- Verification: `git diff` of the three files read back.
+- Links: OPEN_QUESTIONS Q2.

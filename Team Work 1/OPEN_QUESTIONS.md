@@ -9,7 +9,6 @@ Questions that block or condition decisions. Update the status when something ch
 
 ## Next blocking points
 - **M1** (training speed): Q7 (Victor's speed), to decide who runs the long trainings.
-- **M2** (reward function: first training with a modified reward): Q2.
 - **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI).
 
 ## Summary
@@ -20,7 +19,7 @@ Questions that block or condition decisions. Update the status when something ch
 | Q4 | A | Format of the UPC AI-use declaration (Annex 2) | Team | resolved | Keep logging in our own format (`AI_use_log.md`) | - |
 | Q10 | A | "Success rate no more than 1 point below the baseline": which baseline value, ours (98.9 %) or the professor's (99.3 %)? | Team | decided | Compare with our own measured baseline: success >= 97.9 % | - |
 | Q11 | B | Does every variant in a results table (e.g. the M3 sweep) need N = 1000? | Team (ask professor) | open | N = 1000 for everything shown in a table or figure of the report | M3: before planning the sweep's evaluation budget |
-| Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | asked | Train with any reward (renamed copy), evaluate with the original `rewardfun` | M2: first evaluation of an agent trained with a modified reward |
+| Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | resolved | Train with any reward (renamed copy), evaluate with the original `rewardfun` | - |
 | Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | open | Strict criterion: CI of the difference of means (used to compare with the professor's reference) | M3: first table comparing agents (at the latest M5) |
 | Q5 | B | Do we mention the `robotmodel.mat` agent, and can its architecture be our starting point? | Team (ask professor) | decided | Not part of M0 | - |
 | Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | - |
@@ -51,7 +50,7 @@ Questions that block or condition decisions. Update the status when something ch
 - **Checked in the model (2026-11-20):** the `reward function` block of `whrobot.slx` computes `madeit = (y < -1.5)`, calls `rewardfun` by name and sets `isdone = collided || madeit`; these are the reward and is-done inputs of the agent block. `TW1_evaluate` (fixed model name `whrobot`) only sees `Reward` and `IsDone`, so it tells success from crash by the sign of the terminal reward.
 - **Working assumption:** train with any reward (renamed copy), but evaluate with the original `rewardfun` on the path. Reasons: a trained agent does not use the reward when it acts, and the original reward keeps the success/crash classification of `TW1_evaluate` the same as for the baseline.
 - **Needed by:** M2, first evaluation of an agent trained with a modified reward.
-- **Answer:** - (first answer: no specific rule; re-asked by email on 2026-11-20, waiting)
+- **Answer:** Professor, by email (reply to the email of 2026-11-20; logged 2026-11-23 by Roberto): our modified `rewardfun` is used both to train and to evaluate our agent. It is our responsibility that the terminal-step reward is positive when the robot reaches the goal and negative when it crashes, so that `TW1_evaluate` classifies every episode correctly. Every modified reward is checked for this before its first evaluation, including the edge case of madeit and collided in the same step. The baseline trained15 keeps its M0 numbers (original `rewardfun`).
 
 ### Q3 (B) - Which 95 % confidence interval?
 - **Context:** "better" requires a difference *"larger than the 95 % confidence interval"*, without saying which one.
