@@ -20,12 +20,17 @@
 %     Victor: x2 (about 58 episodes/min). Training costs ~24 ms per step and
 %             evaluation ~18 ms per step with the drawing included; I expect the
 %             drawing (drawnow every step) to be about half of the training step.
+%   Optimisation B (training-progress window off; A kept on), predicted before running it:
+%     Claude: x1.0-x1.15 over A (the window is updated once per episode, ~1.3 s).
+%     Victor: x1.05 over A (about 49 episodes/min). The window is updated once per
+%             episode (~1.3 s long); even if one update costs as much as several robot
+%             drawings (~9 ms each), it should be a small fraction of the episode.
 
 P = tw1_setup("M1"); % paths, Simulink cache folder, creates results/M1/
 rng(0); % fixed random seed (same episodes in every run)
 nEpisodes=100;  % short run: we measure speed, not train a good agent
 showRobot = false;   % course setting: true (robot drawn at every step); A: false
-
+showProgress = false;   % course setting: true (training-progress window); B: false
 %% Environment (as in trainDDPGrobot.mlx)
 obsInfo = rlNumericSpec([6 1]);
 actInfo = rlNumericSpec([2 1],"UpperLimit",1,"LowerLimit",-1);
@@ -51,10 +56,16 @@ agent.AgentOptions.CriticOptimizerOptions = learnopts;
 %% Training (as in trainDDPGrobot.mlx, except MaxEpisodes), timed
 maxsteps = round(30/dt);  % max episode time of 30 s = 120 agent steps
 clear plotRobot           % make sure visualization starts fresh   
+if showProgress
+    plotsOption = "training-progress";   % course default
+else
+    plotsOption = "none";                % B: no training-progress window
+end
 
 trainOpts = rlTrainingOptions(...
     "MaxStepsPerEpisode",maxsteps,...
     "MaxEpisodes",nEpisodes,...
+    "Plots",plotsOption,...
     "ScoreAveragingWindowLength",50,...
     "StopTrainingCriteria","AverageReward",...
     "StopTrainingValue",2.5);
@@ -65,7 +76,7 @@ wallTime = toc(tStart);
 
 
 %% Speed: print and save
-config = "after_A_novis"; % which configuration was measured (later: "after_<change>")
+config = "after_B_noplot"; % which configuration was measured (later: "after_<change>")
 nDone = numel(info.EpisodeSteps);   % episodes actually run
 nSteps = sum(info.EpisodeSteps);    % agent steps actually run
 episodesPerMin = nDone/(wallTime/60);   

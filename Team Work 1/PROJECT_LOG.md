@@ -377,3 +377,19 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   both "before" runs, so the training itself is unchanged, only faster.
 - Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
 - Links: `results/M1/M1_training_speed_after_A_novis_log.txt`; OPEN_QUESTIONS Q8.
+
+### 2026-11-25 - M1 optimisation B: training-progress window off
+- Type: decision
+- Author: Victor Gargallo with Claude (code written by Victor, guided by Claude)
+- Why: after A, the training-progress window (Reinforcement Learning Training Monitor,
+  open by default) was the only graphics left during training.
+- Options considered: keep the window (lets us watch the training live, e.g. spot a
+  training that is not learning) or switch it off with "Plots","none" (chosen for speed
+  runs; the training result `info` still records every episode, so nothing is lost).
+- What: switch `showProgress` in `scripts/M1_training_speed.m`; false sets "Plots","none"
+  in `rlTrainingOptions` (course default: "training-progress"). No course file changed.
+  A stays on (each optimisation is measured on top of the previous one).
+- Verification: the same 8647 agent steps as in the "before" and A runs, so the training
+  itself is unchanged, only faster.
+- Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
+- Links: `results/M1/M1_training_speed_after_B_noplot_log.txt`.
