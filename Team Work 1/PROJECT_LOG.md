@@ -306,3 +306,18 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   the modified reward), `PROJECT_LOG.md`.
 - Verification: `git diff` of the three files read back.
 - Links: OPEN_QUESTIONS Q2.
+
+### 2026-11-25 - M1 and the long trainings on Victor's machine; work stays on main
+- Type: decision
+- Author: Victor Gargallo with Claude (decided with Roberto Moullec)
+- Why: Q7 was needed by M1; M1 had not been started by either member.
+- What:
+  - M1 is done by Victor; its speed is measured on his machine both before and after
+    optimising (fresh MATLAB session, Q8), so the reported factor does not mix in the
+    difference between the two machines.
+  - Victor runs the long trainings (Q7 decided).
+  - Both members keep working on `main` (no per-member branches): conflicts are avoided
+    with the pull/commit routine and the binary-file rule; per-member results use
+    per-member file names.
+- Files affected: `OPEN_QUESTIONS.md` (Q7, next blocking points), `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q7, Q8.
