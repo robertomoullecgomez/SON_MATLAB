@@ -25,12 +25,20 @@
 %     Victor: x1.05 over A (about 49 episodes/min). The window is updated once per
 %             episode (~1.3 s long); even if one update costs as much as several robot
 %             drawings (~9 ms each), it should be a small fraction of the episode.
+%   Optimisation C (accelerator mode; A and B kept on), predicted before running it:
+%     Claude: x1.0-x1.3 over B once compiled; the first run may be slower than B
+%             (the accelerator build is inside the timed train call).
+%     Victor: x1.25 over B once compiled (about 80 episodes/min); the first run
+%             slower than B (x0.8) because the build is timed. Accelerator only
+%             speeds up the Simulink part of each ~10.8 ms step, which I guess is
+%             about a third (the rest is the agent's network update).
 
 P = tw1_setup("M1"); % paths, Simulink cache folder, creates results/M1/
 rng(0); % fixed random seed (same episodes in every run)
 nEpisodes=100;  % short run: we measure speed, not train a good agent
 showRobot = false;   % course setting: true (robot drawn at every step); A: false
 showProgress = false;   % course setting: true (training-progress window); B: false
+accelMode = false;   % course setting: false (normal mode); C: true (accelerator), tested: no gain
 %% Environment (as in trainDDPGrobot.mlx)
 obsInfo = rlNumericSpec([6 1]);
 actInfo = rlNumericSpec([2 1],"UpperLimit",1,"LowerLimit",-1);
@@ -42,6 +50,12 @@ env.ResetFcn = @randomstart;
 if ~showRobot
     load_system("whrobot");
     set_param("whrobot/visualization", "Commented", "on");   % draws only; the block has no outputs
+end
+
+%% Optimisation C: simulation mode (in memory only; whrobot.slx is never saved)
+if accelMode
+    load_system("whrobot");
+    set_param("whrobot", "SimulationMode", "accelerator");
 end
 %% Agent (as in  trainDDPGrobot.mlx)
 dt = 0.25;
@@ -76,7 +90,7 @@ wallTime = toc(tStart);
 
 
 %% Speed: print and save
-config = "after_B_noplot"; % which configuration was measured (later: "after_<change>")
+config = "final_AB"; % which configuration was measured (later: "after_<change>")
 nDone = numel(info.EpisodeSteps);   % episodes actually run
 nSteps = sum(info.EpisodeSteps);    % agent steps actually run
 episodesPerMin = nDone/(wallTime/60);   
@@ -88,6 +102,8 @@ fprintf("  Agent steps run        %d (mean %.1f steps per episode)\n",nSteps,nSt
 fprintf("  Wall-clock time        %.1f s\n", wallTime);
 fprintf("  Episodes per minute    %.1f\n", episodesPerMin);
 fprintf("  Agent steps per second %.1f\n", stepsPerSec);
+fprintf("  Simulation mode        %s | fast restart %s\n", ...
+    get_param("whrobot","SimulationMode"), env.UseFastRestart);
 
 speed = struct("config",config, "nEpisodes",nDone, "nSteps",nSteps, ...
     "wallTime",wallTime, "episodesPerMin",episodesPerMin, ...

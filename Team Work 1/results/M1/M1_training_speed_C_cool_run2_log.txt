@@ -1,0 +1,11 @@
+=== M1_training_speed | started 2026-11-25 15:58:46 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Training speed: C_cool_run2 ===
+  Episodes run           100
+  Agent steps run        8647 (mean 86.5 steps per episode)
+  Wall-clock time        92.0 s
+  Episodes per minute    65.2
+  Agent steps per second 94.0
+  Simulation mode        accelerator | fast restart on
+
+=== finished | wall clock 108.7 s | status OK ===

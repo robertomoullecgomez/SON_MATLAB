@@ -393,3 +393,27 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   itself is unchanged, only faster.
 - Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
 - Links: `results/M1/M1_training_speed_after_B_noplot_log.txt`.
+
+### 2026-11-25 - M1 optimisation C (accelerator mode): tested, no gain, not kept
+- Type: decision
+- Author: Victor Gargallo with Claude (code written by Victor, guided by Claude)
+- Why: accelerator mode is the usual Simulink speed-up (also used by `TW1_evaluate`);
+  the professor reports only x1.3 for accelerator plus fast restart on his machine.
+- What: switch `accelMode` in `scripts/M1_training_speed.m`; true sets the model's
+  `SimulationMode` to `accelerator` in memory only (closed without saving). Fast restart
+  is already on by default in `rlSimulinkEnv` (now printed in every log).
+  First two runs, back to back after B: 72.1 and 57.3 episodes/min (B: 64.2), too noisy to
+  decide. Victor proposed repeating with the laptop cooled down: B and C alternated, about
+  5 min idle before each run: B 74.3, C 74.1, B 64.8, C 65.2. Within each pair the difference
+  is below 1 %; between pairs the speed drifts by about 13 %.
+- Decision: C is not kept (no measurable gain; the assignment counts only measured
+  optimisations). Final M1 configuration for now: A + B, normal mode.
+- Protocol (learned here): the run-to-run noise on this laptop is a slow drift of the
+  machine state (memory at about 88 % with other programs open; possibly heat), up to
+  about 15 %, not a per-run random error. Configurations are therefore compared by
+  alternating them, with a pause before each run and the same programs open; the final
+  M1 measurement will alternate "before" and the final configuration, 3 runs each, with
+  the other programs closed.
+- Verification: the same 8647 agent steps in all six C/B runs; `whrobot.slx` unchanged.
+- Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
+- Links: `results/M1/` (`*after_C_accel_run*`, `*B_cool_run*`, `*C_cool_run*`).

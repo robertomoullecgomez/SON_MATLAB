@@ -1,0 +1,11 @@
+=== M1_training_speed | started 2026-11-25 15:19:24 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Training speed: after_C_accel_run1 ===
+  Episodes run           100
+  Agent steps run        8647 (mean 86.5 steps per episode)
+  Wall-clock time        83.2 s
+  Episodes per minute    72.1
+  Agent steps per second 103.9
+  Simulation mode        accelerator | fast restart on
+
+=== finished | wall clock 100.2 s | status OK ===
