@@ -1,0 +1,10 @@
+=== M1_training_speed | started 2026-11-25 14:54:53 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Training speed: after_A_novis ===
+  Episodes run           100
+  Agent steps run        8647 (mean 86.5 steps per episode)
+  Wall-clock time        128.6 s
+  Episodes per minute    46.7
+  Agent steps per second 67.3
+
+=== finished | wall clock 151.0 s | status OK ===

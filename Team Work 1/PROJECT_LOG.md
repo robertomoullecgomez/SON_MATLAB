@@ -351,3 +351,29 @@ Rule of thumb: would the other team member need this to work correctly, or to un
     Victor: 15-30 episodes/min).
 - Files affected: `scripts/M1_training_speed.m` (new), `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q7, Q8.
+
+### 2026-11-25 - M1 optimisation A: robot visualization off (in memory only)
+- Type: decision
+- Author: Victor Gargallo with Claude (code written by Victor, guided by Claude)
+- Why: the per-step cost shared by training and evaluation, the robot drawing (`plotRobot`
+  with `drawnow` at every step), was the most likely bottleneck after the "before" runs.
+- Options considered (how to switch the drawing off):
+  - Edit and save `whrobot.slx`: simplest; but it changes a course file, and the headline
+    evaluation must use the unmodified model.
+  - Renamed copy of the model without the block: course file untouched; but a second binary
+    model to keep in sync, and `TW1_evaluate` always uses the name `whrobot`.
+  - Shadow `plotRobot` with an empty function on the path: no model change; but if left on
+    the path it also silences other scripts, and it hides what was changed.
+  - Comment the block in memory only (chosen): `whrobot.slx` is never saved, the change is
+    visible in the script and switchable with `showRobot`.
+- What: switch `showRobot` in `scripts/M1_training_speed.m`. Model change, in memory only:
+  file `whrobot.slx`, block `whrobot/visualization` (MATLAB Function that calls `plotRobot`;
+  two inputs, no outputs), parameter `Commented`, old value `off`, new value `on`; the model
+  is closed with `close_system("whrobot", 0)` (not saved).
+  Protocol addition: the "before" configuration was run twice (identical episodes; 28.1 and
+  30.1 episodes/min, about 7 % run-to-run noise), so a single-run difference below about
+  10 % is not taken as real.
+- Verification: `git status` shows `whrobot.slx` unchanged; the same 8647 agent steps as in
+  both "before" runs, so the training itself is unchanged, only faster.
+- Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
+- Links: `results/M1/M1_training_speed_after_A_novis_log.txt`; OPEN_QUESTIONS Q8.

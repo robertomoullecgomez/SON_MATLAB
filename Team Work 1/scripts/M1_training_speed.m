@@ -15,10 +15,16 @@
 %           ~29 steps each); training adds normal mode (~x1.3) and a network update
 %           per step (~10 ms), so ~35 ms per step; an untrained agent runs about
 %           60-120 steps per episode.
+%   Optimisation A (robot visualization off), predicted before running it:
+%     Claude: x2.5-x4 (70-115 episodes/min).
+%     Victor: x2 (about 58 episodes/min). Training costs ~24 ms per step and
+%             evaluation ~18 ms per step with the drawing included; I expect the
+%             drawing (drawnow every step) to be about half of the training step.
 
 P = tw1_setup("M1"); % paths, Simulink cache folder, creates results/M1/
 rng(0); % fixed random seed (same episodes in every run)
 nEpisodes=100;  % short run: we measure speed, not train a good agent
+showRobot = false;   % course setting: true (robot drawn at every step); A: false
 
 %% Environment (as in trainDDPGrobot.mlx)
 obsInfo = rlNumericSpec([6 1]);
@@ -27,6 +33,11 @@ actInfo = rlNumericSpec([2 1],"UpperLimit",1,"LowerLimit",-1);
 env = rlSimulinkEnv("whrobot","whrobot/controller",obsInfo,actInfo);
 env.ResetFcn = @randomstart;
 
+%% Optimisation A: robot visualization (in memory only; whrobot.slx is never saved)
+if ~showRobot
+    load_system("whrobot");
+    set_param("whrobot/visualization", "Commented", "on");   % draws only; the block has no outputs
+end
 %% Agent (as in  trainDDPGrobot.mlx)
 dt = 0.25;
 
@@ -54,7 +65,7 @@ wallTime = toc(tStart);
 
 
 %% Speed: print and save
-config = "before"; % which configuration was measured (later: "after_<change>")
+config = "after_A_novis"; % which configuration was measured (later: "after_<change>")
 nDone = numel(info.EpisodeSteps);   % episodes actually run
 nSteps = sum(info.EpisodeSteps);    % agent steps actually run
 episodesPerMin = nDone/(wallTime/60);   
@@ -71,3 +82,5 @@ speed = struct("config",config, "nEpisodes",nDone, "nSteps",nSteps, ...
     "wallTime",wallTime, "episodesPerMin",episodesPerMin, ...
     "stepsPerSec",stepsPerSec, "episodeSteps",info.EpisodeSteps);
 save(fullfile(P.results, "M1_training_speed_" + config + ".mat"),"speed");
+
+close_system("whrobot", 0);   % 0 = close without saving: whrobot.slx on disk stays unchanged
