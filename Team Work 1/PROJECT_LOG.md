@@ -321,3 +321,33 @@ Rule of thumb: would the other team member need this to work correctly, or to un
     per-member file names.
 - Files affected: `OPEN_QUESTIONS.md` (Q7, next blocking points), `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q7, Q8.
+
+### 2026-11-25 - M1 speed measurement: new script and protocol
+- Type: decision
+- Author: Victor Gargallo with Claude (script written by Victor, guided by Claude)
+- Why: M1 asks for the episodes/min before and after optimising; the course training
+  (`trainDDPGrobot.mlx`) cannot be timed as it is (15 000 episodes, no timer).
+- Options considered:
+  - Edit `trainDDPGrobot.mlx` (tick `dotraining`, MaxEpisodes = 100): no new file; but it is
+    a course file, it is binary (git cannot show or merge the changes), and running it also
+    runs its evaluation section (known indexing bug).
+  - New `scripts/M1_training_speed.m` (chosen): course files untouched; plain text, so every
+    change is visible in git; run through `tw1_run_logged` (log and results in
+    `results/M1/`); one more file to maintain.
+- What (measurement protocol):
+  - Same environment, agent and training options as `trainDDPGrobot.mlx`; only change:
+    MaxEpisodes = 100 (speed only; the trained agent is discarded).
+  - "Before" = course settings: normal simulation mode, robot visualization on,
+    training-progress window on, no parallel training.
+  - `rng(0)` before creating the agent: same initial weights, start positions and
+    exploration noise in every measured configuration.
+  - Fresh MATLAB session (Q8), on Victor's laptop.
+  - Measured: episodes/min (asked by the assignment) and agent steps/s (does not depend on
+    the episode length, which changes as the agent learns). The wall-clock time includes
+    the initial model compilation.
+  - Each optimisation is measured separately, one change at a time; results saved as
+    `results/M1/M1_training_speed_<config>.mat`.
+  - Prediction written in the script header before the first run (Claude: 10-30,
+    Victor: 15-30 episodes/min).
+- Files affected: `scripts/M1_training_speed.m` (new), `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q7, Q8.
