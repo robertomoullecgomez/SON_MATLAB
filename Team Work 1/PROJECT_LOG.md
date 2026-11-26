@@ -473,3 +473,27 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   false, `useParallel` = false).
 - Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
 - Links: `results/M1/` (`*final_before_run*`, `*final_AB_run*`).
+
+---
+
+## M2 - Understand the reward function
+
+### 2026-11-26 - M2: change chosen (effort-term sign fixed) and training budget
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: M2 asks for one change to `rewardfun`, with a prediction written before training.
+- Options considered (details and prediction in `M2_reward_analysis.md`): fix the sign of
+  the action term (chosen: corrects the bug found; effect not obvious); larger time penalty
+  (aims at speed but may increase crashes; kept for M4); remove the action term (smallest
+  effect).
+- Budget options: 2000 episodes per training (course agent trained02: 0 % success, nothing
+  to compare); 5000 (chosen: trained05 42 % success; about 1.3 h per training with A + B,
+  2.6 h for both); 15 000 (about 3.9 h each; left for M5).
+- What: two trainings from scratch, identical except the reward (original vs sign fixed),
+  5000 episodes each, `rng(0)`, A + B; evaluation with `TW1_evaluate` (N = 1000) and action
+  effort with `scripts/M2_reward_terms.m`. Limitation: one training per reward.
+- Still to decide: how the modified `rewardfun` is loaded (proposal: a copy in
+  `rewards/sign_fixed/` placed first on the path while it is used; check that the model
+  really uses it).
+- Files affected: `M2_reward_analysis.md`, `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q2, Q11.
