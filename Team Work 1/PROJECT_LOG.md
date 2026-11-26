@@ -447,3 +447,27 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `scripts/M1_training_speed.m`, `OPEN_QUESTIONS.md` (Q12), `PROJECT_LOG.md`.
 - Links: `results/M1/` (`*after_D_par4_log.txt`, `*after_D_par2_log.txt`,
   `*B_closed_run1*`); OPEN_QUESTIONS Q12.
+
+### 2026-11-26 - M1 final measurement: before vs A + B
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: report the M1 speed-up factor with its uncertainty, using the protocol learned in C
+  (alternated runs).
+- What: `scripts/M1_training_speed.m` (100 episodes, `rng(0)`, fresh MATLAB session for every
+  run, other programs closed). "Before" (course settings: `showRobot` and `showProgress` true)
+  and A + B (both false) alternated, 3 runs each. Pause before each run: about 5 min for runs
+  1-2; for runs 3-6, until memory was back to about 55 % plus 1 min (decided during the
+  series; alternating keeps the comparison balanced).
+- Result: before 27.7, 30.1, 27.5 episodes/min (mean 28.4, sd 1.4); A + B 71.0, 58.9, 63.5
+  (mean 64.5, sd 6.1). Factor per pair x2.56, x1.96, x2.31: mean x2.28, 95 % CI x1.5-x3.0
+  (t with 2 degrees of freedom; wide because there are only 3 pairs, but every pair is above
+  x1.9). Predicted before running: Claude x2.2-x2.6, Victor x2.4.
+- Meaning: a 15 000-episode training (as for trained15) takes about 8.8 h with the course
+  settings and about 3.9 h with A + B on Victor's laptop.
+- Observations: CPU about 10 % (one of 12 logical cores) in both configurations; memory peak
+  about 88 % (before) and 82 % (A + B) with one MATLAB open.
+- Verification: the same 8647 agent steps in all six runs; `whrobot.slx` unchanged.
+- Final M1 configuration: A + B (`showRobot` = false, `showProgress` = false, `accelMode` =
+  false, `useParallel` = false).
+- Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
+- Links: `results/M1/` (`*final_before_run*`, `*final_AB_run*`).

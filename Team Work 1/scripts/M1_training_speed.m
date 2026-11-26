@@ -42,6 +42,13 @@
 %     Changed to 2 workers before running: the "Processes" profile allows at most 2
 %     (4 requested: parpool error) and 4 would not fit in memory (85 % used with one
 %     MATLAB). Re-predicted: Claude x1.0-x1.3, Victor x1.3-x1.5 over B.
+%   Final M1 measurement (before vs A + B, alternated, 3 runs each, other programs
+%   closed), predicted before running it:
+%     Claude: x2.2-x2.6 (earlier runs: before about 29, A + B 65-74 episodes/min).
+%     Victor:  x2.4 (about 29 -> 70 episodes/min), the ratio of the earlier runs;
+%             closing the other programs did not change B (70.0 vs 65-74), so I
+%             expect the same factor, now with a narrower range thanks to the
+%             alternated runs.
 
 P = tw1_setup("M1"); % paths, Simulink cache folder, creates results/M1/
 rng(0); % fixed random seed (same episodes in every run)
