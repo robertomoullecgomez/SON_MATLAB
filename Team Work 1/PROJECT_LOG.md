@@ -270,6 +270,8 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 
 ## M1 - Make training affordable
 
+**Stage summary (closed 2026-11-26):** training speed measured on Victor's laptop with a new script (`scripts/M1_training_speed.m`: 100 episodes, `rng(0)`, fresh MATLAB session). Course settings: about 28 episodes/min. Optimisations, one at a time: A (robot drawing off, in memory only) x1.6; B (training-progress window off) x1.37; C (accelerator mode) no measurable gain, not kept; D (parallel training) not feasible on the laptop (profile limit of 2 workers, memory full, model must be saved). Final measurement (alternated, 3 pairs): x2.28 (95 % CI x1.5-x3.0); a 15 000-episode training drops from about 8.8 h to about 3.9 h. Lessons: measure before optimising; on this laptop the speed drifts by up to about 15 %, so configurations are compared by alternating them. Decisions: Victor runs M1 and the long trainings; work stays on `main`. Open questions carried over: Q3, Q11, Q12 (M3).
+
 ### 2026-11-20 - Milestone scripts moved to scripts/
 - Type: convention
 - Author: Roberto Moullec with Claude.

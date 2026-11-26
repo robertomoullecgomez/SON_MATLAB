@@ -158,10 +158,35 @@ Tools: Claude (desktop app, Claude Opus 5.5). Milestone: M0 (baseline, closing w
 
 ## M1 - Make training affordable
 
-### Session notes (draft)
-- 2026-11-21, Victor Gargallo (Claude desktop app, Code tab, Claude Opus 5.5): Claude guided the run of `F_familiarization_checks` on Victor's machine (R2024b, fresh session) and analysed its log: Q6 resolved (episodes identical to Roberto's R2025b run); Q7: about 1.5 times slower than Roberto in a fresh session, not 2. It proposed keeping Victor's F results under his name and restoring Roberto's `.mat`.
-- 2026-11-21, Victor Gargallo: Claude drafted and wrote the updates to `OPEN_QUESTIONS.md` (Q6, Q7, next blocking points) and `PROJECT_LOG.md`, and the final text of V1-01 and of Victor's tool row, validated by Victor.
-- 2026-11-21, Victor Gargallo: Claude advised against separate git branches per member (conflicts already covered by the pull/commit routine and the binary-file rule; results compared through per-member file names). To be discussed with Roberto.
-- 2026-11-25, Victor Gargallo (Claude desktop app, Code tab, Claude Opus 5.5): Claude explained `trainDDPGrobot.mlx` section by section, made a private Spanish page summarising every repository file for Victor, and proposed the M1 measurement protocol (new script, 100 episodes, `rng(0)`, fresh MATLAB session, episodes/min and agent steps/s, predictions written before each run). Victor wrote `scripts/M1_training_speed.m` himself, guided step by step by Claude, who reviewed each step on disk.
-- 2026-11-25, Victor Gargallo: Claude found the visualization block in `whrobot.slx` (in a copy) and proposed switching it off in memory only (A); proposed B (no training-progress window) and C (accelerator mode), and analysed every log: before about 29 episodes/min, A x1.6, B x1.37, C no gain. Victor proposed repeating C with the laptop cooled down, which changed the conclusion (alternated runs). Claude drafted the PROJECT_LOG decision entries (options with pros and cons), validated by Victor.
-- 2026-11-25, Victor Gargallo: AI errors: Claude's predictions for A and B were wrong (overestimated A, underestimated B); it first estimated the run-to-run noise at about 7 % from two runs, but it is up to about 15 %; it proposed dropping C after two noisy runs, before Victor's cooled-down repetition.
+**Stage summary (closed 2026-11-26):** AI contributions in M1: the analysis of Victor's F run (Q6 resolved, Q7 decided); the M1 measurement protocol and the code of `scripts/M1_training_speed.m`, dictated step by step by Claude and typed and run by Victor; the proposal and analysis of four optimisations (A robot drawing off x1.6, B training-progress window off x1.37, C accelerator mode no gain, D parallel training not feasible on the laptop); the alternated final measurement (x2.28, 95 % CI x1.5-x3.0); help with the predictions; the PROJECT_LOG and OPEN_QUESTIONS entries. Mechanical checks (logs, recomputation, git) done by Claude and reviewed by Victor; Victor confirmed he can explain the script and the predictions.
+
+### 2026-11-21 to 2026-11-26 - Sessions of Victor Gargallo
+Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M1 (training speed). Sessions on 2026-11-21, 2026-11-25 and 2026-11-26.
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M1-01 | OTHER: analysis | Guided the run of `F_familiarization_checks` on Victor's machine (R2024b) and analysed its log: Q6 resolved (episodes identical to Roberto's R2025b run); Q7: about 1.5 times slower than Roberto in a fresh session, not 2 | `results/F/*_victor_R2024b.*`; OPEN_QUESTIONS Q6, Q7 | Checked by Claude (three "identical: 1" in section 7 of the log; 114.3 vs about 150-190 episodes/min); result reviewed by Victor | Q6 resolved; Q7 decided by the team | verified |
+| M1-02 | TEXT + TRANS | Drafted and wrote the updates to OPEN_QUESTIONS (Q6, Q7, new Q12), the M1 entries of PROJECT_LOG (each decision with the options considered and their pros and cons) and the final text of V1-01 | `OPEN_QUESTIONS.md`, `PROJECT_LOG.md`, `AI_use_log.md` | Victor validated every text before it was written; Claude read each file back on disk | Adopted | verified |
+| M1-03 | STRUCT | Recommended not to use per-member git branches (conflicts already covered by the pull/commit routine and the binary-file rule) | PROJECT_LOG entry of 2026-11-25 | Discussed by Victor with Roberto | Both keep working on `main` | verified |
+| M1-04 | OTHER: explanations | Explained `trainDDPGrobot.mlx` section by section; made a private Spanish page summarising every repository file for Victor (not in the repository) | Explanation in the session; private page | Checked by Claude against the code extracted from the `.mlx` (15 000 episodes, stop at average reward 2.5 over 50, buffer 1e6, minibatch 128, learning rate 5e-5, loads trained05, indexing bug); Victor had read the `.mlx` in MATLAB first | Used as the basis of the M1 script | verified |
+| M1-05 | CODE-GEN + CODE-REV | Proposed the measurement protocol (100 episodes, `rng(0)`, fresh MATLAB session, episodes/min and agent steps/s, prediction before each run) and dictated the code of `scripts/M1_training_speed.m` step by step; Victor typed it; Claude reviewed each step on disk and found errors (section titles without a space, missing underscore in the result file name) | `scripts/M1_training_speed.m` | Victor typed every line and confirmed he can explain each block; every run ended "status OK" except the two documented D failures | Adopted as the M1 script | verified |
+| M1-06 | OTHER: analysis | Found the visualization block in a copy of `whrobot.slx` and proposed optimisations A (comment it out in memory only), B (no training-progress window), C (accelerator mode) and D (parallel training, with A re-applied on every worker); analysed every log | `results/M1/`; PROJECT_LOG entries A-D | Checked by Claude: 17 logs "status OK" with 8647 agent steps and the episodes/min quoted in PROJECT_LOG, 2 D logs "FAILED" as documented; `whrobot.slx` never modified (only the initial commit touches it); reviewed by Victor | A and B kept; C not kept; D stopped (moved to Q12) | verified |
+| M1-07 | OTHER: analysis | Designed the final measurement (before vs A + B alternated, 3 runs each) and computed the factor: mean x2.28, 95 % CI x1.5-x3.0 | PROJECT_LOG entry of 2026-11-26 | Recomputed by Claude (71.0/27.7, 58.9/30.1, 63.5/27.5; t with 2 degrees of freedom); reviewed by Victor | M1 factor reported as x2.3 | verified |
+| M1-08 | OTHER: explanations | Helped Victor make his predictions with scenario tables (cost per step and the part each optimisation removes); wrote the wording of the reason for Victor's prediction for D | Predictions in the header of `scripts/M1_training_speed.m` | Victor chose every predicted number and confirmed he can explain the reasoning of each | Declared here: the wording of the D reason is Claude's | verified |
+
+**AI errors / incidents**
+- Predictions for A and B were wrong (overestimated A, underestimated B). Detected by the measurements.
+- Estimated the run-to-run noise at about 7 % from two runs; it is up to about 15 %. Detected by Claude in the C runs.
+- Proposed dropping C after two noisy runs; Victor's cooled-down, alternated repetition showed that the earlier gain was noise. Detected by Victor.
+- Assumed MATLAB counted only 2 cores (hybrid CPU); MATLAB detects 10, and the limit of 2 is in the "Processes" cluster profile. Detected by Victor's checks (`feature('numcores')`, `parcluster`).
+- Proposed `onCleanup` to close the model after a failure; it does not work in a script run in the base workspace. Detected by Claude before it was implemented.
+- Did not foresee that parallel training requires the model saved and unchanged (incompatible with A in memory): one failed run, and MATLAB asked to save `whrobot` (Victor answered No; `whrobot.slx` checked unchanged).
+
+**Team decisions this milestone (human)**
+- Q7: Victor runs M1 and the long trainings; both keep working on `main` (Victor with Roberto).
+- One change at a time, with a written prediction before every run (professor's rule).
+- Victor writes the code himself, guided by Claude.
+- Repeat C with the laptop cooled down and alternate configurations (Victor).
+- Try D with a 30-45 min limit; stop it when not feasible.
+- New open question Q12 (lab virtual desktop); parallel training moved there.
+- Complete the 3 pairs of the final measurement; final M1 configuration A + B, factor x2.3.

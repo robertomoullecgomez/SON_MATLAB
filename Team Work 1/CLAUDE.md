@@ -48,6 +48,15 @@ The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB
 - These are the baseline numbers for every later comparison (same seed and N).
 - Figures: only the `TW1_evaluate` figure is used for now (OPEN_QUESTIONS Q9).
 
+## M1 results (training speed; 2026-11-21/26; Victor's laptop, R2024b; script `scripts/M1_training_speed.m`; details in PROJECT_LOG, M1)
+- Measured: training episodes/min with the course training settings (`trainDDPGrobot.mlx`), 100 episodes, `rng(0)`, fresh MATLAB session.
+- Course settings: about 28 episodes/min. Final configuration A + B: about 64 episodes/min. Factor x2.28 (95 % CI x1.5-x3.0; 3 alternated pairs).
+- A: comment out the block `whrobot/visualization` in memory only (never save the model). B: "Plots","none" in `rlTrainingOptions`. C (accelerator mode): no measurable gain. D (parallel training): not feasible on Victor's laptop (cluster profile limited to 2 workers, memory full, needs the model saved and unchanged); see Q12.
+- Every long training uses A + B. A 15 000-episode training takes about 3.9 h on Victor's laptop.
+- With `rng(0)` the training is reproducible episode by episode (8647 agent steps in 100 episodes): a change that does not alter the learning must give the same count.
+- The speed on Victor's laptop drifts by up to about 15 %: compare configurations by alternating runs.
+- If MATLAB asks "Save whrobot before closing?", always answer No.
+
 ## Known issues / open points
 - `trainDDPGrobot.mlx` indexes `simout(succeeded)` with a vector of the wrong length (fixed in `TW1_evaluate`). Do not reuse its numbers.
 - Edge case: madeit and collided in the same step gives reward ~ +3 > 0, counted as success.
