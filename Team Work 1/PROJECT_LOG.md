@@ -497,3 +497,20 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   really uses it).
 - Files affected: `M2_reward_analysis.md`, `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q2, Q11.
+
+### 2026-11-26 - M2: how the modified rewardfun is loaded, and check
+- Type: infrastructure
+- Author: Victor Gargallo with Claude (code written by Victor, guided by Claude)
+- Why: `whrobot.slx` calls `rewardfun` by name, so a renamed copy cannot be used without
+  changing the model; the course `rewardfun.mlx` must stay unchanged.
+- What: `rewards/sign_fixed/rewardfun.m`: a copy of the course function with one change
+  (effort term -0.01*sum(action.^2)). It is used only when its folder is added first on the
+  path (`addpath`) and removed afterwards (`rmpath`); `which("rewardfun")` is printed.
+  `scripts/M2_reward_terms.m` gained the switch `rewardVariant` ("original" / "sign_fixed").
+- Verification (trained15, 100 episodes, `rng(0)`): `which` points to the copy; the reward
+  recomputed with the fixed sign equals the reward logged by Simulink (max difference
+  2.8e-17), so the model really uses the copy (no stale compiled version); Q2 check: last-step
+  reward at least +4.994 at the goal and at most -2.098 at a crash. Course files unchanged.
+- Files affected: `rewards/sign_fixed/rewardfun.m` (new), `scripts/M2_reward_terms.m`,
+  `PROJECT_LOG.md`.
+- Links: `results/M2/M2_reward_terms_sign_fixed_log.txt`; OPEN_QUESTIONS Q2.

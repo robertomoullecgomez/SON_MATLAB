@@ -1,0 +1,18 @@
+=== M2_reward_terms | started 2026-11-26 11:18:16 | MATLAB 24.2.0.2712019 (R2024b) ===
+Reward variant: sign_fixed | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\sign_fixed\rewardfun.m
+Episode 1 data sizes: observation [6 1 42], action [2 1 41], reward [41 1]
+
+Alignment check (max |recomputed - logged|, all steps but the last):
+  state after the action  2.78e-17
+  state before the action 1.67e-02
+  -> using 'after'
+  terminal term: 97 goal (+5), 3 crash (-2), 0 timeout (0), 0 other
+
+Mean sum of each term per episode:
+  outcome     n  steps        goal_y      centre_x          time          spin  action_bonus  terminal     total
+  goal       97   29.5         0.966         0.921        -4.136        -0.009        -0.269      5.00      2.47
+  crash       3    4.0         0.097         0.104        -0.560        -0.003        -0.074     -2.00     -2.44
+
+Q2 check: last-step reward, min over goal episodes 4.994 (must be > 0), max over crash episodes -2.098 (must be < 0)
+
+=== finished | wall clock 23.2 s | status OK ===

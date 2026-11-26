@@ -19,6 +19,15 @@ P = tw1_setup("M2");    % paths, Simulink cache folder, creates results/M2/
 rng(0);                 % fixed random seed (same start positions in every run)
 N = 100;                % episodes to simulate
 
+rewardVariant = "sign_fixed";   % "original" (course rewardfun) or "sign_fixed" (M2 change)
+if rewardVariant == "sign_fixed"
+    addpath(fullfile(P.root, "rewards", "sign_fixed"));   % first on the path: shadows the course rewardfun
+    effortSign = -1;                                      % effort term is a penalty
+else
+    effortSign = +1;                                      % course rewardfun: effort term is a bonus
+end
+fprintf("Reward variant: %s | rewardfun used: %s\n", rewardVariant, which("rewardfun"));
+
 S = load(fullfile(P.course, "trainedDDPG.mat"));
 agent = S.trained15;    % the baseline agent
 
@@ -44,7 +53,7 @@ fprintf("Episode 1 data sizes: observation %s, action %s, reward %s\n", ...
 %% Recompute the terms of rewardfun at every step
 % rows: goal_y, centre_x, time, spin, action_bonus (states s: 6 x T, actions a: 2 x T)
 terms = @(s, a) [0.06*exp(-3*s(2,:)/10); 0.05*exp(-8*(s(1,:)/10).^2); ...
-                 -0.14*ones(1, size(s,2)); -0.001*s(6,:).^2; 0.01*sum(a.^2, 1)];
+                 -0.14*ones(1, size(s,2)); -0.001*s(6,:).^2; effortSign*0.01*sum(a.^2, 1)];
 
 sumAfter = zeros(N, 5);  sumBefore = zeros(N, 5);   % per-episode sum of each term
 errAfter = zeros(N, 1);  errBefore = zeros(N, 1);   % max |recomputed - logged| per episode
@@ -99,5 +108,12 @@ end
 
 results = struct("N",N, "alignment",align, "errAfter",errAfter, "errBefore",errBefore, ...
     "termNames",names, "termSums",sums, "terminal",terminal, "nSteps",nSteps);
-save(fullfile(P.results, "M2_reward_terms.mat"), "results");
+save(fullfile(P.results, "M2_reward_terms_" + rewardVariant + ".mat"), "results");
+%% Q2 check: last-step reward positive at the goal, negative at a crash (real episodes)
+fprintf("\nQ2 check: last-step reward, min over goal episodes %.3f (must be > 0), max over crash episodes %.3f (must be < 0)\n", ...
+    min(rewLast(isGoal)), max(rewLast(isCrash)));
+
 close_system("whrobot", 0);   % close without saving: whrobot.slx stays unchanged
+if rewardVariant == "sign_fixed"
+    rmpath(fullfile(P.root, "rewards", "sign_fixed"));   % back to the course rewardfun
+end
