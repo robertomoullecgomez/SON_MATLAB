@@ -417,3 +417,33 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Verification: the same 8647 agent steps in all six C/B runs; `whrobot.slx` unchanged.
 - Files affected: `scripts/M1_training_speed.m`, `PROJECT_LOG.md`.
 - Links: `results/M1/` (`*after_C_accel_run*`, `*B_cool_run*`, `*C_cool_run*`).
+
+### 2026-11-26 - M1 optimisation D (parallel training): not feasible on Victor's laptop
+- Type: decision
+- Author: Victor Gargallo with Claude (code written by Victor, guided by Claude)
+- Why: the training used about one of the laptop's 10 cores; parallel training
+  (`UseParallel`) simulates episodes on several workers while the main MATLAB learns. It is
+  the only candidate that adds resources instead of removing work.
+- Options considered: number of workers (10: no memory; 4: chosen, estimated to fit; 2: safe
+  but smaller gain); pool start-up inside or outside the timer (outside, printed separately).
+  Known drawback: D changes how the agent learns (workers act with a slightly older actor;
+  experience order changes), so the 8647-step check no longer applies.
+- What happened:
+  - Other programs closed (memory: about 55 % without MATLAB, about 85 % with MATLAB
+    training). B measured again in these conditions: 70.0 episodes/min (8647 steps).
+  - 4 workers: `parpool` error. The "Processes" cluster profile of this MATLAB allows at most
+    2 workers (`parcluster("Processes").NumWorkers` = 2), although MATLAB detects 10 physical
+    cores. Not changed (persistent MATLAB setting; 4 would not fit in memory anyway).
+  - 2 workers: the pool started (memory up to 98 %, CPU about 10 %), but `train` refused:
+    "The model 'whrobot' has unsaved changes. The model must be saved before running parallel
+    simulations." Parallel training is incompatible with applying A in memory only.
+- Decision: D stopped (time limit of 30-45 min agreed beforehand). Not feasible on this
+  laptop: profile limit of 2 workers, memory full with 2 workers, and A would need another
+  implementation (e.g. an empty `plotRobot` only on the workers' path). Parallel training
+  moved to Q12 (lab virtual desktop). Switch `useParallel` kept in the script, set to false.
+- Rule (incident): when a run fails after A was applied, `whrobot` stays open with unsaved
+  changes; if MATLAB asks "Save whrobot before closing?", always answer No (saving would
+  modify the course model). Checked with git after both failures: `whrobot.slx` unchanged.
+- Files affected: `scripts/M1_training_speed.m`, `OPEN_QUESTIONS.md` (Q12), `PROJECT_LOG.md`.
+- Links: `results/M1/` (`*after_D_par4_log.txt`, `*after_D_par2_log.txt`,
+  `*B_closed_run1*`); OPEN_QUESTIONS Q12.

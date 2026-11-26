@@ -1,0 +1,35 @@
+=== M1_training_speed | started 2026-11-26 09:10:42 | MATLAB 24.2.0.2712019 (R2024b) ===
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 2 workers.
+Error using rl.internal.trainmgr.context.OnlineTrainingContext/setupEnv (line 106)
+The model 'whrobot' has unsaved changes. The model must be saved before running parallel simulations.
+
+Error in rl.internal.train.OffPolicyTrainer/run_internal_ (line 124)
+            setupEnv(context);
+            ^^^^^^^^^^^^^^^^^^
+Error in rl.internal.train.OffPolicyTrainer/run_ (line 39)
+            result = run_internal_(this);
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in rl.internal.train.Trainer/run (line 8)
+            result = run_(this);
+            ^^^^^^^^^^^^^^^^^^^^
+Error in rl.internal.trainmgr.OnlineTrainingManager/run_ (line 123)
+            trainResult = run(trainer);
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in rl.internal.trainmgr.TrainingManager/run (line 4)
+            result = run_(this);
+            ^^^^^^^^^^^^^^^^^^^^
+Error in rl.agent.AbstractAgent/train (line 86)
+    trainingResult = run(tm);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in M1_training_speed (line 116)
+info = train(agent,env,trainOpts);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in tw1_run_logged (line 31)
+evalin("base", "tw1LogOut__ = evalc(""" + inner + """);");
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== finished | wall clock 56.2 s | status FAILED ===

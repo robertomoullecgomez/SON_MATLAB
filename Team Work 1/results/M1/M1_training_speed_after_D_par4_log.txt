@@ -1,0 +1,18 @@
+=== M1_training_speed | started 2026-11-26 09:04:28 | MATLAB 24.2.0.2712019 (R2024b) ===
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Error using parpool (line 133)
+Too many workers requested. The cluster "Processes" has the NumWorkers property set to a maximum of 2 workers but 4 workers were requested.
+Either request a number of workers less than NumWorkers, or increase the value of the NumWorkers property for the cluster (up to a maximum
+of 512 for the Local cluster).
+
+Error in M1_training_speed (line 75)
+    pool = parpool("Processes", nWorkers);    % start the workers
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 112)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in tw1_run_logged (line 31)
+evalin("base", "tw1LogOut__ = evalc(""" + inner + """);");
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+=== finished | wall clock 19.4 s | status FAILED ===

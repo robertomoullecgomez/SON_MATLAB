@@ -32,6 +32,16 @@
 %             slower than B (x0.8) because the build is timed. Accelerator only
 %             speeds up the Simulink part of each ~10.8 ms step, which I guess is
 %             about a third (the rest is the agent's network update).
+%   Optimisation D (parallel training, 4 workers; A and B kept on), predicted before running it:
+%     Claude: x1.1-x1.6 over B (learning stays serial in the client; heat, slow
+%             efficiency cores and communication eat part of the gain).
+%     Victor: x1.5-x2 over B (about 105-140 episodes/min). The simulation of each
+%             step is split over 4 workers; if learning (which stays in the main
+%             MATLAB) is about half of the ~10.5 ms step or less, the gain is
+%             x1.6-x2.1, a bit less because of heat on the 15 W CPU.
+%     Changed to 2 workers before running: the "Processes" profile allows at most 2
+%     (4 requested: parpool error) and 4 would not fit in memory (85 % used with one
+%     MATLAB). Re-predicted: Claude x1.0-x1.3, Victor x1.3-x1.5 over B.
 
 P = tw1_setup("M1"); % paths, Simulink cache folder, creates results/M1/
 rng(0); % fixed random seed (same episodes in every run)
@@ -39,6 +49,9 @@ nEpisodes=100;  % short run: we measure speed, not train a good agent
 showRobot = false;   % course setting: true (robot drawn at every step); A: false
 showProgress = false;   % course setting: true (training-progress window); B: false
 accelMode = false;   % course setting: false (normal mode); C: true (accelerator), tested: no gain
+useParallel = false;   % course setting: false; D: true (parallel training), tested: not feasible on this laptop (see PROJECT_LOG)
+nWorkers = 2;         % D: number of parallel workers (limited by the 16 GB of memory)
+
 %% Environment (as in trainDDPGrobot.mlx)
 obsInfo = rlNumericSpec([6 1]);
 actInfo = rlNumericSpec([2 1],"UpperLimit",1,"LowerLimit",-1);
@@ -56,6 +69,20 @@ end
 if accelMode
     load_system("whrobot");
     set_param("whrobot", "SimulationMode", "accelerator");
+end
+
+%% Optimisation D: parallel workers (started outside the timed train call)
+if useParallel
+    delete(gcp("nocreate"));                  % close any pool left from an earlier run
+    tPool = tic;
+    pool = parpool("Processes", nWorkers);    % start the workers
+    poolTime = toc(tPool);
+    if ~showRobot                             % A must also be applied on every worker
+        spmd
+            load_system("whrobot");
+            set_param("whrobot/visualization", "Commented", "on");
+        end
+    end
 end
 %% Agent (as in  trainDDPGrobot.mlx)
 dt = 0.25;
@@ -80,6 +107,7 @@ trainOpts = rlTrainingOptions(...
     "MaxStepsPerEpisode",maxsteps,...
     "MaxEpisodes",nEpisodes,...
     "Plots",plotsOption,...
+    "UseParallel",useParallel,...
     "ScoreAveragingWindowLength",50,...
     "StopTrainingCriteria","AverageReward",...
     "StopTrainingValue",2.5);
@@ -90,7 +118,7 @@ wallTime = toc(tStart);
 
 
 %% Speed: print and save
-config = "final_AB"; % which configuration was measured (later: "after_<change>")
+config = "final_AB"; % which configuration was measured 
 nDone = numel(info.EpisodeSteps);   % episodes actually run
 nSteps = sum(info.EpisodeSteps);    % agent steps actually run
 episodesPerMin = nDone/(wallTime/60);   
@@ -104,10 +132,25 @@ fprintf("  Episodes per minute    %.1f\n", episodesPerMin);
 fprintf("  Agent steps per second %.1f\n", stepsPerSec);
 fprintf("  Simulation mode        %s | fast restart %s\n", ...
     get_param("whrobot","SimulationMode"), env.UseFastRestart);
-
+if useParallel
+    fprintf("  Parallel pool          %d workers, started in %.1f s (not timed)\n", ...
+        pool.NumWorkers, poolTime);
+    spmd
+        if bdIsLoaded("whrobot")
+            visState = string(get_param("whrobot/visualization", "Commented"));
+        else
+            visState = "model not loaded";
+        end
+    end
+    for w = 1:numel(visState)
+        fprintf("  Worker %d: visualization commented = %s\n", w, visState{w});
+    end
+end
 speed = struct("config",config, "nEpisodes",nDone, "nSteps",nSteps, ...
     "wallTime",wallTime, "episodesPerMin",episodesPerMin, ...
     "stepsPerSec",stepsPerSec, "episodeSteps",info.EpisodeSteps);
 save(fullfile(P.results, "M1_training_speed_" + config + ".mat"),"speed");
-
+if useParallel
+    delete(gcp("nocreate"));   % stop the workers (their in-memory model is discarded)
+end
 close_system("whrobot", 0);   % 0 = close without saving: whrobot.slx on disk stays unchanged

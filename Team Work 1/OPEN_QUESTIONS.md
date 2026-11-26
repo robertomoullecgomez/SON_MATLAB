@@ -8,7 +8,7 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI).
+- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train).
 
 ## Summary
 
@@ -24,6 +24,7 @@ Questions that block or condition decisions. Update the status when something ch
 | Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | - |
 | Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | decided | Does not affect M0 results (only wall-clock time) | - |
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
+| Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | open | Train on Victor's laptop (Q7) | M3: before planning the training budget |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
 
 ## Details
@@ -105,3 +106,12 @@ Questions that block or condition decisions. Update the status when something ch
 - **Working assumption:** N = 1000 for everything shown in a table or figure of the report or presentation; smaller N only for exploration that is not reported.
 - **Answer:** -
 
+### Q12 (B) - Train on the lab's virtual desktop?
+- **Context:** the professor offers remote access to lab machines (Terra VDI, ATENEA; not copied to `ASSIGNMENT.md` because it contains shared credentials). M1 measured about 70 episodes/min on Victor's laptop (16 GB, 15 W CPU, about 15 % speed drift between runs); a 15 000-episode training would take about 3.6 h there, and M3-M5 need several trainings.
+- **Unknown:** the machines' CPU, memory, MATLAB version and toolboxes (Parallel Computing Toolbox), and whether sessions have a time limit or close when idle (a long training could be cut).
+- **Action:** log in once and note those characteristics; if promising, run `M1_training_speed` there (short test). Speeds measured there are not comparable with the laptop's, so M1 would need its own before/after there.
+- **Credentials:** never stored in the repository or given to Claude.
+- **Parallel training (M1, 2026-11-26):** not feasible on Victor's laptop (cluster profile limited to 2 workers; memory at 98 % with 2 workers). To be tested on the lab machines if they have more memory and cores; it needs another way to switch the robot drawing off, because parallel training requires the model saved and unchanged.
+- **Working assumption:** train on Victor's laptop (Q7).
+- **Needed by:** M3, before planning the training budget.
+- **Answer:** -
