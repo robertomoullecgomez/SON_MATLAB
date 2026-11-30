@@ -8,7 +8,7 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train).
+- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train), Q13 (training cost).
 
 ## Summary
 
@@ -25,6 +25,7 @@ Questions that block or condition decisions. Update the status when something ch
 | Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | decided | Does not affect M0 results (only wall-clock time) | - |
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
 | Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | open | Train on Victor's laptop (Q7) | M3: before planning the training budget |
+| Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | open | Keep the course defaults; long trainings in a fresh MATLAB session with the laptop idle | M3: before planning the training budget |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
 
 ## Details
@@ -112,6 +113,15 @@ Questions that block or condition decisions. Update the status when something ch
 - **Action:** log in once and note those characteristics; if promising, run `M1_training_speed` there (short test). Speeds measured there are not comparable with the laptop's, so M1 would need its own before/after there.
 - **Credentials:** never stored in the repository or given to Claude.
 - **Parallel training (M1, 2026-11-26):** not feasible on Victor's laptop (cluster profile limited to 2 workers; memory at 98 % with 2 workers). To be tested on the lab machines if they have more memory and cores; it needs another way to switch the robot drawing off, because parallel training requires the model saved and unchanged.
+- **Update (2026-11-30):** the 3.6 h estimate does not hold for long trainings: 15 000 episodes would take about 20-50 h on Victor's laptop (Q13). This makes faster machines more relevant.
 - **Working assumption:** train on Victor's laptop (Q7).
+- **Needed by:** M3, before planning the training budget.
+- **Answer:** -
+
+### Q13 (A) - Cost of learning per episode: change the agent's learning options?
+- **Context:** M2 (PROJECT_LOG 2026-11-30): 5000 episodes took 17.3 h (training 1) and 7.0 h (training 2) with identical options. With the defaults (`LearningFrequency` = -1, `MaxMiniBatchPerEpoch` = 100) DDPG learns at the end of every episode with up to 100 mini-batches, whatever the episode length; in a diagnostic run the cost per episode grew from 1 s to about 14 s in the first 500 episodes. A 15 000-episode training would take about 20-50 h on Victor's laptop.
+- **Options:** keep the defaults (same as the course; long trainings barely affordable); learn every N steps (`LearningFrequency`) or use fewer mini-batches per episode (`MaxMiniBatchPerEpoch`): faster, but it changes the learning (fewer updates per sample), so it is a training change (one at a time, with a prediction); train on faster machines (Q12).
+- **Also open:** why the cost keeps growing once the buffer passes 12 800 samples, and why two runs with the same options differ by 2.5x (session state and laptop use are the hypothesis).
+- **Working assumption:** keep the course defaults; run long trainings in a fresh MATLAB session with the laptop idle.
 - **Needed by:** M3, before planning the training budget.
 - **Answer:** -

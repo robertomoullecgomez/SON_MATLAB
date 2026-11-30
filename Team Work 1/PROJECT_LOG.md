@@ -514,3 +514,66 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `rewards/sign_fixed/rewardfun.m` (new), `scripts/M2_reward_terms.m`,
   `PROJECT_LOG.md`.
 - Links: `results/M2/M2_reward_terms_sign_fixed_log.txt`; OPEN_QUESTIONS Q2.
+
+### 2026-11-30 - M2: both trainings done
+- Type: result
+- Author: Victor Gargallo with Claude
+- What: `scripts/M2_train.m`, 5000 episodes each, `rng(0)`, A + B, course agent and options.
+
+  | | Original reward | Sign fixed |
+  |---|---|---|
+  | `rewardfun` used (printed by `which`) | course `rewardfun.mlx` | `rewards/sign_fixed/rewardfun.m` |
+  | Agent steps (per episode) | 229 318 (45.9) | 190 786 (38.2) |
+  | Wall-clock time | 1036.9 min (17.3 h) | 420.7 min (7.0 h) |
+  | Mean reward, last 100 episodes | +1.23 | -0.14 |
+  | Status | OK | OK |
+
+- The mean training reward is not comparable between the two agents: each is measured with its
+  own reward (the fixed one subtracts the effort term instead of adding it). The comparison is
+  made with `TW1_evaluate`, N = 1000 (next step).
+- `M2_train.m` stays committed with `rewardVariant = "original"`; training 2 was run with
+  "sign_fixed" (each log records the variant and the `rewardfun` file used).
+- Training 1 ended at 04:49 on 2026-11-27; a Ctrl+C pressed later that morning had no effect.
+- Files affected: `results/M2/M2_agent_original.mat`, `results/M2/M2_agent_sign_fixed.mat`,
+  `results/M2/M2_train_original_log.txt`, `results/M2/M2_train_sign_fixed_log.txt`.
+- Links: `M2_reward_analysis.md` (prediction).
+
+### 2026-11-30 - Long trainings much slower than M1 predicted (diagnosed in part)
+- Type: incident
+- Author: Victor Gargallo with Claude (diagnostic script written by Victor, guided by Claude)
+- What happened: the M2 budget assumed about 1.3 h per 5000-episode training (M1). Training 1
+  took 17.3 h and training 2 took 7.0 h, with identical options.
+- Diagnostic (`scripts/M2_train_speed_check.m`, fresh MATLAB session, original reward, same
+  settings, 500 episodes in 5 chunks of 100 with the same agent; prediction written before
+  running: steps per second fall chunk by chunk as the experience buffer grows):
+
+  | Episodes | Steps per episode | Steps/s | Buffer | Seconds per episode |
+  |---|---|---|---|---|
+  | 1-100 | 86.5 | 83.3 | 8647 | 1.0 |
+  | 101-200 | 68.4 | 11.3 | 15 491 | 6.0 |
+  | 201-300 | 41.8 | 5.3 | 19 667 | 7.9 |
+  | 301-400 | 22.2 | 1.9 | 21 888 | 11.7 |
+  | 401-500 | 17.9 | 1.3 | 23 677 | 13.9 |
+
+  The first chunk gave 8647 steps (same as M1): identical setup. The prediction holds (steps/s
+  fall), but the cost is per episode, not per step: episodes get shorter and each one takes longer.
+- Cause, explained in part: with the default agent options (`LearningFrequency` = -1,
+  `MaxMiniBatchPerEpoch` = 100, `NumEpoch` = 1, printed from the agent), DDPG learns at the end
+  of each episode with a number of mini-batches that depends on the buffer length, up to 100
+  (MathWorks documentation, `rlDDPGAgentOptions`). This explains a per-episode cost and the jump
+  after the first 100 episodes. Not explained (open, Q13): the cost keeps growing after the
+  buffer passes 12 800 samples (100 x 128), where it should be constant; and the same options
+  gave 12.4 s per episode on average in training 1 and 5.1 s in training 2. Differences between
+  the two runs: training 1 ran during the day, in a MATLAB session opened earlier and used for
+  other scripts; training 2 ran at night, in a fresh session, with the laptop idle (hypothesis:
+  session state and laptop use explain part of it; not tested).
+- Consequences: (1) M1 measured only the first 100 episodes, where this cost is still small: the
+  x2.28 gain and the "15 000 episodes in about 3.9 h" estimate do not hold for long trainings;
+  15 000 episodes would take about 20-50 h on Victor's laptop (5.1-12.4 s per episode; not
+  measured beyond 5000 episodes). (2) Long trainings are run in a fresh MATLAB session with the
+  laptop idle. (3) Reducing the learning cost changes how the agent learns: a training decision
+  for M3 (Q13).
+- Files affected: `scripts/M2_train_speed_check.m` (new), `results/M2/M2_train_speed_check_log.txt`,
+  `results/M2/M2_train_speed_check_progress.txt`, `results/M2/M2_train_speed_check.mat`,
+  `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q12, Q13.

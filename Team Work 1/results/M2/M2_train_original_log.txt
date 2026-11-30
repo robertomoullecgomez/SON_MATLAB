@@ -1,0 +1,10 @@
+=== M2_train | started 2026-11-26 11:32:15 | MATLAB 24.2.0.2712019 (R2024b) ===
+Reward variant: original | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\reinforcementlearning_course_files\rewardfun.mlx
+
+=== Training: original ===
+  Episodes run                    5000
+  Agent steps run                 229318
+  Wall-clock time                 1036.9 min (4.8 episodes/min)
+  Mean reward, last 100 episodes  1.23
+
+=== finished | wall clock 62216.4 s | status OK ===
