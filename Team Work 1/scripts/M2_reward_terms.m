@@ -1,25 +1,34 @@
 %% M2_reward_terms.m
-% SON - Team Work 1 - Milestone 2: size of each rewardfun term in real episodes.
+% SON - Team Work 1 - Milestone 2: size of each rewardfun term, and the action
+% effort, in real episodes of one agent.
 %
-% Run through the logger so that the full output is saved:
-%   tw1_run_logged("M2_reward_terms", "results/M2/M2_reward_terms_log.txt")
+% Set agentName and rewardVariant below, then run through the logger so that
+% the full output is saved, e.g.:
+%   tw1_run_logged("M2_reward_terms", "results/M2/M2_reward_terms_M2_agent_sign_fixed_log.txt")
 %
-% Simulates N episodes of trained15 (random starts, rng(0), robot drawing off
-% in memory only) and recomputes every term of rewardfun at every step, then
-% sums each term per episode. Check: the recomputed sum must equal the reward
-% logged by Simulink. Exploration only: no performance number is reported.
+% Simulates N episodes of the agent chosen in agentName (random starts, rng(0),
+% robot drawing off in memory only) with the rewardfun it was trained with
+% (OPEN_QUESTIONS Q2), recomputes every term of rewardfun at every step and sums
+% each term per episode. Check: the recomputed sum must equal the reward logged
+% by Simulink. The action effort (mean sum(a.^2) per step, N = 1000) is reported
+% in M2; the term sizes are exploration only. Success and time numbers always
+% come from TW1_evaluate, never from this script.
 % Does not modify any course file.
 %
-% Prediction (written before the first run), per episode of trained15:
+% Prediction (written before the first run, trained15), per episode:
 %   time term -0.14 per step: about -4 (about 29 steps); goal_y and centre_x
 %   terms: about +1 each; spin term: almost 0; action bonus: up to +0.6;
 %   madeit +5 in successful episodes.
+% Prediction for the M2 agents: see M2_reward_analysis.md (written before training).
 
 P = tw1_setup("M2");    % paths, Simulink cache folder, creates results/M2/
 rng(0);                 % fixed random seed (same start positions in every run)
-N = 100;                % episodes to simulate
+N = 1000;                % episodes to simulate
 
-rewardVariant = "sign_fixed";   % "original" (course rewardfun) or "sign_fixed" (M2 change)
+agentName     = "M2_agent_sign_fixed";   % "trained15", "M2_agent_original" or "M2_agent_sign_fixed"
+rewardVariant = "sign_fixed";            % reward the agent was trained with ("original" for trained15 and M2_agent_original)
+assert(agentName == "trained15" || agentName == "M2_agent_" + rewardVariant, ...
+    "Q2: an M2 agent is simulated with the reward it was trained with");
 if rewardVariant == "sign_fixed"
     addpath(fullfile(P.root, "rewards", "sign_fixed"));   % first on the path: shadows the course rewardfun
     effortSign = -1;                                      % effort term is a penalty
@@ -28,8 +37,11 @@ else
 end
 fprintf("Reward variant: %s | rewardfun used: %s\n", rewardVariant, which("rewardfun"));
 
-S = load(fullfile(P.course, "trainedDDPG.mat"));
-agent = S.trained15;    % the baseline agent
+if agentName == "trained15"
+    S = load(fullfile(P.course, "trainedDDPG.mat"));  agent = S.trained15;   % baseline agent
+else
+    S = load(fullfile(P.results, agentName + ".mat"), "agent");  agent = S.agent;   % M2 agent
+end
 
 %% Environment (as in trainDDPGrobot.mlx)
 obsInfo = rlNumericSpec([6 1]);
@@ -59,12 +71,13 @@ sumAfter = zeros(N, 5);  sumBefore = zeros(N, 5);   % per-episode sum of each te
 errAfter = zeros(N, 1);  errBefore = zeros(N, 1);   % max |recomputed - logged| per episode
 lastAfter = zeros(N, 1); lastBefore = zeros(N, 1);  % terms 1-5 at the last step
 rewLast = zeros(N, 1);   nSteps = zeros(N, 1);
-
+effort = zeros(N, 1);   % per-episode sum of sum(a.^2) over the steps
 for i = 1:N
     obs = squeeze(simout(i).Observation.obs1.Data);   % 6 x (T+1): includes the start state
     rew = simout(i).Reward.Data(:)';                  % 1 x T
     T   = numel(rew);
     act = reshape(simout(i).Action.act1.Data, 2, T);  % 2 x T
+    effort(i) = sum(act.^2, "all");
     tA = terms(obs(:, 2:T+1), act);                   % with the state AFTER each action
     tB = terms(obs(:, 1:T),   act);                   % with the state BEFORE each action
     sumAfter(i,:) = sum(tA, 2)';   sumBefore(i,:) = sum(tB, 2)';
@@ -105,10 +118,11 @@ for g = 1:3
     fprintf(" %13.3f", mean(sums(k, :), 1));
     fprintf(" %9.2f %9.2f\n", mean(terminal(k)), mean(sum(sums(k, :), 2) + terminal(k)));
 end
-
+fprintf("\nAction effort, mean sum(a.^2) per step (max 2): all episodes %.3f, goal episodes %.3f\n", ...
+    sum(effort)/sum(nSteps), sum(effort(isGoal))/sum(nSteps(isGoal)));
 results = struct("N",N, "alignment",align, "errAfter",errAfter, "errBefore",errBefore, ...
-    "termNames",names, "termSums",sums, "terminal",terminal, "nSteps",nSteps);
-save(fullfile(P.results, "M2_reward_terms_" + rewardVariant + ".mat"), "results");
+    "termNames",names, "termSums",sums, "terminal",terminal, "nSteps",nSteps,"effort",effort, "agentName",agentName);
+save(fullfile(P.results, "M2_reward_terms_" + agentName + ".mat"), "results");
 %% Q2 check: last-step reward positive at the goal, negative at a crash (real episodes)
 fprintf("\nQ2 check: last-step reward, min over goal episodes %.3f (must be > 0), max over crash episodes %.3f (must be < 0)\n", ...
     min(rewLast(isGoal)), max(rewLast(isCrash)));
