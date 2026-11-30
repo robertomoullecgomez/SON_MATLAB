@@ -81,11 +81,15 @@ for i = 1:N
     tA = terms(obs(:, 2:T+1), act);                   % with the state AFTER each action
     tB = terms(obs(:, 1:T),   act);                   % with the state BEFORE each action
     sumAfter(i,:) = sum(tA, 2)';   sumBefore(i,:) = sum(tB, 2)';
-    errAfter(i)  = max(abs(rew(1:T-1) - sum(tA(:, 1:T-1), 1)));   % last step excluded:
-    errBefore(i) = max(abs(rew(1:T-1) - sum(tB(:, 1:T-1), 1)));   % it adds +5 or -2
+    if T > 1   % a 1-step episode has no step to check (its only step is the last one)
+        errAfter(i)  = max(abs(rew(1:T-1) - sum(tA(:, 1:T-1), 1)));   % last step excluded:
+        errBefore(i) = max(abs(rew(1:T-1) - sum(tB(:, 1:T-1), 1)));   % it adds +5 or -2
+    end
     lastAfter(i) = sum(tA(:, T));  lastBefore(i) = sum(tB(:, T));
     rewLast(i) = rew(T);           nSteps(i) = T;
 end
+fprintf("Episodes with a single step (no alignment check): %d\n", nnz(nSteps == 1));
+
 
 %% Choose the alignment that reproduces the logged reward
 useAfter = max(errAfter) < max(errBefore);
