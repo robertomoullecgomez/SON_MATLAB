@@ -1,0 +1,45 @@
+=== M2_evaluate | started 2026-11-30 17:21:51 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Agent: original | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\reinforcementlearning_course_files\rewardfun.mlx ===
+
+Evaluating "M2 original (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M2 original (N=1000, seed 0)   (N = 1000, 670 s wall clock)
+--------------------------------------------------------
+  Success              988     98.8 %
+  Crash                 12      1.2 %
+  Timeout                0      0.0 %
+  Mean time to goal   7.304 s   (95% CI +/- 0.061)
+  Median / std        7.250 s / 0.974 s
+  Min / max            4.50 s / 10.50 s
+  Penalised mean      7.577 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success   988 / 1000 =  98.8 %
+  Crash      12 / 1000 =   1.2 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal: 7.304 s, 95 % CI +/- 0.061 s
+  Penalised mean time: 7.577 s
+
+=== Agent: sign_fixed | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\sign_fixed\rewardfun.m ===
+
+Evaluating "M2 sign_fixed (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M2 sign_fixed (N=1000, seed 0)   (N = 1000, 679 s wall clock)
+--------------------------------------------------------
+  Success              986     98.6 %
+  Crash                 14      1.4 %
+  Timeout                0      0.0 %
+  Mean time to goal   7.646 s   (95% CI +/- 0.068)
+  Median / std        7.750 s / 1.091 s
+  Min / max            4.75 s / 11.25 s
+  Penalised mean      7.959 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success   986 / 1000 =  98.6 %
+  Crash      14 / 1000 =   1.4 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal: 7.646 s, 95 % CI +/- 0.068 s
+  Penalised mean time: 7.959 s
+
+Reference trained15 (M0): success 98.9 %, mean time 7.235 +/- 0.063 s, penalised 7.486 s
+
+=== finished | wall clock 1417.1 s | status OK ===
