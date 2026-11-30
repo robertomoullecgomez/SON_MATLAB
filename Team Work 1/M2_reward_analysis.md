@@ -94,3 +94,45 @@ which a single training per reward cannot separate from training noise).
 Reasoning: the penalty costs at most 0.02 per step, less than the net cost of one extra step
 (about 0.067), so strong actions still pay when they save time; useless strong actions (for
 example over-steering) should disappear.
+
+## Result (2026-11-30)
+
+Measurements: `TW1_evaluate` (unmodified), N = 1000, seed 0, each agent evaluated with the
+reward it was trained with (Q2), log `results/M2/M2_evaluate_log.txt`; action effort with
+`scripts/M2_reward_terms.m`, N = 1000, `rng(0)`, logs
+`results/M2/M2_reward_terms_M2_agent_<variant>_log.txt`.
+
+| Agent (from scratch, 5000 episodes) | Success | Crash | Mean time to goal | Penalised mean | Action effort per step |
+|---|---|---|---|---|---|
+| Original reward | 98.8 % | 1.2 % | 7.304 +/- 0.061 s | 7.577 s | 0.854 +/- 0.009 |
+| Sign fixed | 98.6 % | 1.4 % | 7.646 +/- 0.068 s | 7.959 s | 0.629 +/- 0.010 |
+| trained15 (M0, reference) | 98.9 % | 1.1 % | 7.235 +/- 0.063 s | 7.486 s | - |
+
+Action effort: mean over episodes of (sum of a^2 over the episode / number of steps), with
+its 95 % CI; maximum 2. Pooled over all steps it is 0.841 and 0.612.
+
+**Prediction check (all three met):**
+1. Action effort lower: yes, -0.225 +/- 0.014 per step (-26 %).
+2. Mean time to goal similar or up to +0.5 s: yes, +0.34 +/- 0.09 s (95 % CI of the
+   difference; the increase is significant).
+3. Success rate within +/-15 points: yes, -0.2 points (not significant).
+
+**Interpretation:**
+- Fixing the sign does what an effort penalty should: the agent uses about a quarter less
+  action, and pays for it with about one more step per successful episode (31.6 against
+  30.2 steps). The penalty is small (at most 0.02 per step) but it was enough to change the
+  behaviour.
+- For our objective (a lower mean time to goal) the fix does not help: the reward with the
+  sign bug gives the faster agent.
+- The agent trained from scratch with the original reward matches trained15 (+0.07 +/- 0.09 s,
+  not significant). The 5000-episode budget was enough, although trained05 (42 % success,
+  exploration) suggested otherwise.
+- Crashes still happen at the very start (about 3.5 steps on average), as for trained15.
+
+**Limitations:**
+- One training per reward, with one seed: part of the +0.34 s may be training noise. Repeating
+  each training with other seeds would separate the two, but each training took 7-17 h
+  (OPEN_QUESTIONS Q13), so it was not done.
+- The effort and the evaluation are measured on different runs (`rng(0)` and seed 0). The
+  outcome counts are identical (988/12 and 986/14), which suggests the same start positions,
+  but this was not checked.
