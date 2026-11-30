@@ -478,6 +478,8 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 
 ## M2 - Understand the reward function
 
+**Stage summary (closed 2026-11-30):** `rewardfun` explained term by term and measured in real episodes (`M2_reward_analysis.md`). Change tested: fix the sign of the effort term, loaded as a copy placed first on the path (`rewards/sign_fixed/`; course file unchanged); Q2 check passed. Two agents trained from scratch, 5000 episodes each (`scripts/M2_train.m`), evaluated with `TW1_evaluate` (N = 1000) and their action effort measured: the prediction held (effort -26 %, mean time +0.34 s, success unchanged). Incidents: trainings much slower than M1 predicted (end-of-episode learning, Q13); `scripts/M2_reward_terms.m` failed on 1-step episodes (fixed). Open questions carried over to M3: Q3, Q11, Q12, Q13, Q14 (which reward from M3).
+
 ### 2026-11-26 - M2: change chosen (effort-term sign fixed) and training budget
 - Type: decision
 - Author: Victor Gargallo with Claude

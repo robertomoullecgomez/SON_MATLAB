@@ -31,7 +31,7 @@ The assignment text is in `ASSIGNMENT.md` (verbatim). It is the authoritative so
 
 ## rewardfun (per step)
 `0.06 exp(-3y/10) + 0.05 exp(-8(x/10)^2) - 0.14 - 0.001 omega^2 + 0.01 sum(a.^2) + 5 madeit - 2 collided`
-The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB parses as **+0.01 sum(a.^2)** (bonus, not penalty). Confirmed in MATLAB (F). To be documented in milestone 2 (M2).
+The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB parses as **+0.01 sum(a.^2)** (bonus, not penalty). Confirmed in MATLAB (F). Documented and tested in M2 (see M2 results).
 
 ## Stage F results (familiarization; 2026-11-19, MATLAB R2025b; full log: results/F/F_checks_log.txt)
 - rewardfun sign bug CONFIRMED by calling the real function: action [1;1] adds +0.02 (bonus). Other terms as expected (omega=2: -0.004, madeit +5, collided -2).
@@ -56,6 +56,17 @@ The effort term is written `- ... (newline) - 0.01*sum(action.^2)`, which MATLAB
 - With `rng(0)` the training is reproducible episode by episode (8647 agent steps in 100 episodes): a change that does not alter the learning must give the same count.
 - The speed on Victor's laptop drifts by up to about 15 %: compare configurations by alternating runs.
 - If MATLAB asks "Save whrobot before closing?", always answer No.
+
+## M2 results (reward function; 2026-11-26/30; Victor's laptop, R2024b; details in `M2_reward_analysis.md` and PROJECT_LOG, M2)
+- `rewardfun` term by term: the time term (-0.14 per step) dominates the path; the goal (+5) and crash (-2) terms dominate the episode; speed is weakly rewarded; the effort term is a bonus (sign bug).
+- Modified rewards are copies in `rewards/<variant>/rewardfun.m`, put first on the path with `addpath` and removed with `rmpath`; every log prints `which("rewardfun")`. The course `rewardfun.mlx` is never modified.
+- Change tested: effort-term sign fixed (penalty). Two agents trained from scratch, 5000 episodes each, `rng(0)`, A + B (`scripts/M2_train.m`). `TW1_evaluate`, N = 1000, seed 0:
+  - original reward: 98.8 %, 7.304 +/- 0.061 s, penalised 7.577 s; action effort 0.854 +/- 0.009 per step;
+  - sign fixed: 98.6 %, 7.646 +/- 0.068 s, penalised 7.959 s; action effort 0.629 +/- 0.010 per step.
+  - Fixing the sign: effort -26 %, mean time +0.34 +/- 0.09 s (significant), success unchanged; prediction met. One training per reward.
+- The original-reward agent trained from scratch (5000 episodes) matches trained15 (+0.07 +/- 0.09 s, not significant).
+- Action effort: `scripts/M2_reward_terms.m` (per-episode mean of sum(a.^2) / steps, 95 % CI); `TW1_evaluate` does not record actions.
+- Which reward later milestones use: open (Q14; working assumption: original reward for M3).
 
 ## Known issues / open points
 - `trainDDPGrobot.mlx` indexes `simout(succeeded)` with a vector of the wrong length (fixed in `TW1_evaluate`). Do not reuse its numbers.
