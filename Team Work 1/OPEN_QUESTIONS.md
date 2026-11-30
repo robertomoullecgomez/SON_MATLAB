@@ -8,7 +8,7 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train), Q13 (training cost).
+- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train), Q13 (training cost), Q14 (which reward).
 
 ## Summary
 
@@ -26,6 +26,7 @@ Questions that block or condition decisions. Update the status when something ch
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
 | Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | open | Train on Victor's laptop (Q7) | M3: before planning the training budget |
 | Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | open | Keep the course defaults; long trainings in a fresh MATLAB session with the laptop idle | M3: before planning the training budget |
+| Q14 | B | Which reward do later milestones train with: the course `rewardfun` (sign bug, faster agent in M2) or the sign-fixed one? | Team | open | Original course `rewardfun` for the M3 sweep; the reward is revisited in M4 | M3: before the first sweep training |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
 
 ## Details
@@ -124,4 +125,11 @@ Questions that block or condition decisions. Update the status when something ch
 - **Also open:** why the cost keeps growing once the buffer passes 12 800 samples, and why two runs with the same options differ by 2.5x (session state and laptop use are the hypothesis).
 - **Working assumption:** keep the course defaults; run long trainings in a fresh MATLAB session with the laptop idle.
 - **Needed by:** M3, before planning the training budget.
+- **Answer:** -
+
+### Q14 (B) - Which reward do later milestones train with?
+- **Context:** M2 (`M2_reward_analysis.md`, "Result"): fixing the sign of the effort term lowered the action effort by 26 % but made the agent 0.34 +/- 0.09 s slower (one training per reward). Our objective is a lower mean time to goal, and the original reward (with the bug) gave the faster agent, which matches trained15.
+- **Options:** original `rewardfun` (same reward as the baseline trained15, faster agent in M2; keeps a known bug); sign-fixed `rewardfun` (the term does what it was presumably meant to do; slower agent in M2, and every later agent is evaluated with it, Q2).
+- **Working assumption:** the M3 sweep trains with the original course `rewardfun`: the sweep studies hyperparameters, and keeping the baseline's reward lets us compare with trained15 directly. M4 (reward redesign) decides the final reward, and the sign of the effort term is part of that decision.
+- **Needed by:** M3, before the first sweep training.
 - **Answer:** -

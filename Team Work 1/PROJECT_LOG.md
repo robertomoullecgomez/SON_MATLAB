@@ -577,3 +577,24 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   `results/M2/M2_train_speed_check_progress.txt`, `results/M2/M2_train_speed_check.mat`,
   `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q12, Q13.
+
+### 2026-11-30 - M2: both agents evaluated, effort measured; result written
+- Type: result
+- Author: Victor Gargallo with Claude (scripts written by Victor, guided by Claude)
+- What: `scripts/M2_evaluate.m` (`TW1_evaluate` unmodified, N = 1000, seed 0, each agent with
+  the reward it was trained with, Q2) and `scripts/M2_reward_terms.m` adapted to any agent
+  (action effort, N = 1000, `rng(0)`). Original reward: 98.8 %, 7.304 +/- 0.061 s; sign fixed:
+  98.6 %, 7.646 +/- 0.068 s; action effort 0.854 and 0.629 per step. All three predictions met;
+  full table, interpretation and limitations in `M2_reward_analysis.md`, "Result".
+- Incident: the first N = 1000 run of `M2_reward_terms.m` failed: a 1-step episode (4 of 1000)
+  left the alignment check with an empty vector. Fixed by skipping the check when the episode has
+  one step (commit 6cbc48a); the script now prints how many such episodes there are. The failed
+  run left `whrobot` open with the visualization commented out; MATLAB asked to save it on exit
+  and the answer was No (`whrobot.slx` unchanged, checked with `git status`).
+- Open: which reward later milestones use (the sign bug gives the faster agent); team decision,
+  see OPEN_QUESTIONS Q14.
+- Files affected: `scripts/M2_evaluate.m`, `scripts/M2_reward_terms.m`, `M2_reward_analysis.md`,
+  `results/M2/M2_evaluate_*`, `results/M2/M2_reward_terms_M2_agent_*`.
+- Verification: both logs end with status OK; each agent's `rewardfun` path printed in the logs;
+  alignment 2.8e-17 and Q2 check passed in both effort runs.
+- Links: `M2_reward_analysis.md`; OPEN_QUESTIONS Q2, Q13, Q14.
