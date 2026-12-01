@@ -127,6 +127,12 @@ Questions that block or condition decisions. Update the status when something ch
 - **Working assumption:** keep the course defaults; run long trainings in a fresh MATLAB session with the laptop idle.
 - **Needed by:** M3, before planning the training budget.
 - **Answer (team decision, Victor Gargallo, 2026-12-01):** the budget stays at 5000 episodes (the M2 learning curve shows cutting it is unsafe, PROJECT_LOG M3). To make training affordable before the deadline, the first M3 variant limits `MaxMiniBatchPerEpoch` to 30 (about one gradient step per environment step, as in the original DDPG, Lillicrap et al. 2015; the default gives about three), everything else as the M2 original-reward agent. If it is not significantly worse than that agent (mean time and success, CI of the difference, Q3), it becomes the reference configuration for the rest of the work; otherwise plan B: M3 with 2 variants on the course settings, and M5 continues training the best agent. Trainings are split between Victor's and Roberto's laptops once Roberto checks that 100 episodes with `rng(0)` give 8647 agent steps on R2025b.
+- **Update (Roberto Moullec with Claude, 2026-12-01):** Roberto's laptop (R2025b) gives 8853 steps,
+  not 8647, reproducibly (two runs identical episode by episode); identical to Victor's up to
+  episode 30, then the trainings diverge (PROJECT_LOG M3, 2026-12-01). The 8647 condition cannot be
+  met across machines. Proposed replacement, to be decided by the team: same agent options
+  (checked), reproducible on each machine (checked), and the speed gap on Roberto's laptop
+  (about 27 vs 64-71 episodes/min) understood before long trainings are given to it.
 
 ### Q14 (B) - Which reward do later milestones train with?
 - **Context:** M2 (`M2_reward_analysis.md`, "Result"): fixing the sign of the effort term lowered the action effort by 26 % but made the agent 0.34 +/- 0.09 s slower (one training per reward). Our objective is a lower mean time to goal, and the original reward (with the bug) gave the faster agent, which matches trained15.
