@@ -26,8 +26,9 @@ P = tw1_setup("M3");    % paths, Simulink cache folder, results/M3/
 nEpisodes    = 5000;    % training budget (same for every M3 variant)
 variant      = "mb30";  % M3 variant name (used in the file names)
 maxMiniBatch = 30;      % MaxMiniBatchPerEpoch (course default: 100)
+learnRate    = 5e-5;    % actor and critic learning rate (course: 5e-5)
+noiseStd     = 0.3;     % exploration noise standard deviation (course: 0.3)
 rng(0);                 % same seed as the reference: same initial weights and first starts
-
 fprintf("Variant: %s | rewardfun used: %s\n", variant, which("rewardfun"));
 
 %% Environment (as in trainDDPGrobot.mlx)
@@ -40,20 +41,24 @@ env.ResetFcn = @randomstart;
 load_system("whrobot");
 set_param("whrobot/visualization", "Commented", "on");
 
-%% Agent (as in trainDDPGrobot.mlx), created from scratch; only MaxMiniBatchPerEpoch changes
+%% Agent (as in trainDDPGrobot.mlx), created from scratch; one factor changes per variant
 dt = 0.25;
 opts = rlDDPGAgentOptions("SampleTime",dt,"ExperienceBufferLength",1e6,"MiniBatchSize",128, ...
     "MaxMiniBatchPerEpoch",maxMiniBatch);
+opts.NoiseOptions.StandardDeviation = noiseStd;
 agent = rlDDPGAgent(obsInfo,actInfo,opts);
 
-learnopts = rlOptimizerOptions("LearnRate",5e-5,"GradientThreshold",10);
+learnopts = rlOptimizerOptions("LearnRate",learnRate,"GradientThreshold",10);
 agent.AgentOptions.ActorOptimizerOptions = learnopts;
 agent.AgentOptions.CriticOptimizerOptions = learnopts;
 
-% check, printed in the log: the option really applied, the rest at the defaults
+% check, printed in the log: the options really applied
 fprintf("MaxMiniBatchPerEpoch = %d | LearningFrequency = %d | NumEpoch = %d\n", ...
     agent.AgentOptions.MaxMiniBatchPerEpoch, agent.AgentOptions.LearningFrequency, ...
     agent.AgentOptions.NumEpoch);
+fprintf("LearnRate = %g | noise: %s, StandardDeviation = %g\n", ...
+    agent.AgentOptions.ActorOptimizerOptions.LearnRate, ...
+    class(agent.AgentOptions.NoiseOptions), agent.AgentOptions.NoiseOptions.StandardDeviation);
 
 %% Training (as in M2_train.m: stop by episode count; A + B), timed
 maxsteps = round(30/dt);   % 30 s = 120 agent steps
@@ -80,6 +85,6 @@ fprintf("  Mean reward, last 100 episodes  %.2f\n", mean(info.EpisodeReward(max(
 curve = struct("episodeReward",info.EpisodeReward, "episodeSteps",info.EpisodeSteps, ...
     "averageReward",info.AverageReward);
 save(fullfile(P.results, "M3_agent_" + variant + ".mat"), ...
-    "agent", "curve", "variant", "maxMiniBatch", "nEpisodes", "wallTime");
+    "agent", "curve", "variant", "maxMiniBatch", "learnRate", "noiseStd", "nEpisodes", "wallTime");
 
 close_system("whrobot", 0);   % close without saving: whrobot.slx stays unchanged
