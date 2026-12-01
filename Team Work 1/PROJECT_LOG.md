@@ -653,3 +653,15 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   `episodeSteps` (run 1 vs run 2: identical; Roberto vs Victor: identical up to episode 30);
   `git status` shows only the four new files, `whrobot.slx` unchanged.
 - Links: OPEN_QUESTIONS Q7, Q8, Q13.
+
+### 2026-12-01 - Claude can pull and push (Roberto's setup)
+- Type: convention
+- Author: Roberto Moullec with Claude.
+- Why: on 2026-12-01 `git pull` and `git push` worked from Claude in the desktop app, which the
+  root `CLAUDE.md` said was not possible (no GitHub credentials, checked 2026-11-20).
+- What: section "Who does what" of the root `CLAUDE.md` updated: Claude may pull and push, push
+  only with the team member's approval; if it fails, the member runs it in their own terminal.
+  Each member checks this on their own machine. Commit identity rule unchanged.
+- Files affected: `CLAUDE.md` (root), `PROJECT_LOG.md`.
+- Verification: push `d4abeb0..64ad58e main -> main` succeeded; no other `.md` file still says
+  Claude cannot pull or push.
