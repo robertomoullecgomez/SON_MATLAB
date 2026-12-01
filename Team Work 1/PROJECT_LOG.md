@@ -621,3 +621,35 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   lab virtual desktop today. Roberto checks today that his laptop trains identically (8647 steps).
 - Files affected: `OPEN_QUESTIONS.md`, `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q3, Q11, Q12, Q13, Q14; `results/M2/M2_agent_original.mat` (curve).
+
+### 2026-12-01 - Roberto's laptop: training reproducibility check (Q13)
+- Type: infrastructure
+- Author: Roberto Moullec with Claude.
+- Why: Q13 splits the M3 trainings between both laptops once Roberto's laptop gives 8647 agent
+  steps in 100 episodes with `rng(0)` (A + B), as Victor's does.
+- What: `scripts/M1_training_speed.m` run unchanged, twice, through `tw1_run_logged` on Roberto's
+  laptop (Windows 11, MATLAB R2025b, RL Toolbox 25.2); run 1 in a fresh MATLAB session.
+  - Result: 8853 agent steps (not 8647) in both runs, identical episode by episode, so Roberto's
+    laptop is reproducible with itself.
+  - Against Victor's `final_AB_run1` (R2024b): episodes 1-30 identical, first difference at
+    episode 31 (Victor 120 steps, Roberto 61). Same seed, start positions, exploration noise and
+    initial networks; the trainings diverge once learning accumulates. Hypothesis (not verified):
+    floating-point differences between machines or MATLAB versions in the network updates.
+  - Agent options checked in R2025b, same as printed by Victor in R2024b (PROJECT_LOG M2):
+    `LearningFrequency` = -1, `MaxMiniBatchPerEpoch` = 100, `NumEpoch` = 1; OU noise std 0.3,
+    no decay; actor 68 098 and critic 134 145 parameters (same sizes as trained15).
+  - Consequence: the 8647-step check only holds within one machine. Trainings on the two laptops
+    use the same configuration but are not identical copies; a variant trained on one laptop and
+    another on the other laptop also differ by training noise (already a stated limitation: one
+    training per variant).
+  - Speed, not explained: 26.3 episodes/min (run 1, fresh session) and 27.9 (run 2, not fresh,
+    not comparable, Q8), against 64-71 on Victor's laptop with A + B. Roberto's laptop evaluated
+    about 1.5 times faster than Victor's (Q7), so the gap is unexpected; to be checked before
+    long trainings are planned on it.
+- Files affected: `results/M1/M1_training_speed_final_AB_roberto_R2025b_log.txt` and `.mat`,
+  `results/M1/M1_training_speed_final_AB_roberto_R2025b_run2_log.txt` and `.mat` (new);
+  `OPEN_QUESTIONS.md` (Q13 update), `PROJECT_LOG.md`.
+- Verification: both logs end with status OK; episode-by-episode comparison of the saved
+  `episodeSteps` (run 1 vs run 2: identical; Roberto vs Victor: identical up to episode 30);
+  `git status` shows only the four new files, `whrobot.slx` unchanged.
+- Links: OPEN_QUESTIONS Q7, Q8, Q13.
