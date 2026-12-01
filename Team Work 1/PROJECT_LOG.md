@@ -600,3 +600,24 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Verification: both logs end with status OK; each agent's `rewardfun` path printed in the logs;
   alignment 2.8e-17 and Q2 check passed in both effort runs.
 - Links: `M2_reward_analysis.md`; OPEN_QUESTIONS Q2, Q13, Q14.
+
+## M3 - Hyperparameter sweep
+
+### 2026-12-01 - M3: plan under the 11 December deadline
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: the work is due on 2026-12-11 (10 days for M3-M6). With the course learning options a
+  5000-episode training takes about 7 h (fresh MATLAB session, laptop idle; 17.3 h otherwise),
+  too slow for M3, M4 and M5.
+- Learning curve of `M2_agent_original` (moving mean over 100 episodes): episodes 500-1500,
+  reward -3.7 to -2.6 and about 17 steps (early crashes); 2000-2500, -0.8 to +0.4 (starts
+  reaching the goal); 3000-3500, -5.5 and about 88 steps (collapse: wandering until timeout);
+  4000-5000, -0.2 to +1.95 (recovered, still improving). Consequences: the budget cannot be cut
+  below 5000 episodes safely; training is unstable, so with one training per variant part of any
+  difference in the M3 table may be training noise (limitation to state in the report).
+- What: decisions on the M3 blocking questions (OPEN_QUESTIONS Q3, Q11, Q13, Q14): first M3
+  variant `MaxMiniBatchPerEpoch` = 30, trained tonight; adopted for the rest of the work if not
+  significantly worse than the M2 original-reward agent; plan B otherwise. Q12: Victor checks the
+  lab virtual desktop today. Roberto checks today that his laptop trains identically (8647 steps).
+- Files affected: `OPEN_QUESTIONS.md`, `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q3, Q11, Q12, Q13, Q14; `results/M2/M2_agent_original.mat` (curve).

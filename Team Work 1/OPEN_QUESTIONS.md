@@ -8,7 +8,7 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M3** (hyperparameter sweep): Q11 (N per variant), Q3 (which CI), Q12 (where to train), Q13 (training cost), Q14 (which reward).
+- **M3** (hyperparameter sweep): Q3, Q11, Q13, Q14 decided on 2026-12-01; Q12 being checked (not blocking).
 
 ## Summary
 
@@ -17,16 +17,16 @@ Questions that block or condition decisions. Update the status when something ch
 | Q1 | A | Does "starting from trained15" require starting from its weights? | Team (ask professor) | resolved | Not relevant for M0: the baseline is trained15 by definition | - |
 | Q4 | A | Format of the UPC AI-use declaration (Annex 2) | Team | resolved | Keep logging in our own format (`AI_use_log.md`) | - |
 | Q10 | A | "Success rate no more than 1 point below the baseline": which baseline value, ours (98.9 %) or the professor's (99.3 %)? | Team | decided | Compare with our own measured baseline: success >= 97.9 % | - |
-| Q11 | B | Does every variant in a results table (e.g. the M3 sweep) need N = 1000? | Team (ask professor) | open | N = 1000 for everything shown in a table or figure of the report | M3: before planning the sweep's evaluation budget |
+| Q11 | B | Does every variant in a results table (e.g. the M3 sweep) need N = 1000? | Team (ask professor) | decided | N = 1000 for every variant in the M3 table | - |
 | Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | resolved | Train with any reward (renamed copy), evaluate with the original `rewardfun` | - |
-| Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | open | Strict criterion: CI of the difference of means (used to compare with the professor's reference) | M3: first table comparing agents (at the latest M5) |
+| Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | decided | CI of the difference of means, stated in the report | - |
 | Q5 | B | Do we mention the `robotmodel.mat` agent, and can its architecture be our starting point? | Team (ask professor) | decided | Not part of M0 | - |
 | Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | - |
 | Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | decided | Does not affect M0 results (only wall-clock time) | - |
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
 | Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | open | Train on Victor's laptop (Q7) | M3: before planning the training budget |
-| Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | open | Keep the course defaults; long trainings in a fresh MATLAB session with the laptop idle | M3: before planning the training budget |
-| Q14 | B | Which reward do later milestones train with: the course `rewardfun` (sign bug, faster agent in M2) or the sign-fixed one? | Team | open | Original course `rewardfun` for the M3 sweep; the reward is revisited in M4 | M3: before the first sweep training |
+| Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | decided | 5000 episodes; first M3 variant tests `MaxMiniBatchPerEpoch` = 30 and is adopted if not significantly worse; trainings split between both laptops | - |
+| Q14 | B | Which reward do later milestones train with: the course `rewardfun` (sign bug, faster agent in M2) or the sign-fixed one? | Team | decided | Original course `rewardfun` in M3; final reward decided in M4 | - |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
 
 ## Details
@@ -59,7 +59,7 @@ Questions that block or condition decisions. Update the status when something ch
 - **Options:** (a) CI of one mean (about +/-0.06 s at N = 1000); (b) CI of the difference of the two means (about +/-0.09 s), which is the statistically correct one.
 - **Proposed decision:** (b), stated explicitly in the report. It only matters if the improvement is small.
 - **Working assumption for M0:** (b), used to check whether our baseline is consistent with the professor's reference (whose standard deviation is unknown and is assumed equal to ours).
-- **Answer:** -
+- **Answer (team decision, Victor Gargallo, 2026-12-01):** (b), the 95 % CI of the difference of the two means, stated explicitly in the report.
 
 ### Q5 (B) - The `robotmodel.mat` agent
 - **Context:** the course files include a second trained DDPG agent (actor 6-100-100-100-2) that scores 99.0 % and 6.51 +/- 0.15 s (N = 200), about 10 % faster than trained15. It is not our work.
@@ -106,7 +106,7 @@ Questions that block or condition decisions. Update the status when something ch
 ### Q11 (B) - Does every reported variant need N = 1000?
 - **Context:** the assignment says *"Use a small number of simulations while you explore, but N = 1000 for anything you claim"*. Milestone 3 (M3) asks for a hyperparameter sweep with *"results in a table"*: if every variant in that table is a claim, each needs N = 1000 (about 13-25 min of evaluation per variant on our machines). The same applies to any number we mention, e.g. the `robotmodel.mat` agent (measured only with N = 200).
 - **Working assumption:** N = 1000 for everything shown in a table or figure of the report or presentation; smaller N only for exploration that is not reported.
-- **Answer:** -
+- **Answer (team decision, Victor Gargallo, 2026-12-01):** N = 1000 for every variant in the M3 table (about 11 min per agent, negligible against training).
 
 ### Q12 (B) - Train on the lab's virtual desktop?
 - **Context:** the professor offers remote access to lab machines (Terra VDI, ATENEA; not copied to `ASSIGNMENT.md` because it contains shared credentials). M1 measured about 70 episodes/min on Victor's laptop (16 GB, 15 W CPU, about 15 % speed drift between runs); a 15 000-episode training would take about 3.6 h there, and M3-M5 need several trainings.
@@ -115,6 +115,7 @@ Questions that block or condition decisions. Update the status when something ch
 - **Credentials:** never stored in the repository or given to Claude.
 - **Parallel training (M1, 2026-11-26):** not feasible on Victor's laptop (cluster profile limited to 2 workers; memory at 98 % with 2 workers). To be tested on the lab machines if they have more memory and cores; it needs another way to switch the robot drawing off, because parallel training requires the model saved and unchanged.
 - **Update (2026-11-30):** the 3.6 h estimate does not hold for long trainings: 15 000 episodes would take about 20-50 h on Victor's laptop (Q13). This makes faster machines more relevant.
+- **Update (2026-12-01):** with the 11 December deadline a third machine would help: Victor logs in once today and notes CPU, memory, MATLAB version, toolboxes and session limits.
 - **Working assumption:** train on Victor's laptop (Q7).
 - **Needed by:** M3, before planning the training budget.
 - **Answer:** -
@@ -125,11 +126,11 @@ Questions that block or condition decisions. Update the status when something ch
 - **Also open:** why the cost keeps growing once the buffer passes 12 800 samples, and why two runs with the same options differ by 2.5x (session state and laptop use are the hypothesis).
 - **Working assumption:** keep the course defaults; run long trainings in a fresh MATLAB session with the laptop idle.
 - **Needed by:** M3, before planning the training budget.
-- **Answer:** -
+- **Answer (team decision, Victor Gargallo, 2026-12-01):** the budget stays at 5000 episodes (the M2 learning curve shows cutting it is unsafe, PROJECT_LOG M3). To make training affordable before the deadline, the first M3 variant limits `MaxMiniBatchPerEpoch` to 30 (about one gradient step per environment step, as in the original DDPG, Lillicrap et al. 2015; the default gives about three), everything else as the M2 original-reward agent. If it is not significantly worse than that agent (mean time and success, CI of the difference, Q3), it becomes the reference configuration for the rest of the work; otherwise plan B: M3 with 2 variants on the course settings, and M5 continues training the best agent. Trainings are split between Victor's and Roberto's laptops once Roberto checks that 100 episodes with `rng(0)` give 8647 agent steps on R2025b.
 
 ### Q14 (B) - Which reward do later milestones train with?
 - **Context:** M2 (`M2_reward_analysis.md`, "Result"): fixing the sign of the effort term lowered the action effort by 26 % but made the agent 0.34 +/- 0.09 s slower (one training per reward). Our objective is a lower mean time to goal, and the original reward (with the bug) gave the faster agent, which matches trained15.
 - **Options:** original `rewardfun` (same reward as the baseline trained15, faster agent in M2; keeps a known bug); sign-fixed `rewardfun` (the term does what it was presumably meant to do; slower agent in M2, and every later agent is evaluated with it, Q2).
 - **Working assumption:** the M3 sweep trains with the original course `rewardfun`: the sweep studies hyperparameters, and keeping the baseline's reward lets us compare with trained15 directly. M4 (reward redesign) decides the final reward, and the sign of the effort term is part of that decision.
 - **Needed by:** M3, before the first sweep training.
-- **Answer:** -
+- **Answer (team decision, Victor Gargallo, 2026-12-01):** the original course `rewardfun` for M3 (the M2 original-reward agent is the reference); the final reward is decided in M4.
