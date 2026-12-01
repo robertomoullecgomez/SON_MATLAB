@@ -1,0 +1,12 @@
+=== M3_train | started 2026-12-01 14:37:07 | MATLAB 24.2.0.2712019 (R2024b) ===
+Variant: mb30 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\reinforcementlearning_course_files\rewardfun.mlx
+MaxMiniBatchPerEpoch = 30 | LearningFrequency = -1 | NumEpoch = 1
+LearnRate = 5e-05 | noise: rl.option.OrnsteinUhlenbeckActionNoise, StandardDeviation = 0.3
+
+=== Training: mb30 ===
+  Episodes run                    5000
+  Agent steps run                 131764
+  Wall-clock time                 140.1 min (35.7 episodes/min)
+  Mean reward, last 100 episodes  -2.67
+
+=== finished | wall clock 8448.2 s | status OK ===
