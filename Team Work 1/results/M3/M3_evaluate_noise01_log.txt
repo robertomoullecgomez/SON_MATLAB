@@ -1,0 +1,30 @@
+=== M3_evaluate | started 2026-12-03 12:41:18 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Variant: noise01 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\reinforcementlearning_course_files\rewardfun.mlx ===
+Training: 5000 episodes, MaxMiniBatchPerEpoch 100, LearnRate 5e-05, noise std 0.1, wall-clock 7.72 h
+
+Evaluating "M3 noise01 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M3 noise01 (N=1000, seed 0)   (N = 1000, 890 s wall clock)
+--------------------------------------------------------
+  Success              983     98.3 %
+  Crash                 17      1.7 %
+  Timeout                0      0.0 %
+  Mean time to goal   9.458 s   (95% CI +/- 0.115)
+  Median / std        9.500 s / 1.835 s
+  Min / max            4.75 s / 21.25 s
+  Penalised mean      9.807 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success   983 / 1000 =  98.3 %
+  Crash      17 / 1000 =   1.7 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal: 9.458 s, 95 % CI +/- 0.115 s
+  Penalised mean time: 9.807 s
+
+Reference M2_agent_original: success 98.8 %, mean time 7.304 +/- 0.061 s
+Difference (variant - reference):
+  Mean time: +2.153 +/- 0.130 s
+  Success:   -0.5 +/- 1.0 points
+Significantly worse in mean time: 1 | in success: 0
+
+=== finished | wall clock 947.6 s | status OK ===

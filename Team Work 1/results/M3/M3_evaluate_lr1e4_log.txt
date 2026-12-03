@@ -1,0 +1,30 @@
+=== M3_evaluate | started 2026-12-02 23:32:01 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== Variant: lr1e4 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\reinforcementlearning_course_files\rewardfun.mlx ===
+Training: 5000 episodes, MaxMiniBatchPerEpoch 100, LearnRate 0.0001, noise std 0.3, wall-clock 11.28 h
+
+Evaluating "M3 lr1e4 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M3 lr1e4 (N=1000, seed 0)   (N = 1000, 1413 s wall clock)
+--------------------------------------------------------
+  Success                0      0.0 %
+  Crash                 12      1.2 %
+  Timeout              988     98.8 %
+  Mean time to goal     NaN s   (95% CI +/- NaN)
+  Median / std          NaN s / NaN s
+  Min / max             NaN s / NaN s
+  Penalised mean     30.000 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success     0 / 1000 =   0.0 %
+  Crash      12 / 1000 =   1.2 %
+  Timeout   988 / 1000 =  98.8 %
+  Mean time to goal: NaN s, 95 % CI +/- NaN s
+  Penalised mean time: 30.000 s
+
+Reference M2_agent_original: success 98.8 %, mean time 7.304 +/- 0.061 s
+Difference (variant - reference):
+  Mean time: NaN +/- NaN s
+  Success:   -98.8 +/- 0.7 points
+Significantly worse in mean time: 0 | in success: 1
+
+=== finished | wall clock 1444.4 s | status OK ===
