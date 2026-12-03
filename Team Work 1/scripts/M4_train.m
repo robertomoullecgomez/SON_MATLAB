@@ -9,6 +9,8 @@
 % Only the reward changes: rewards/<variant>/rewardfun.m (a copy of the course
 % rewardfun with one change) is put first on the MATLAB path during the training.
 %   "time028": time term -0.28 per step instead of -0.14.
+%   "crash10": crash term -10 instead of -2 (trained on Roberto's laptop, PROJECT_LOG M4):
+%   m4Variant = "crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_crash10_log.txt")
 % Saves the trained agent and the training curve to results/M4/.
 % Does not modify any course file.
 %
@@ -21,6 +23,19 @@
 %   is rewarded twice as much; the robot never goes above about 3 m/s (limit 5), so
 %   there is room to accelerate. Risk: a crash becomes cheaper relative to a long
 %   episode (M2_reward_analysis.md, conclusion 4): more early crashes, lower success.
+%
+% Prediction (written before training, 2026-12-03), crash10 vs the M2 reference
+% (98.8 %, 7.304 +/- 0.061 s):
+%   - TW1_evaluate, N = 1000, seed 0, with its own reward (Q2): success at least 98 %
+%     (crashes at most as frequent as the reference's 1.2 %), and mean time to goal
+%     similar or slower, 0 to +0.5 s;
+%   - wall-clock on Roberto's laptop about 17-28 h (not comparable with Victor's).
+%   Reasoning: an early crash now costs about -10, as much as a timeout (-6 to -12),
+%   so the agent no longer gains by crashing rather than wandering
+%   (M2_reward_analysis.md, conclusion 4); the speed incentive is unchanged and a
+%   more cautious agent may be slower. Role: the safety lever to combine with
+%   time028 if time028 crashes more. Trained on another machine: the result mixes
+%   the reward change with a machine difference (PROJECT_LOG M4).
 
 P = tw1_setup("M4");    % paths, Simulink cache folder, results/M4/
 nEpisodes = 5000;       % same budget as M2 and M3

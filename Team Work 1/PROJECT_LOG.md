@@ -766,3 +766,42 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   The wrong log was overwritten by the correct noise01 run. Prevention: check the variant line
   on disk before each run, and the `Variant:` line printed at the start.
 - Files affected: none lost.
+
+## M4 - Redesign the reward function
+
+### 2026-12-03 - M4: first two reward variants; task for Roberto
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: M3 kept the course learning settings; M4 changes the reward ("this is where the real
+  improvement comes from", assignment). Under the 11 December deadline there is room for 2-3
+  M4 trainings before M5; two variants in parallel, one per laptop, give two results sooner.
+- What: reference `M2_agent_original` (course reward and settings; 98.8 %, 7.304 +/- 0.061 s).
+  One change per variant; 5000 episodes, `rng(0)`, course agent and options
+  (`scripts/M4_train.m`); evaluated with the variant's own reward (Q2; terminal-step signs
+  bounded in each `rewardfun.m` header) and compared with `M2_agent_original` and trained15
+  (`scripts/M4_evaluate.m`). Predictions in the header of `scripts/M4_train.m`, written
+  before training.
+  - "time028" (Victor's laptop): time term -0.14 -> -0.28 per step; speed rewarded twice as
+    much (`M2_reward_analysis.md`, conclusion 3).
+  - "crash10" (Roberto's laptop): crash term -2 -> -10; a crash costs about as much as a
+    timeout, so crashing no longer pays (conclusion 4); the safety lever to combine with
+    time028 if it crashes more. Goal and crash in the same step now counts as a crash.
+  - Machines: Roberto's laptop (R2025b) does not reproduce Victor's trainings exactly (8853
+    vs 8647 steps, PROJECT_LOG M3) and is about 2.5 times slower, so crash10's result mixes
+    the reward change with a machine difference: a limitation stated in the report, like
+    one training per variant.
+- **Task for Roberto (Claude: start here after `git pull`):**
+  1. Fresh MATLAB session, laptop idle and plugged in, in `Team Work 1/`:
+     `m4Variant = "crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_crash10_log.txt")`
+     (about 17-28 h). The log must show `Variant: crash10`, the path
+     `rewards/crash10/rewardfun.m` and the options 100, 5e-05, 0.3.
+  2. When it finishes, fresh session:
+     `m4Variant = "crash10"; tw1_run_logged("M4_evaluate", "results/M4/M4_evaluate_crash10_log.txt")`.
+  3. Machine check of the evaluation (about 15-25 min): evaluate `M2_agent_original` on
+     Roberto's laptop, `S = load("results/M2/M2_agent_original.mat"); R = TW1_evaluate(S.agent, 1000, "Seed", 0)`,
+     and log the numbers here. Victor's laptop gave 98.8 %, 7.304 +/- 0.061 s: if they are
+     identical, the evaluation does not depend on the machine.
+  4. Commit and push `results/M4/` (agent, logs, figures) and this log entry's update.
+- Files affected: `rewards/crash10/rewardfun.m` (new), `scripts/M4_train.m` (header),
+  `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q2, Q3, Q14; `M2_reward_analysis.md`; commit 2d5dca1 (time028).
