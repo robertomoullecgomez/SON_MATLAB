@@ -665,3 +665,104 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `CLAUDE.md` (root), `PROJECT_LOG.md`.
 - Verification: push `d4abeb0..64ad58e main -> main` succeeded; no other `.md` file still says
   Claude cannot pull or push.
+
+### 2026-12-01 - M3: mb30 trained and evaluated (not adopted)
+- Type: result
+- Author: Victor Gargallo with Claude (scripts written by Claude, pasted and run by Victor)
+- What: `scripts/M3_train.m`, variant "mb30": `MaxMiniBatchPerEpoch` = 30 (course: 100),
+  everything else as the M2 original-reward agent (5000 episodes, `rng(0)`, A + B, course
+  `rewardfun`); fresh MATLAB session, laptop not used. Evaluated with `scripts/M3_evaluate.m`
+  (new; `TW1_evaluate` unmodified, N = 1000, seed 0) against `M2_agent_original`, with the 95 %
+  CI of the difference (Q3).
+  - Training: 140.1 min (2.3 h), 131 764 agent steps (26.4 per episode), mean reward over the
+    last 100 episodes -2.67.
+  - Evaluation: success 19.6 % (80.4 % crashes), mean time to goal 8.638 +/- 0.318 s.
+    Difference: success -79.2 +/- 2.6 points, mean time +1.33 +/- 0.32 s: significantly worse
+    in both.
+  - Prediction (header of `M3_train.m`): wall-clock 1.5-3 h met; "not significantly worse" not met.
+  - Learning curve (moving mean over 100 episodes): -4.4 at episode 1000, -3.4 to -3.3 from
+    2000 to 3500, -2.2 at 5000 (17-21 steps per episode). At episode 5000 it is where the
+    reference was at about episode 1500: with 30 % of the gradient steps it made about 30 % of
+    the progress. Progress follows gradient steps, not episodes, so fewer mini-batches do not
+    give the same agent in less time.
+- Decision (rule of 2026-12-01, OPEN_QUESTIONS Q13): not adopted; plan B, the other M3
+  variants keep the course setting (100).
+- Files affected: `scripts/M3_evaluate.m` (new), `results/M3/M3_agent_mb30.mat`,
+  `results/M3/M3_train_mb30_log.txt`, `results/M3/M3_evaluate_mb30.{fig,png,mat}`,
+  `results/M3/M3_evaluate_mb30_log.txt`.
+- Verification: both logs end with status OK and print the options applied
+  (MaxMiniBatchPerEpoch 30, LearnRate 5e-5, OU noise std 0.3) and the course `rewardfun` path.
+- Links: OPEN_QUESTIONS Q3, Q13; commit 5e1c4df.
+
+### 2026-12-01 - M3: plan B, both variants trained on Victor's laptop
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: plan B needs two 5000-episode trainings with the course settings. Roberto's laptop gives
+  8853 steps instead of 8647 (same configuration; the trainings diverge after episode 30) and
+  trains about 2.5 times slower (26-28 vs 64-71 episodes/min, not explained), so a training of
+  about 7 h on Victor's laptop would take about 17 h on Roberto's.
+- What: both variants on Victor's laptop, one after the other. Pros: same machine and MATLAB
+  version as the reference, so the comparison does not mix machines. Cons: about 14 h in
+  sequence. Rejected: one variant on each laptop (Roberto's would end around midday and its
+  speed is not understood). `scripts/M3_train.m` now chooses the variant with `m3Variant`
+  (mb30, lr1e4, noise01; one factor each, written in a `switch`), so both run from one command
+  line; the predictions for lr1e4 and noise01 were written in its header before training.
+- Files affected: `scripts/M3_train.m`.
+- Links: PROJECT_LOG 2026-12-01 (Roberto's laptop check); OPEN_QUESTIONS Q13; commit 218127a.
+
+### 2026-12-03 - M3: lr1e4 and noise01 trained and evaluated; sweep result
+- Type: result
+- Author: Victor Gargallo with Claude
+- What: `scripts/M3_train.m` (5000 episodes, `rng(0)`, A + B, course `rewardfun`, 100
+  mini-batches) and `scripts/M3_evaluate.m` (N = 1000, seed 0, against `M2_agent_original`,
+  95 % CI of the difference).
+
+  | Variant (one factor changed) | Training | Steps/episode | Success | Mean time to goal | Difference vs reference |
+  |---|---|---|---|---|---|
+  | Reference `M2_agent_original` (course settings) | 17.3 h (7.0 h*) | 45.9 | 98.8 % | 7.304 +/- 0.061 s | - |
+  | mb30: `MaxMiniBatchPerEpoch` 30 | 2.3 h | 26.4 | 19.6 % | 8.638 +/- 0.318 s | -79.2 +/- 2.6 points; +1.33 +/- 0.32 s |
+  | lr1e4: learning rate 1e-4 | 11.3 h | 53.2 | 0.0 % (98.8 % timeouts) | - | -98.8 +/- 0.7 points |
+  | noise01: noise std 0.1 | 7.7 h | 30.7 | 98.3 % | 9.458 +/- 0.115 s | -0.5 +/- 1.0 points (not significant); +2.15 +/- 0.13 s |
+
+  *Same options in a fresh session with the laptop idle (`M2_agent_sign_fixed`); the reference
+  itself was trained in a session used for other work.
+
+- Predictions (header of `M3_train.m`): lr1e4, 0.1-0.4 s faster with success >= 97 %: not met
+  (the stated risk, unstable training, happened). noise01, no significant change: success met,
+  mean time not met (+2.15 s). Wall-clock "about 7 h": noise01 7.7 h; lr1e4 11.3 h because its
+  episodes were long (the cost depends on the agent's behaviour, not only on the settings).
+- Learning curves (moving mean over 100 episodes), against the reference:
+  - lr1e4: like the reference or slightly ahead up to episode 2500 (-0.22); collapses at
+    3000-3500 (-10.0, 90 steps), the same episodes where the reference collapsed (-5.5), but
+    deeper and without recovery (-8.6 and 110 steps at 5000: it wanders until the timeout).
+  - noise01: slower start (-2.4 at episode 2500), then rises (+1.0 at 3000) and stays between
+    +1.3 and +2.4 with no collapse (training reward not comparable with the reference: less
+    noise). It learned a safe but slow behaviour (about 37 steps, 9.3 s, per training episode).
+- Conclusion: none of the three variants improves on the course configuration: all three are
+  significantly worse in mean time or success, each for a different reason. M4 and M5 keep the
+  course settings; the best agent is still `M2_agent_original`. Limitation: one training per
+  variant (the curves show how unstable training is).
+- Note: with 0 successes `M3_evaluate.m` prints "significantly worse in mean time: 0" because
+  the mean time is NaN; it means "not defined", not "not worse".
+- Laptop during the trainings: not used (laptop idle).
+- Files affected: `results/M3/M3_agent_{lr1e4,noise01}.mat`,
+  `results/M3/M3_train_{lr1e4,noise01}_log.txt`, `results/M3/M3_evaluate_{lr1e4,noise01}.{fig,png,mat}`,
+  `results/M3/M3_evaluate_{lr1e4,noise01}_log.txt`.
+- Verification: all logs end with status OK and print the variant, the options applied and the
+  `rewardfun` path; the noise01 evaluation log shows `Variant: noise01`, noise std 0.1.
+- Links: OPEN_QUESTIONS Q3, Q13.
+
+### 2026-12-03 - M3: noise01 stopped once; wrong variant evaluated once
+- Type: incident
+- Author: Victor Gargallo with Claude
+- noise01, first attempt: started 2026-12-02 04:52 right after lr1e4 (same command line, not a
+  fresh session); stopped by hand (Ctrl+C) at about 10:04, after about 5 h, because the laptop
+  was needed. It left no file (agent and log are written only at the end). Rerun alone from a
+  fresh session on 2026-12-03 at 00:08: that is the reported result.
+- Wrong variant evaluated: on 2026-12-03 `M3_evaluate.m` was run with `variant` still "lr1e4",
+  so it evaluated lr1e4 again and saved that log as `M3_evaluate_noise01_log.txt` (its header
+  showed `Variant: lr1e4`). The numbers were identical to the first lr1e4 evaluation (0 %,
+  12 crashes: the evaluation is reproducible); `M3_evaluate_lr1e4.{fig,png,mat}` were rewritten.
+  The wrong log was overwritten by the correct noise01 run. Prevention: check the variant line
+  on disk before each run, and the `Variant:` line printed at the start.
+- Files affected: none lost.

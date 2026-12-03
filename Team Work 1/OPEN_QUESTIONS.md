@@ -133,6 +133,10 @@ Questions that block or condition decisions. Update the status when something ch
   met across machines. Proposed replacement, to be decided by the team: same agent options
   (checked), reproducible on each machine (checked), and the speed gap on Roberto's laptop
   (about 27 vs 64-71 episodes/min) understood before long trainings are given to it.
+- **Update (Victor Gargallo with Claude, 2026-12-03):** mb30 was significantly worse (19.6 %
+  success), so plan B applied: both remaining variants were trained on Victor's laptop with the
+  course settings (team decision on Roberto's update; PROJECT_LOG M3). The speed gap of
+  Roberto's laptop is still not explained.
 
 ### Q14 (B) - Which reward do later milestones train with?
 - **Context:** M2 (`M2_reward_analysis.md`, "Result"): fixing the sign of the effort term lowered the action effort by 26 % but made the agent 0.34 +/- 0.09 s slower (one training per reward). Our objective is a lower mean time to goal, and the original reward (with the bug) gave the faster agent, which matches trained15.
