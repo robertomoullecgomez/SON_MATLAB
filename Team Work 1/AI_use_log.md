@@ -226,3 +226,32 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M2 (reward fu
 - Long trainings in a fresh MATLAB session with the laptop idle (Victor; Q13 to be discussed with Roberto).
 - Action effort reported as the per-episode mean with its 95 % CI (Victor).
 - Open Q14 (which reward from M3) and decide it with Roberto (Victor).
+
+## M3 - Hyperparameter sweep
+
+### 2026-12-01 to 2026-12-03 - Sessions of Victor Gargallo
+Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M3 (hyperparameter sweep). Sessions on 2026-12-01, 2026-12-02 and 2026-12-03. No session notes were written during M3; the rows were built at the closing routine from the session itself.
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M3-01 | STRUCT + OTHER: explanations | Proposed the M3 plan under the 11 December deadline: keep 5000 episodes (M2 learning curve), test `MaxMiniBatchPerEpoch` = 30 first (about one gradient step per environment step, as in the original DDPG, Lillicrap et al. 2015), with an adoption rule and a plan B; explained Q3, Q11, Q13 and Q14 for the team decision and what the mini-batches per episode are | OPEN_QUESTIONS answers to Q3, Q11, Q13, Q14; PROJECT_LOG M3 (plan of 2026-12-01); decision page for Roberto (private artifact) | Victor explained the mini-batches correctly; why the episodes cannot be cut and the plan-B rule were incomplete, explained again by Claude and now understood. The source (Lillicrap et al. 2015, Algorithm 1) was not checked | Strategy (mb30 first, plan B), factors of the sweep (learning rate, exploration noise) and Q3, Q11, Q13, Q14 decided by Victor | partially verified (source not checked) |
+| M3-02 | CODE-GEN + CODE-REV | Wrote `scripts/M3_train.m` (variant chosen with `m3Variant`, one factor per variant in a `switch`) and `scripts/M3_evaluate.m` (comparison with the reference: 95 % CI of the difference of mean times and of success rates, "significantly worse" rule) as paste-ready code at Victor's request; reviewed both on disk | The two scripts | Victor explained the blocks of both scripts: `rng(0)` and the printed options correct; the `m3Variant` input, what `save` stores and the CI rule were completed or corrected by Claude and are now understood. Claude checked both files on disk and that all M3 logs end with status OK | Adopted as the M3 scripts | verified |
+| M3-03 | STRUCT + TEXT | Wrote the predictions for mb30, lr1e4 and noise01 in the header of `M3_train.m` | `scripts/M3_train.m` (header) | Checked with git: each prediction was committed before its training started (d4abeb0, 2026-12-01 11:21, before mb30 at 14:37; 218127a, 17:32, before lr1e4 at 17:34 and noise01) | Accepted by Victor as the team's predictions | verified |
+| M3-04 | OTHER: analysis | Analysed the three variants against the reference (differences with their 95 % CI), read the three learning curves (mb30 progress follows gradient steps; lr1e4 collapses and does not recover; noise01 safe but slow) and concluded that the course settings are kept | PROJECT_LOG M3 (results of 2026-12-01 and 2026-12-03) | Victor recomputed the noise01 time difference in MATLAB from the saved evaluation (2.154 +/- 0.130 s, as reported) and compared the three curves with the reference: agrees with all readings and the conclusion | Course settings kept for M4 and M5; `M2_agent_original` stays the best agent | verified |
+| M3-05 | OTHER: analysis | Read Roberto's reproducibility check (8853 steps instead of 8647, about 2.5 times slower) and proposed training both variants on Victor's laptop | PROJECT_LOG M3 (decision of 2026-12-01) | Victor checked Roberto's log: 8853 steps, 26.3 episodes/min, R2025b | Both variants on Victor's laptop (Victor) | verified |
+| M3-06 | TEXT + TRANS | Drafted and wrote the M3 entries of PROJECT_LOG (5), the OPEN_QUESTIONS answers (Q3, Q11, Q13, Q14) and updates (Q12, Q13), and this section | `PROJECT_LOG.md`, `OPEN_QUESTIONS.md`, `AI_use_log.md` | Victor validated every text before it was written; Claude read each file back on disk | Adopted | verified |
+
+**AI errors / incidents**
+- Claude's predictions failed: mb30 "not significantly worse" (19.6 % success), lr1e4 "faster" (0 % success), noise01 mean time "no significant change" (+2.15 s), lr1e4 wall-clock "about 7 h" (11.3 h). Detected by the evaluations.
+- The header of `M3_train.m` gives "reference: 7.0 h", but that time is from `M2_agent_sign_fixed` (same options, fresh session); `M2_agent_original` took 17.3 h. Corrected in the PROJECT_LOG table.
+- Claude planned both variants in sequence without asking whether the laptop was needed in the morning: noise01 was stopped after about 5 h and rerun. Detected by Victor.
+- `M3_evaluate.m` prints "significantly worse in mean time: 0" when there are no successes (mean time NaN). Detected by Claude; noted in PROJECT_LOG.
+- Claude told Victor to type `:wq` after vim had already closed (no consequence).
+
+**Team decisions this milestone (human)**
+- Find a faster training strategy that can be justified, because of the deadline; accept mb30 first with plan B (Victor).
+- Q3 (CI of the difference), Q11 (N = 1000 per variant), Q13 (5000 episodes), Q14 (original reward in M3) (Victor, 2026-12-01).
+- Factors of the sweep: learning rate and exploration noise (Victor).
+- Train both plan-B variants on Victor's laptop (Victor).
+- Stop the first noise01 run and rerun it at night (Victor).
+- Keep the course settings for M4 and M5 (Victor).
