@@ -805,3 +805,33 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `rewards/crash10/rewardfun.m` (new), `scripts/M4_train.m` (header),
   `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q2, Q3, Q14; `M2_reward_analysis.md`; commit 2d5dca1 (time028).
+
+### 2026-12-04 - M4: time028 trained and evaluated (not adopted); next variant time028crash10
+- Type: result
+- Author: Victor Gargallo with Claude
+- What: `scripts/M4_train.m`, variant "time028" (time term -0.14 -> -0.28), fresh MATLAB
+  session, laptop not used; evaluated with `scripts/M4_evaluate.m` (its own reward, N = 1000,
+  seed 0).
+  - Training: 283.2 min (4.7 h), 101 726 agent steps (20.3 per episode), mean reward over the
+    last 100 episodes -4.19 (not comparable with the reference: different time term).
+  - Evaluation: success 80.0 % (20.0 % crashes, 0 timeouts), mean time to goal
+    6.199 +/- 0.059 s. Vs `M2_agent_original`: -1.106 +/- 0.085 s, success -18.8 +/- 2.6
+    points. Vs trained15: -1.036 +/- 0.086 s, success -18.9 +/- 2.6 points. Objective: not met.
+  - Prediction: mean time 6.5-7.0 s exceeded (6.2 s); success >= 97 % not met (the stated
+    risk happened); wall-clock 5-11 h, slightly shorter (4.7 h, short episodes).
+  - Learning curve (moving mean over 100 episodes, episodes 500 ... 5000): reward -6.1, -5.1,
+    -5.0, -5.2, -4.7, -4.9, -4.0, -4.1, -4.7, -4.2; steps 18.5, 13.8, 13.7, 14.8, 13.5, 15.7,
+    19.8, 25.1, 26.5, 25.8. From episode 1000 to 3000 the episodes last about 14 steps
+    (3.5 s, shorter than the fastest evaluated success, 4.0 s): the agent crashes early. From
+    3500 it reaches about 26 steps, the length of a run to the goal. No collapse, no clear
+    plateau.
+- Decision: not adopted. Speed improves a lot, but an early crash is too cheap (header of
+  `scripts/M4_train.m`): next variant "time028crash10" (time -0.28 and crash -10), one change
+  with respect to time028, trained on Victor's laptop; prediction written before training.
+  It does not wait for Roberto's crash10, which stays the reference for the crash change alone.
+- Files affected: `results/M4/M4_agent_time028.mat`, `results/M4/M4_train_time028_log.txt`,
+  `results/M4/M4_evaluate_time028.{fig,png,mat}`, `results/M4/M4_evaluate_time028_log.txt`,
+  `rewards/time028crash10/rewardfun.m` (new), `scripts/M4_train.m` (header).
+- Verification: both logs end with status OK and print the variant, the options applied and
+  the path `rewards/time028/rewardfun.m`.
+- Links: OPEN_QUESTIONS Q2; `M2_reward_analysis.md` (conclusion 4); commit 2d5dca1.

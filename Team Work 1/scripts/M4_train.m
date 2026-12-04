@@ -11,6 +11,8 @@
 %   "time028": time term -0.28 per step instead of -0.14.
 %   "crash10": crash term -10 instead of -2 (trained on Roberto's laptop, PROJECT_LOG M4):
 %   m4Variant = "crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_crash10_log.txt")
+%   "time028crash10": both changes (-0.28 per step, crash -10); one change vs time028:
+%   m4Variant = "time028crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_time028crash10_log.txt")
 % Saves the trained agent and the training curve to results/M4/.
 % Does not modify any course file.
 %
@@ -36,6 +38,21 @@
 %   more cautious agent may be slower. Role: the safety lever to combine with
 %   time028 if time028 crashes more. Trained on another machine: the result mixes
 %   the reward change with a machine difference (PROJECT_LOG M4).
+%
+% Prediction (written before training, 2026-12-04), time028crash10 vs time028
+% (80.0 %, 6.199 +/- 0.059 s) and trained15 (98.9 %, 7.235 +/- 0.063 s):
+%   - TW1_evaluate, N = 1000, seed 0, with its own reward (Q2): success at least 97 %,
+%     and mean time to goal between time028 and trained15 (6.2-7.0 s), so the
+%     objective (time significantly lower than trained15, success >= 97.9 %) is
+%     possible but not certain;
+%   - wall-clock about 5-8 h.
+%   Reasoning: time028 spent episodes 1000-3000 crashing after about 14 steps. With
+%   time028 an early crash of 14 steps is worth at most -2 - 14*0.116 = -3.6 and a
+%   25-step success at least 5 - 25*0.319 = -3.0: the worst success and an early
+%   crash can be almost equal, so crashing early is a trap. With crash -10 the early
+%   crash is at most -11.6, at least 8.6 below any 25-step success, while each step
+%   still costs twice as much as with the course reward. Risk: a more cautious agent
+%   loses part of time028's speed, or wanders until the timeout.
 
 P = tw1_setup("M4");    % paths, Simulink cache folder, results/M4/
 nEpisodes = 5000;       % same budget as M2 and M3
