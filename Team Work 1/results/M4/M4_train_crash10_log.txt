@@ -1,0 +1,11 @@
+=== M4_train | started 2026-12-04 00:26:36 | MATLAB 25.2.0.2998904 (R2025b) ===
+Variant: crash10 | rewardfun used: C:\Users\rober\SON_MATLAB\Team Work 1\rewards\crash10\rewardfun.m
+MaxMiniBatchPerEpoch = 100 | LearnRate = 5e-05 | noise StandardDeviation = 0.3
+
+=== Training: crash10 ===
+  Episodes run                    5000
+  Agent steps run                 532170
+  Wall-clock time                 165.8 min (30.1 episodes/min)
+  Mean reward, last 100 episodes  -12.39
+
+=== finished | wall clock 10024.2 s | status OK ===

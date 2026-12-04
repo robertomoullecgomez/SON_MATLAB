@@ -835,3 +835,32 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Verification: both logs end with status OK and print the variant, the options applied and
   the path `rewards/time028/rewardfun.m`.
 - Links: OPEN_QUESTIONS Q2; `M2_reward_analysis.md` (conclusion 4); commit 2d5dca1.
+
+### 2026-12-04 - M4: crash10 trained and evaluated (not adopted); evaluation machine check
+- Type: result
+- Author: Roberto Moullec with Claude
+- Why: tasks 1-3 of the entry of 2026-12-03 (crash10 on Roberto's laptop, machine check).
+- What:
+  - Training (`results/M4/M4_train_crash10_log.txt`): variant, `rewards/crash10/rewardfun.m`
+    and options 100 / 5e-05 / 0.3 as required; 5000 episodes, 532 170 agent steps (106 per
+    episode, M2 reference 46), 2.76 h (30.1 episodes/min), mean reward of the last 100
+    episodes -12.39. Run in Roberto's own MATLAB session; an earlier launch on 2026-12-03,
+    through the MATLAB session driven by Claude (MCP), stopped without leaving any file
+    (cause not found; long runs now go in the member's own MATLAB).
+  - Evaluation (`results/M4/M4_evaluate_crash10_log.txt`; TW1_evaluate, N = 1000, seed 0,
+    own reward, Q2): success 0.0 %, crash 5.9 %, timeout 94.1 %, penalised mean 30.0 s.
+    Prediction (success >= 98 %) refuted: the agent learned to avoid the goal and wander
+    until the 30 s timeout, and still crashes more often than the reference (1.2 %).
+    Reading: with the goal bonus unchanged (+5) and a crash at -10, wandering is the
+    "safe" policy. Decision: crash10 is not adopted. For time028crash10 (Victor, entry
+    above): crash10 alone shows the risk stated in its prediction ("wanders until the
+    timeout"); with the time term at -0.28 a timeout costs about twice as much, so it may
+    not happen there.
+  - Machine check: `M2_agent_original` evaluated on Roberto's laptop (R2025b), N = 1000,
+    seed 0: 98.8 % (988 / 12 / 0), 7.304 +/- 0.061 s, median 7.250 s, std 0.974 s,
+    min / max 4.50 / 10.50 s, penalised 7.577 s, identical to Victor's laptop
+    (`results/M2/M2_evaluate_log.txt`). The evaluation does not depend on the machine; the
+    difference between laptops is in the training only (Q13).
+- Files affected: `results/M4/` (agent, training and evaluation logs, figure), `PROJECT_LOG.md`.
+- Verification: logs read; machine-check numbers compared line by line with the M2 log.
+- Links: entry of 2026-12-03 (M4); OPEN_QUESTIONS Q2, Q13; `scripts/M4_train.m` (prediction).
