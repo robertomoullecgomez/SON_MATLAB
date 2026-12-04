@@ -13,6 +13,8 @@
 %   m4Variant = "crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_crash10_log.txt")
 %   "time028crash10": both changes (-0.28 per step, crash -10); one change vs time028:
 %   m4Variant = "time028crash10"; tw1_run_logged("M4_train", "results/M4/M4_train_time028crash10_log.txt")
+%   "time028crash5": time -0.28 per step, crash -5 (Roberto's laptop, PROJECT_LOG M4):
+%   m4Variant = "time028crash5"; tw1_run_logged("M4_train", "results/M4/M4_train_time028crash5_log.txt")
 % Saves the trained agent and the training curve to results/M4/.
 % Does not modify any course file.
 %
@@ -53,6 +55,19 @@
 %   crash is at most -11.6, at least 8.6 below any 25-step success, while each step
 %   still costs twice as much as with the course reward. Risk: a more cautious agent
 %   loses part of time028's speed, or wanders until the timeout.
+%
+% Prediction (written before training, 2026-12-04), time028crash5 vs time028
+% (80.0 %, 6.199 +/- 0.059 s) and trained15 (98.9 %, 7.235 +/- 0.063 s):
+%   - TW1_evaluate, N = 1000, seed 0, with its own reward (Q2): success between
+%     time028 and the reference (90-97 %), and mean time to goal 6.2-6.8 s; the
+%     objective (success >= 97.9 %) is less likely than with time028crash10;
+%   - wall-clock on Roberto's laptop about 3-8 h (not comparable with Victor's).
+%   Reasoning: an early crash of 14 steps is worth at most -5 - 14*0.116 = -6.6, at
+%   least 3.6 below a 25-step success (at least -3.0): the early-crash trap of
+%   time028 is weaker but not closed. A 120-step timeout is worth at most
+%   -120*0.116 = -13.9, below an early crash, so the wandering of crash10 should
+%   not appear. Role: hedge for time028crash10 (same night, other laptop), in case
+%   crash -10 makes the agent wander. Trained on another machine (PROJECT_LOG M4).
 
 P = tw1_setup("M4");    % paths, Simulink cache folder, results/M4/
 nEpisodes = 5000;       % same budget as M2 and M3

@@ -864,3 +864,33 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `results/M4/` (agent, training and evaluation logs, figure), `PROJECT_LOG.md`.
 - Verification: logs read; machine-check numbers compared line by line with the M2 log.
 - Links: entry of 2026-12-03 (M4); OPEN_QUESTIONS Q2, Q13; `scripts/M4_train.m` (prediction).
+
+### 2026-12-04 - M4: variant time028crash5 for Roberto's laptop (hedge); task for Roberto
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: time028 crashes early (80.0 %) and crash10 wanders (0.0 %, 94.1 % timeouts). Tonight
+  Victor trains time028crash10, which may close both traps but may also wander. With M5
+  needing a winner and the deadline on 11 December, a second variant in parallel can save
+  one night if time028crash10 fails.
+- What: "time028crash5": time term -0.28 and crash term -5 (between time028 and
+  time028crash10); one change with respect to time028. Prediction in the header of
+  `scripts/M4_train.m`, written before training. Pros: two results tomorrow; with
+  time028crash10 it shows how large the crash penalty must be. Cons: trained on another
+  machine (training not reproducible across laptops, Q13; the evaluation is, entry above),
+  more logging. Rejected: no training on Roberto's laptop tonight (simpler, but a failure of
+  time028crash10 would cost one more night).
+- **Task for Roberto (Claude: start here after `git pull`):**
+  1. Roberto's own MATLAB (not the session driven by Claude), fresh session, laptop idle,
+     plugged in, sleep set to Never, in `Team Work 1/`:
+     `m4Variant = "time028crash5"; tw1_run_logged("M4_train", "results/M4/M4_train_time028crash5_log.txt")`.
+     The log must show `Variant: time028crash5`, the path `rewards/time028crash5/rewardfun.m`
+     and the options 100, 5e-05, 0.3.
+  2. When it finishes, fresh session:
+     `m4Variant = "time028crash5"; tw1_run_logged("M4_evaluate", "results/M4/M4_evaluate_time028crash5_log.txt")`.
+  3. Learning curve (moving mean over 100 episodes, episodes 500 ... 5000), pasted in the log entry:
+     `S = load("results/M4/M4_agent_time028crash5.mat"); k = (500:500:5000)'; r = movmean(S.curve.episodeReward,[99 0]); s = movmean(S.curve.episodeSteps,[99 0]); disp([k reshape(r(k),[],1) reshape(s(k),[],1)])`
+  4. Commit and push `results/M4/` and the log entry. Also pending: Roberto's M3 rows in
+     `AI_use_log.md`, to close M3.
+- Files affected: `rewards/time028crash5/rewardfun.m` (new), `scripts/M4_train.m` (header),
+  `PROJECT_LOG.md`.
+- Links: entries of 2026-12-03 and 2026-12-04 (M4); OPEN_QUESTIONS Q2, Q13.
