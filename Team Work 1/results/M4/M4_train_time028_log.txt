@@ -1,0 +1,11 @@
+=== M4_train | started 2026-12-03 23:24:29 | MATLAB 24.2.0.2712019 (R2024b) ===
+Variant: time028 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time028\rewardfun.m
+MaxMiniBatchPerEpoch = 100 | LearnRate = 5e-05 | noise StandardDeviation = 0.3
+
+=== Training: time028 ===
+  Episodes run                    5000
+  Agent steps run                 101726
+  Wall-clock time                 283.2 min (17.7 episodes/min)
+  Mean reward, last 100 episodes  -4.19
+
+=== finished | wall clock 17019.7 s | status OK ===
