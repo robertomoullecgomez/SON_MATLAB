@@ -1,0 +1,38 @@
+=== M4_evaluate | started 2026-12-05 17:35:57 | MATLAB 25.2.0.2998904 (R2025b) ===
+
+=== Variant: time028crash5 | rewardfun used: C:\Users\rober\SON_MATLAB\Team Work 1\rewards\time028crash5\rewardfun.m ===
+Training: 5000 episodes, wall-clock 4.11 h
+
+Evaluating "M4 time028crash5 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M4 time028crash5 (N=1000, seed 0)   (N = 1000, 312 s wall clock)
+--------------------------------------------------------
+  Success              982     98.2 %
+  Crash                 18      1.8 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.645 s   (95% CI +/- 0.056)
+  Median / std        6.750 s / 0.899 s
+  Min / max            4.00 s / 9.00 s
+  Penalised mean      7.066 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success   982 / 1000 =  98.2 %
+  Crash      18 / 1000 =   1.8 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal: 6.645 s, 95 % CI +/- 0.056 s
+  Penalised mean time: 7.066 s
+
+Vs M2_agent_original (success 98.8 %, mean time 7.304 +/- 0.061 s):
+  Mean time: -0.659 +/- 0.083 s
+  Success:   -0.6 +/- 1.1 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Vs trained15 (M0) (success 98.9 %, mean time 7.235 +/- 0.063 s):
+  Mean time: -0.590 +/- 0.084 s
+  Success:   -0.7 +/- 1.0 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Objective vs trained15 (time significantly lower and success >= 97.9 %): 1
+
+=== finished | wall clock 341.4 s | status OK ===

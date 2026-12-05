@@ -894,3 +894,40 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `rewards/time028crash5/rewardfun.m` (new), `scripts/M4_train.m` (header),
   `PROJECT_LOG.md`.
 - Links: entries of 2026-12-03 and 2026-12-04 (M4); OPEN_QUESTIONS Q2, Q13.
+
+### 2026-12-05 - M4: time028crash5 trained and evaluated (objective met); MATLAB hangs on Roberto's laptop
+- Type: result
+- Author: Roberto Moullec with Claude
+- Why: task of the entry of 2026-12-04 (time028crash5 on Roberto's laptop).
+- What:
+  - Training (`results/M4/M4_train_time028crash5_log.txt`): variant,
+    `rewards/time028crash5/rewardfun.m` and options 100 / 5e-05 / 0.3 as required; 5000
+    episodes, 130 043 agent steps (26.0 per episode), 246.5 min (4.1 h, 20.3 episodes/min),
+    mean reward of the last 100 episodes -5.36 (not comparable across rewards).
+  - Evaluation (`results/M4/M4_evaluate_time028crash5_log.txt`; TW1_evaluate, N = 1000,
+    seed 0, own reward, Q2): success 98.2 % (18 crashes, 0 timeouts), mean time to goal
+    6.645 +/- 0.056 s (median 6.750 s, std 0.899 s, min / max 4.00 / 9.00 s), penalised
+    7.066 s. Vs trained15: -0.590 +/- 0.084 s (significantly lower), success -0.7 +/- 1.0
+    points (not significantly lower). Vs `M2_agent_original`: -0.659 +/- 0.083 s, success
+    -0.6 +/- 1.1 points. **Objective vs trained15: met** (first M4 variant to meet it).
+  - Prediction: mean time 6.2-6.8 s met (6.645 s); success 90-97 % exceeded (98.2 %);
+    wall-clock 3-8 h met (4.1 h).
+  - Learning curve (moving mean over 100 episodes, episodes 500 ... 5000): reward -12.3,
+    -8.3, -7.9, -7.5, -7.6, -6.4, -5.4, -5.4, -5.2, -5.4; steps 31.1, 13.9, 12.9, 12.8, 14.4,
+    20.4, 27.8, 30.2, 32.6, 34.4. As time028: episodes 1000-2500 end in early crashes (about
+    13 steps); from 3000 the agent reaches the goal. Steps still rising at 5000: no clear
+    plateau.
+  - Limits, to state in the report: success 98.2 % is only 0.3 points above the 97.9 %
+    threshold; one training only, on Roberto's laptop (training not reproducible across
+    laptops, Q13; the evaluation is, entry of 2026-12-04). Whether this agent goes to M5 is
+    a team decision.
+  - Incident: the first two launches of the evaluation (16:30 and 17:06) hung after about
+    5-6 min: MATLAB "Busy" at 0 % CPU, then "The connection to the MATLAB process has been
+    lost"; MATLAB had to be ended from the Task Manager. The third launch (17:35) finished
+    in 341 s with status OK, and MATLAB hung again after it. Memory was at about 86-87 %
+    (other programs open). Cause not found; no file was affected (the evaluation writes
+    only at the end).
+- Files affected: `results/M4/` (agent, training and evaluation logs, figure), `PROJECT_LOG.md`.
+- Verification: both logs end with status OK and print the variant, the options and the
+  rewardfun path; key numbers checked in the log on disk.
+- Links: entries of 2026-12-04 (M4); OPEN_QUESTIONS Q2, Q13; `scripts/M4_train.m` (prediction).
