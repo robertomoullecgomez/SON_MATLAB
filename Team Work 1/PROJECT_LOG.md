@@ -931,3 +931,54 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Verification: both logs end with status OK and print the variant, the options and the
   rewardfun path; key numbers checked in the log on disk.
 - Links: entries of 2026-12-04 (M4); OPEN_QUESTIONS Q2, Q13; `scripts/M4_train.m` (prediction).
+
+### 2026-12-06 - M4: time028crash10 trained and evaluated (not adopted); M4 result
+- Type: result
+- Author: Victor Gargallo with Claude
+- What (time028crash10, Victor's laptop): `scripts/M4_train.m`, fresh MATLAB session, laptop
+  not used; evaluated with `scripts/M4_evaluate.m` (own reward, N = 1000, seed 0).
+  - Training: 284.8 min (4.7 h), 191 458 agent steps (38.3 per episode), mean reward over the
+    last 100 episodes -10.69.
+  - Evaluation: success 92.7 % (1.7 % crashes, 5.6 % timeouts), mean time to goal
+    9.231 +/- 0.122 s (median 9.000 s, max 20.50 s). Vs trained15: +1.996 +/- 0.137 s
+    (significantly higher), success -6.2 +/- 1.7 points. Objective: not met.
+  - Prediction (success >= 97 %, 6.2-7.0 s, 5-8 h): success and mean time not met (the
+    stated risk, a cautious agent that loses speed or wanders, happened); wall-clock met.
+  - Learning curve (moving mean over 100 episodes, episodes 500 ... 5000): reward -30.3,
+    -15.3, -13.2, -13.2, -12.9, -11.4, -9.1, -9.1, -10.1, -10.7; steps 106.1, 23.2, 15.7,
+    15.4, 13.3, 19.1, 26.1, 44.6, 51.2, 54.8. Wanders at first (as crash10), crashes early
+    in episodes 1000-2500 (as time028), reaches the goal at about 3500 (26 steps), then
+    drifts to longer episodes until 5000: the saved agent (episode 5000) is not the best
+    one seen during training.
+- M4 result (all variants: 5000 episodes, course agent and options, own reward, N = 1000,
+  seed 0):
+
+  | Variant (laptop) | Success | Crash | Timeout | Mean time to goal | Vs trained15 |
+  |---|---|---|---|---|---|
+  | Reference `M2_agent_original` (course reward) | 98.8 % | 1.2 % | 0 % | 7.304 +/- 0.061 s | not lower |
+  | time028: time -0.28 (Victor) | 80.0 % | 20.0 % | 0 % | 6.199 +/- 0.059 s | -1.04 s; success -18.9 points |
+  | crash10: crash -10 (Roberto) | 0.0 % | 5.9 % | 94.1 % | - | success -98.9 points |
+  | time028crash10: time -0.28, crash -10 (Victor) | 92.7 % | 1.7 % | 5.6 % | 9.231 +/- 0.122 s | +2.00 s; success -6.2 points |
+  | **time028crash5: time -0.28, crash -5 (Roberto)** | **98.2 %** | **1.8 %** | **0 %** | **6.645 +/- 0.056 s** | **-0.59 +/- 0.08 s; success -0.7 +/- 1.0 (n.s.)** |
+
+  - Each term moves what was expected: the time term gives speed (time028, -1.04 s), the
+    crash term removes crashes (20 % -> 1.7 %). But the agent always finds the cheapest
+    failure the reward leaves: early crashes (time028), wandering (crash10), excessive
+    caution (time028crash10). What matters is the balance between the terms: crash -5 keeps
+    most of time028's speed with the crash rate of the reference.
+  - time028crash5 is the only variant that meets the objective (time significantly lower
+    than trained15, success >= 97.9 %), and has the best penalised mean (7.066 s vs 7.577 s
+    for the reference). Limits: success only 0.3 points above the threshold (its own
+    95 % CI is +/- 0.8); one training only, on Roberto's laptop (Q13); its steps per episode
+    still rise at 5000 (28 -> 34 from 3500), a milder form of the drift of time028crash10.
+  - With the -0.28 rewards the goal is found only at about episode 3500, and the final agent
+    can drift: relevant for the length of the M5 training.
+- Decision: the M4 reward is time028crash5. How M5 trains it (laptop, number of episodes,
+  the drift) is decided by the team at the start of M5.
+- Files affected: `results/M4/M4_agent_time028crash10.mat`, `results/M4/M4_train_time028crash10_log.txt`,
+  `results/M4/M4_evaluate_time028crash10.{fig,png,mat}`, `results/M4/M4_evaluate_time028crash10_log.txt`
+  (commit 4819443), `PROJECT_LOG.md`.
+- Verification: both time028crash10 logs end with status OK and print the variant, the
+  options and the path `rewards/time028crash10/rewardfun.m`; the table was checked against
+  the five evaluation logs.
+- Links: entries of 2026-12-03 to 2026-12-05 (M4); OPEN_QUESTIONS Q2, Q10, Q13; `M2_reward_analysis.md`.
