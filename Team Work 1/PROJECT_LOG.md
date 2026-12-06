@@ -982,3 +982,31 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   options and the path `rewards/time028crash10/rewardfun.m`; the table was checked against
   the five evaluation logs.
 - Links: entries of 2026-12-03 to 2026-12-05 (M4); OPEN_QUESTIONS Q2, Q10, Q13; `M2_reward_analysis.md`.
+
+## M5 - Final long training
+
+### 2026-12-06 - M4 closed; M5 plan (team decisions)
+- Type: decision
+- Author: Victor Gargallo with Claude
+- M4 closed with the reward time028crash5 (entry above). Rejected: one more round of reward
+  variants (time -0.35, crash -6/-7): one night per two variants, and with one training per
+  variant a small difference could not be told from luck ("not with one lucky run").
+- M5 decisions:
+  1. Continue the M4 agent time028crash5 (5000 episodes) instead of a new training from
+     scratch. Pros: it already reaches the goal (the -0.28 rewards need about 3500 episodes
+     to find it), the M4 agent stays as a fallback, and it follows the plan of 2026-12-01
+     (OPEN_QUESTIONS Q13). Cons: started on Roberto's laptop and continued on Victor's
+     (declared); its buffer was not saved.
+  2. Chunks of 5000 episodes on Victor's laptop (day or night, laptop idle). Chunk 1 brings
+     it to 10 000 episodes; chunk 2 (15 000, the training budget of trained15) is decided
+     after chunk 1.
+  3. Drift: only the agent at the end of each chunk is evaluated (N = 1000, seed 0), with the
+     rule in the header of `scripts/M5_train.m`, fixed before training. Rejected: snapshots
+     every 1000 episodes (choosing the best of many with the same evaluation is optimistic).
+  4. The saved M4 agent has an empty experience buffer (Length 0, checked in MATLAB): chunk 1
+     uses NumWarmStartSteps = 10000 (fill the buffer before learning; default 128). Each chunk
+     saves the agent with its buffer (SaveExperienceBufferWithAgent, checked to exist and to
+     keep the buffer after save and load) for the next chunk; that file is committed only if
+     it is under 100 MB (GitHub limit).
+- Files affected: `scripts/M5_train.m`, `scripts/M5_evaluate.m` (new), `PROJECT_LOG.md`.
+- Links: OPEN_QUESTIONS Q2, Q3, Q10, Q13; entries of M4.
