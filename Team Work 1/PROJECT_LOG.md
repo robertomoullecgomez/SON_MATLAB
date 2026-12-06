@@ -1010,3 +1010,34 @@ Rule of thumb: would the other team member need this to work correctly, or to un
      it is under 100 MB (GitHub limit).
 - Files affected: `scripts/M5_train.m`, `scripts/M5_evaluate.m` (new), `PROJECT_LOG.md`.
 - Links: OPEN_QUESTIONS Q2, Q3, Q10, Q13; entries of M4.
+
+### 2026-12-06 - M5 chunk 1 trained and evaluated; chunk 2 decided
+- Type: experiment + decision
+- Author: Victor Gargallo with Claude
+- Chunk 1: the M4 agent time028crash5 continued for 5000 episodes (10 000 in total) on
+  Victor's laptop (R2024b): 414.3 min = 6.9 h (12.1 episodes/min), 178 887 steps (35.8 per
+  episode). Start checked in the log: rewardfun time028crash5, buffer 0, NumWarmStartSteps
+  10000. Saved buffer: 178 887 experiences, 16 MB (committed).
+- Curve (moving mean of 100 episodes, episodes 500 ... 5000 of the chunk): reward -5.2, -6.0,
+  -4.1, -5.3, -4.6, -5.4, -4.5, -4.9, -5.7, -5.5; steps 35.4, 38.8, 34.3, 39.7, 32.5, 38.5,
+  36.0, 37.5, 37.6, 39.1. No dip at the start (the warm-up worked); flat reward.
+- Evaluation (TW1_evaluate unmodified, N = 1000, seed 0, reward time028crash5; 856 s):
+  success 98.5 %, crash 1.5 %, timeout 0 %; mean time to goal 6.359 +/- 0.047 s;
+  penalised mean 6.714 s.
+  - vs the M4 agent: time -0.286 +/- 0.073 s (significantly lower), success +0.3 +/- 1.1.
+  - vs trained15: time -0.876 +/- 0.078 s (-12.1 %), success -0.4 +/- 1.0: objective met,
+    and past the -10 % "good" mark.
+  - vs M2_agent_original: time -0.945 +/- 0.077 s, success -0.3 +/- 1.0.
+- Prediction check: success and the 6.3-6.9 s range were right (low end), but the
+  significant gain and the -10 % mark happened although "not expected": the prediction was
+  conservative. Wall-clock was underestimated (6.9 h vs 4.5-6 h: 35.8 steps per episode,
+  not about 30). The rise in steps in the training curve (34 -> 37-39) did not show in the
+  evaluation (training includes exploration noise).
+- Decision: run chunk 2 (+5000 episodes, 15 000 in total = the training budget of
+  trained15). Pros: chunk 1 still improved; the same budget as trained15 gives a fairer
+  comparison. Cons: about 7 h more of laptop time; drift risk, covered by the rule fixed
+  before training (chunk 1 is kept if chunk 2 is significantly worse). Rejected: close M5
+  now with chunk 1 (no knowledge of whether it keeps improving).
+- Current M5 result: chunk 1, until chunk 2 is evaluated.
+- Files affected: `results/M5/` (chunk 1 files), `scripts/M5_train.m` (header: chunk 2
+  prediction), `PROJECT_LOG.md`.

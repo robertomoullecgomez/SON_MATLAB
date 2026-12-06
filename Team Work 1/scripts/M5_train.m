@@ -34,6 +34,12 @@
 %   Rule fixed before training: the final M5 agent is chunk 2 if it is run and is not
 %   significantly worse than chunk 1 (CI of the difference, Q3); otherwise chunk 1;
 %   if chunk 1 is significantly worse than the M4 agent, the M4 agent is reported.
+% Prediction (written before training, 2026-12-06), chunk 2 (15 000 episodes in total)
+% vs chunk 1 (98.5 %, 6.359 +/- 0.047 s): success >= 97.9 % and mean time 6.1-6.5 s;
+% no significant change from chunk 1 is the most likely outcome (chunk 1 gained 0.29 s,
+% and gains usually shrink with more training); wall-clock 6.5-7.5 h (chunk 1: 6.9 h).
+% It starts from M5_agent_chunk1_buffer.mat (buffer 178 887 experiences, so the warm-up
+% of 10 000 steps is already met and learning starts at once). Risk: drift towards caution.
 
 P = tw1_setup("M5");    % paths, Simulink cache folder, results/M5/
 nEpisodes = 5000;       % episodes per chunk
