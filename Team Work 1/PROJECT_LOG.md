@@ -1072,3 +1072,39 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   laptop, R2025b; M5 6.91 + 7.07 h on Victor's laptop, R2024b); declared, as training is
   machine-dependent.
 - Files affected: `results/M5/` (chunk 2 files), `PROJECT_LOG.md`.
+
+### 2026-12-08 - M5 reopened: improvement plan adopted (target -20 %)
+- Type: decision
+- Author: Victor Gargallo with Claude
+- Why: the team wants to try to raise the improvement from -14.0 % towards -20 % ("excellent",
+  5.79 s). The plan is Roberto's proposal (`propuestas_mejora_roberto.md`, 2026-12-08),
+  adopted instead of a simpler one by Victor/Claude (time -0.35 with crash -5, reusing the
+  chunk 2 buffer), which it improves: it keeps the crash/time ratio, does not reuse a buffer
+  whose rewards were computed with the old reward, and selects snapshots on a seed that is
+  not the reported one. Roberto's rough physical bound (about 5.61 s with no time lost
+  turning; not validated) makes -20 % unlikely (estimated 5-10 %); most likely -16/-17 %.
+- Round 1 (night of 2026-12-08, 5000 episodes each, from the chunk 2 agent, one change each):
+  - Victor: `time035crash625` (time -0.35, crash -6.25, both x 1.25; terminal-step sign
+    checked, Q2): empty buffer + NumWarmStartSteps 10000.
+  - Roberto: `noise01` (exploration noise 0.3 -> 0.1, same reward): chunk 2 buffer.
+  - Predictions in the header of `scripts/M5x_train.m`.
+- Selection and rule, fixed before training: a snapshot every 1000 episodes; the snapshot
+  with the lowest mean time among those with success >= 98.3 % on seed 1 is selected, and
+  reported on seed 0; adopted only if significantly faster than chunk 2 on seed 0 (CI of the
+  difference, Q3) and success >= 98.3 % (professor's baseline minus 1). Otherwise chunk 2
+  stays the final agent. Chunk 2 (15 000 episodes, -14.0 %) stays the main result; any
+  adopted agent is reported with its extra episodes, hours, the reward change mid-training
+  and the machine.
+- Round 2 (2026-12-09), decided now: both improve -> Victor combines both changes from his
+  selected snapshot, Roberto continues his with half the learning rate; only time035crash625
+  improves -> Victor continues it, Roberto applies noise 0.1 to Victor's snapshot; only
+  noise01 improves -> Roberto continues it with half the learning rate, Victor applies the
+  time pressure to Roberto's snapshot; neither -> stop, negative result, time goes to M6.
+  Results frozen on 2026-12-10 at midday.
+- Limit (declared): no control run (continuation without changes), so part of any gain may
+  come from training longer (about -0.07 s by the chunk trend).
+- Files affected: `rewards/time035crash625/rewardfun.m`, `scripts/M5x_train.m`,
+  `scripts/M5x_evaluate.m` (new), `PROJECT_LOG.md`.
+- Verification: `checkcode` reports nothing for the three new files; files checked on disk
+  byte by byte (CRLF).
+- Links: `propuestas_mejora_roberto.md`; OPEN_QUESTIONS Q2, Q3, Q10; entry of 2026-12-07.
