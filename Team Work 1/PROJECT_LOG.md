@@ -1041,3 +1041,34 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Current M5 result: chunk 1, until chunk 2 is evaluated.
 - Files affected: `results/M5/` (chunk 1 files), `scripts/M5_train.m` (header: chunk 2
   prediction), `PROJECT_LOG.md`.
+
+### 2026-12-07 - M5 chunk 2 trained and evaluated; M5 closed
+- Type: experiment + decision
+- Author: Victor Gargallo with Claude
+- Chunk 2: chunk 1 continued for 5000 episodes (15 000 in total, the training budget of
+  trained15) on Victor's laptop (R2024b): 424.2 min = 7.07 h (11.8 episodes/min), 171 929
+  steps (34.4 per episode). Start checked in the log: M5_agent_chunk1_buffer.mat, buffer
+  178 887. Saved buffer: 350 816 experiences, 31 MB (committed).
+- Curve (moving mean of 100 episodes, episodes 500 ... 5000 of the chunk): reward -4.7, -4.1,
+  -4.6, -3.3, -4.3, -5.0, -3.5, -4.0, -5.8, -4.1; steps 37.1, 32.6, 35.2, 30.9, 32.7, 34.5,
+  31.5, 34.5, 37.0, 32.9. No dip at the start (the saved buffer worked); no drift towards
+  caution (steps did not rise).
+- Evaluation (TW1_evaluate unmodified, N = 1000, seed 0, reward time028crash5; 395 s):
+  success 98.6 %, crash 1.4 %, timeout 0 %; mean time to goal 6.221 +/- 0.042 s;
+  penalised mean 6.554 s.
+  - vs chunk 1: time -0.138 +/- 0.063 s (significantly lower), success +0.1 +/- 1.0.
+  - vs the M4 agent: time -0.424 +/- 0.070 s, success +0.4 +/- 1.1.
+  - vs trained15 (same budget, 15 000 episodes): time -1.014 +/- 0.076 s (-14.0 %),
+    success -0.3 +/- 1.0: objective met.
+  - vs M2_agent_original: time -1.083 +/- 0.074 s, success -0.2 +/- 1.0.
+- Prediction check: success, the 6.1-6.5 s range and the wall-clock (6.5-7.5 h) were right;
+  "no significant change from chunk 1" was wrong (a small significant gain): as in chunk 1,
+  the prediction was conservative. Gains shrink: -0.286 s (chunk 1), -0.138 s (chunk 2).
+- Decision (rule fixed before training): the final M5 agent is chunk 2,
+  `results/M5/M5_agent_chunk2.mat`. M5 closed. Rejected: chunk 3 (it breaks the planned
+  budget, so the comparison with trained15 would no longer be at equal training; about 7 h
+  more; shrinking gains, -20 % = 5.79 s still far).
+- Total training cost of the final agent: 15 000 episodes, 18.1 h (M4 4.11 h on Roberto's
+  laptop, R2025b; M5 6.91 + 7.07 h on Victor's laptop, R2024b); declared, as training is
+  machine-dependent.
+- Files affected: `results/M5/` (chunk 2 files), `PROJECT_LOG.md`.

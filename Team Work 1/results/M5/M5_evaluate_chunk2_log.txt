@@ -1,0 +1,51 @@
+=== M5_evaluate | started 2026-12-07 09:03:25 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== M5 chunk 2 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time028crash5\rewardfun.m ===
+Total training cost: 15000 episodes, 18.08 h (M4 4.11 h on Roberto's laptop + M5 6.91 + 7.07 h on Victor's)
+
+Evaluating "M5 chunk 2 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M5 chunk 2 (N=1000, seed 0)   (N = 1000, 395 s wall clock)
+--------------------------------------------------------
+  Success              986     98.6 %
+  Crash                 14      1.4 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.221 s   (95% CI +/- 0.042)
+  Median / std        6.250 s / 0.668 s
+  Min / max            4.25 s / 8.00 s
+  Penalised mean      6.554 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Success   986 / 1000 =  98.6 %
+  Crash      14 / 1000 =   1.4 %
+  Timeout     0 / 1000 =   0.0 %
+  Mean time to goal: 6.221 s, 95 % CI +/- 0.042 s
+  Penalised mean time: 6.554 s
+
+Vs M4 agent time028crash5 (success 98.2 %, mean time 6.645 +/- 0.056 s):
+  Mean time: -0.424 +/- 0.070 s
+  Success:   +0.4 +/- 1.1 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Vs M2_agent_original (success 98.8 %, mean time 7.304 +/- 0.061 s):
+  Mean time: -1.083 +/- 0.074 s
+  Success:   -0.2 +/- 1.0 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Vs trained15 (M0) (success 98.9 %, mean time 7.235 +/- 0.063 s):
+  Mean time: -1.014 +/- 0.076 s
+  Success:   -0.3 +/- 1.0 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Vs M5 chunk 1 (success 98.5 %, mean time 6.359 +/- 0.047 s):
+  Mean time: -0.138 +/- 0.063 s
+  Success:   +0.1 +/- 1.0 points
+  Mean time significantly lower: 1 | significantly higher: 0
+  Success significantly lower: 0
+
+Objective vs trained15 (time significantly lower and success >= 97.9 %): 1
+Mean time vs trained15: -14.0 % (assignment: -10 % good, -20 % excellent)
+
+=== finished | wall clock 400.9 s | status OK ===

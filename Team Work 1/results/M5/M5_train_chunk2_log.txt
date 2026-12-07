@@ -1,0 +1,15 @@
+=== M5_train | started 2026-12-06 23:50:18 | MATLAB 24.2.0.2712019 (R2024b) ===
+Chunk: 2 | reward: time028crash5 | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time028crash5\rewardfun.m
+Starting agent: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5_agent_chunk1_buffer.mat
+Experience buffer at start: 178887 | NumWarmStartSteps = 10000
+MaxMiniBatchPerEpoch = 100 | LearnRate = 5e-05 | noise StandardDeviation = 0.3
+
+=== Training: M5 chunk 2 (time028crash5) ===
+  Episodes run                    5000 (cumulative 15000)
+  Agent steps run                 171929
+  Wall-clock time                 424.2 min (11.8 episodes/min)
+  Mean reward, last 100 episodes  -4.15
+  Saved: M5_agent_chunk2_buffer.mat, buffer 350816 experiences, 31 MB
+  Saved: M5_agent_chunk2.mat, 0.8 MB
+
+=== finished | wall clock 25490.8 s | status OK ===
