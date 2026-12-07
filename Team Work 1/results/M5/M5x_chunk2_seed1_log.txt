@@ -1,0 +1,19 @@
+=== M5x_evaluate | started 2026-12-08 00:17:06 | MATLAB 25.2.0.2998904 (R2025b) ===
+
+=== C:\Users\rober\SON_MATLAB\Team Work 1\results\M5\M5_agent_chunk2.mat | rewardfun used: C:\Users\rober\SON_MATLAB\Team Work 1\rewards\time028crash5\rewardfun.m ===
+
+Evaluating "M5x chunk2 snap 0 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x chunk2 snap 0 (N=1000, seed 1)   (N = 1000, 290 s wall clock)
+--------------------------------------------------------
+  Success              993     99.3 %
+  Crash                  7      0.7 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.196 s   (95% CI +/- 0.044)
+  Median / std        6.250 s / 0.702 s
+  Min / max            4.00 s / 9.50 s
+  Penalised mean      6.362 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 0 (15000 episodes): success 99.3 %, mean time 6.196 +/- 0.044 s
+
+=== finished | wall clock 311.9 s | status OK ===
