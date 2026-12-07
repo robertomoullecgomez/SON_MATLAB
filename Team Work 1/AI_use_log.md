@@ -229,6 +229,8 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M2 (reward fu
 
 ## M3 - Hyperparameter sweep
 
+**Stage summary (closed 2026-12-07):** AI contributions in M3: the plan under the deadline (mb30 first, plan B) and the explanations for the team decisions on Q3, Q11, Q13 and Q14 (Victor); the scripts `M3_train.m` and `M3_evaluate.m`, written by Claude at Victor's request and explained back by Victor; the predictions, committed before each training; the analysis of the three variants (none adopted: the course settings are kept); the professor's answer to Q2 turned into a rule (Roberto); the reproducibility check on Roberto's laptop (8853 steps instead of 8647: reproducible on each machine, not across machines, episodes identical up to 30), which led to plan B (Roberto, Victor); the PROJECT_LOG, OPEN_QUESTIONS and `CLAUDE.md` texts. Rows verified by the member who worked with Claude; M3-01 partially verified (source of the DDPG argument not checked). All of Claude's predictions in M3 failed.
+
 ### 2026-12-01 to 2026-12-03 - Sessions of Victor Gargallo
 Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M3 (hyperparameter sweep). Sessions on 2026-12-01, 2026-12-02 and 2026-12-03. No session notes were written during M3; the rows were built at the closing routine from the session itself.
 
@@ -255,6 +257,24 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Milestone: M3 (hyperpara
 - Train both plan-B variants on Victor's laptop (Victor).
 - Stop the first noise01 run and rerun it at night (Victor).
 - Keep the course settings for M4 and M5 (Victor).
+
+### 2026-11-23 to 2026-12-01 - Sessions of Roberto Moullec
+Tools: Claude (desktop app), Claude Opus 5.5. Sessions on 2026-11-23 (logged here: M1 was closed without Roberto's rows) and 2026-12-01. No session notes were written; the rows were built at the closing routine from the session and the git history.
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M3-07 | TEXT + TRANS | Recorded the professor's answer to Q2 (email to Roberto): the modified `rewardfun` is used to train and to evaluate, and the team answers for the sign of the terminal step; turned it into a rule in the Team Work 1 `CLAUDE.md` (check the terminal-step sign before the first evaluation, including goal and crash in the same step) | OPEN_QUESTIONS Q2; `CLAUDE.md` (Team Work 1 rules); PROJECT_LOG entry of 2026-11-23 (commit f095bfb) | Roberto compared the Q2 text in OPEN_QUESTIONS and the rule in `CLAUDE.md` with the professor's email: they match; the goal-and-crash case is the team's own addition, not the professor's | Q2 resolved; rule adopted | verified |
+| M3-08 | OTHER: simulation runs + OTHER: analysis | Ran the 100-episode training check (A + B, `rng(0)`) twice on Roberto's laptop (R2025b) in the MATLAB session it drives: 8853 agent steps both times instead of Victor's 8647, 26.3 and 27.9 episodes/min; checked that the agent options match Victor's; compared the steps per episode: identical for episodes 1-30, different from episode 31 (hypothesis: numerical differences between machines or versions, not checked) | `results/M1/M1_training_speed_final_AB_roberto_R2025b{,_run2}.*`; PROJECT_LOG M3 entry of 2026-12-01; OPEN_QUESTIONS Q13 update (commit 64ad58e) | Roberto read both logs (8853 steps; 26.3 and 27.9 episodes/min) and found in MATLAB the first episode that differs from Victor's run 1: episode 31 | Training reproducible on each machine, not across machines | verified |
+| M3-09 | STRUCT | Proposed a replacement for the "8647 steps" check: same agent options, reproducible on each machine, and the speed gap of Roberto's laptop understood before long trainings were given to it | OPEN_QUESTIONS Q13 update of 2026-12-01 | Roberto confirmed that the Q13 update of 2026-12-01 states this proposal | Victor chose plan B: both M3 variants on his laptop (M3-05) | verified |
+| M3-10 | TEXT + TRANS | Drafted and wrote the PROJECT_LOG entries (Q2 answered; reproducibility check; Claude can pull and push), the Q13 update and the "Who does what" section of the root `CLAUDE.md` | `PROJECT_LOG.md`, `OPEN_QUESTIONS.md`, `CLAUDE.md` (commits f095bfb, 64ad58e, 8c9c26d) | Roberto validated every text before it was written; Claude read each file back on disk | Adopted | verified |
+
+**AI errors / incidents (Roberto's sessions)**
+- The M1 rule "same 8647 steps with `rng(0)`" was taken to hold on any machine; on Roberto's laptop it gave 8853. Detected by the check itself; documented in PROJECT_LOG M3 and Q13 (the M1 line of `CLAUDE.md` still gives 8647 without naming the machine).
+- Claude gave battery power and CPU throttling as possible causes of the speed gap (about 27 vs 64-71 episodes/min); not checked, and in the long M4 trainings Roberto's laptop was not slower (Q13 update of 2026-12-07).
+
+**Team decisions (Roberto)**
+- Record Q2 as answered, from the professor's email (Roberto).
+- Accept that Claude runs `git pull` and `git push` on Roberto's setup, only with approval (Roberto).
 
 ## M4 - Redesign the reward function
 
