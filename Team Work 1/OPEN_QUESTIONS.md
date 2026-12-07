@@ -8,7 +8,8 @@ Questions that block or condition decisions. Update the status when something ch
 **Needed by:** the point in the work where the question must be answered (by the professor, or decided by the team) before going on. Until then we work under the working assumption; some questions may get resolved on the way. Check this column at the start of every milestone.
 
 ## Next blocking points
-- **M3** (hyperparameter sweep): Q3, Q11, Q13, Q14 decided on 2026-12-01; Q12 being checked (not blocking).
+- **M3-M5** closed (2026-12-07): every question they needed was answered or decided.
+- **M6** (presentation): no open question blocks it.
 
 ## Summary
 
@@ -18,13 +19,13 @@ Questions that block or condition decisions. Update the status when something ch
 | Q4 | A | Format of the UPC AI-use declaration (Annex 2) | Team | resolved | Keep logging in our own format (`AI_use_log.md`) | - |
 | Q10 | A | "Success rate no more than 1 point below the baseline": which baseline value, ours (98.9 %) or the professor's (99.3 %)? | Team | decided | Compare with our own measured baseline: success >= 97.9 % | - |
 | Q11 | B | Does every variant in a results table (e.g. the M3 sweep) need N = 1000? | Team (ask professor) | decided | N = 1000 for every variant in the M3 table | - |
-| Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | resolved | Train with any reward (renamed copy), evaluate with the original `rewardfun` | - |
+| Q2 | B | When evaluating an agent trained with a modified reward, may we use our modified `rewardfun` (terminal reward positive at the goal, negative at a crash), or must we use the original one, as for trained15? | Team (ask professor) | resolved | Our modified `rewardfun` to train and to evaluate, its terminal-reward sign checked (professor's answer) | - |
 | Q3 | B | Which 95 % CI defines "demonstrably better"? | Team | decided | CI of the difference of means, stated in the report | - |
 | Q5 | B | Do we mention the `robotmodel.mat` agent, and can its architecture be our starting point? | Team (ask professor) | decided | Not part of M0 | - |
 | Q6 | B | Victor's OS and MATLAB version | Victor Gargallo | resolved | Results do not depend on the MATLAB version (supported by identical episodes, see Q6) | - |
 | Q7 | B | Why is Victor's evaluation about 2 times slower than Roberto's? | Victor Gargallo | decided | Does not affect M0 results (only wall-clock time) | - |
 | Q8 | B | Why does the evaluation speed drop (with N, or with the MATLAB session state?), and how do we measure speed in M1? | Team | decided | Does not affect M0 results; wall-clock times are information only | - |
-| Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | open | Train on Victor's laptop (Q7) | M3: before planning the training budget |
+| Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | decided | Not used: all trainings ran on the two laptops | - |
 | Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | decided | 5000 episodes; first M3 variant tests `MaxMiniBatchPerEpoch` = 30 and is adopted if not significantly worse; trainings split between both laptops | - |
 | Q14 | B | Which reward do later milestones train with: the course `rewardfun` (sign bug, faster agent in M2) or the sign-fixed one? | Team | decided | Original course `rewardfun` in M3; final reward decided in M4 | - |
 | Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
@@ -118,7 +119,8 @@ Questions that block or condition decisions. Update the status when something ch
 - **Update (2026-12-01):** with the 11 December deadline a third machine would help: Victor logs in once today and notes CPU, memory, MATLAB version, toolboxes and session limits.
 - **Working assumption:** train on Victor's laptop (Q7).
 - **Needed by:** M3, before planning the training budget.
-- **Answer:** -
+- **Answer (team decision, Victor Gargallo, 2026-12-07):** not used. M3-M5 ran on the two
+  laptops within the deadline, so a third machine was no longer needed.
 
 ### Q13 (A) - Cost of learning per episode: change the agent's learning options?
 - **Context:** M2 (PROJECT_LOG 2026-11-30): 5000 episodes took 17.3 h (training 1) and 7.0 h (training 2) with identical options. With the defaults (`LearningFrequency` = -1, `MaxMiniBatchPerEpoch` = 100) DDPG learns at the end of every episode with up to 100 mini-batches, whatever the episode length; in a diagnostic run the cost per episode grew from 1 s to about 14 s in the first 500 episodes. A 15 000-episode training would take about 20-50 h on Victor's laptop.
@@ -137,6 +139,13 @@ Questions that block or condition decisions. Update the status when something ch
   success), so plan B applied: both remaining variants were trained on Victor's laptop with the
   course settings (team decision on Roberto's update; PROJECT_LOG M3). The speed gap of
   Roberto's laptop is still not explained.
+- **Update (Victor Gargallo with Claude, 2026-12-07):** speeds of the long trainings of M4-M5
+  (fresh MATLAB session, laptop idle): Victor's laptop 17.7 (time028), 17.5 (time028crash10),
+  12.1 and 11.8 (M5 chunks 1 and 2) episodes/min; Roberto's laptop 30.1 (crash10) and 20.3
+  (time028crash5). The gap of the short M3 test (Roberto's laptop slower) did not show in long
+  trainings, and the 2.5x variation of M2 was not seen again. On 2026-12-05 Roberto's MATLAB
+  hung three times around an evaluation (PROJECT_LOG M4); cause not found, no result affected.
+  Not investigated further: M5 is closed, so the question no longer blocks any work.
 
 ### Q14 (B) - Which reward do later milestones train with?
 - **Context:** M2 (`M2_reward_analysis.md`, "Result"): fixing the sign of the effort term lowered the action effort by 26 % but made the agent 0.34 +/- 0.09 s slower (one training per reward). Our objective is a lower mean time to goal, and the original reward (with the bug) gave the faster agent, which matches trained15.
