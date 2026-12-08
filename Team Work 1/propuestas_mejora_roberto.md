@@ -133,6 +133,53 @@ Most likely: about -16 % / -17 %. To be refined with the round 1 results.
 The bound of section 2 explains why -20 % is hard (5.79 s vs a rough bound of 5.61 s), and the
 ranked strategies with predictions show the method, whatever their outcome.
 
+## 8. Proposal after the professor's clarification on the baseline (2026-12-08, for Victor to decide)
+**New information.** The professor said (reported by Roberto on 2026-12-08; date and channel not
+recorded) that the comparison is with our own measured baseline (trained15, N = 1000, seed 0:
+98.9 %, 7.235 s), so the success limit is **97.9 %**; his 99.3 % / 7.24 s is only an example.
+The M5x plan used 98.3 % as a precaution, because this was not known (Q10 had been decided as
+97.9 % by the team, not officially).
+
+**Effect on the results so far** (seed 0):
+
+| Agent | Success | Mean time | vs trained15 | >= 97.9 % (ours) | >= 98.3 % |
+|---|---|---|---|---|---|
+| M4 time028crash5 | 98.2 % | 6.645 s | -8.2 % | yes | no |
+| M5 chunk 2 | 98.6 % | 6.221 s | -14.0 % | yes | yes |
+| M5x time035crash625 snap5 | 98.0 % | 6.131 s | -15.3 % | yes | no |
+| M5x noise01 snap5 | 98.5 % | 6.090 s | -15.8 % | yes | yes |
+
+No result is wrong and no experiment is lost. Only one thing changes: time035crash625 would
+meet the rule (significantly faster than chunk 2, 98.0 % >= 97.9 %). It is not better than
+noise01, so the final agent stays noise01 snap5, but round 2 would follow the branch "both
+improve" instead of "only noise01 improves".
+
+**Proposed changes (Victor decides):**
+1. **Q10:** record the professor's answer (resolved: >= 97.9 %). Why: it is an official answer
+   now, not only a team decision.
+2. **Round 2 branch "both improve"**, already written in the tree before training:
+   - Victor, `time035noise01`: his time035crash625 snap5 (with its buffer, same reward) with
+     noise 0.3 -> 0.1. Why: it combines the two changes that worked; the buffer can be reused
+     (same reward), so no warm-up.
+   - Roberto, `noise01lr`: noise01 snap5 (with its buffer) with the learning rate
+     5e-5 -> 2.5e-5. Why: same as in the other branch; small expected gain (-0.03 to -0.10 s).
+   Why follow the tree and not a new plan: the tree was fixed before training; only the
+   threshold changes, and it changes because of outside information, not our results.
+3. **Selection on seed 1: keep >= 98.3 %.** Why: it was fixed before round 1, and it leaves a
+   margin: in the three agents evaluated on both seeds, seed 0 gives 0.5-0.7 points less
+   success (chunk 2 99.3 -> 98.6, noise01 99.0 -> 98.5, time035crash625 98.5 -> 98.0).
+4. **Adoption on seed 0: >= 97.9 % and significantly faster than noise01 snap5**
+   (6.090 +/- 0.041 s), the current final agent. Why: the tree compares with chunk 2 because it
+   was written before any agent was adopted; a round 2 agent must beat the current best.
+5. **Scripts:** in `M5x_train.m`, the two runs with their predictions (written before
+   training) and the learning-rate option; in `M5x_evaluate.m`, two thresholds (selection
+   98.3 %, adoption 97.9 %) and the reference per run (chunk 2 for round 1, noise01 snap5 for
+   round 2). Claude can draft them if Victor agrees.
+6. **Presentation:** show both readings; noise01 meets both.
+
+If Victor prefers to keep 98.3 %, round 2 stays on the branch "only noise01 improves"
+(Roberto: noise01 with half the learning rate; Victor: time pressure on noise01 snap5).
+
 ## Appendix: bound script (Python, run 2026-12-07)
 ```python
 # Rough lower bound of the mean time to goal (unicycle, |a| <= 0.5 m/s^2, |alpha| <= 1.28 rad/s^2).
