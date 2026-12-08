@@ -1178,3 +1178,26 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   baseline (`propuestas_mejora_roberto.md`, section 8); Victor decides.
 - Files affected: `results/M5/M5x_noise01_*` (5 snapshots, buffer, training log, seed 1 and
   seed 0 evaluations, figure), `PROJECT_LOG.md`.
+
+### 2026-12-08 - M5x round 2 decided (branch "both improve")
+- Type: decision
+- Author: Victor Gargallo with Claude
+- After round 1: noise01 snap5 adopted (Roberto's entry above: 98.5 %, 6.090 +/- 0.041 s,
+  -15.8 % vs trained15), the new final agent; time035crash625 snap5 not adopted under the
+  98.3 % rule (98.0 %, 6.131 s).
+- New information: the professor confirmed that the success limit is our own baseline minus
+  1 point (>= 97.9 %, OPEN_QUESTIONS Q10; reported by Roberto). Under it time035crash625 also
+  meets the round 1 rule, so round 2 follows the branch "both improve" of the tree fixed
+  before training (propuestas_mejora_roberto.md, section 8, adopted by Victor). The final
+  agent after round 1 does not change (noise01 is faster and meets both limits).
+- Round 2 (one change each, 5000 episodes, 5 snapshots):
+  - Victor, `time035noise01`: time035crash625 snap5 with its buffer, noise 0.3 -> 0.1.
+  - Roberto, `noise01lr`: noise01 snap5 with its buffer, learning rate 5e-5 -> 2.5e-5.
+  - Predictions and rule in the header of `scripts/M5x_train.m`: selection on seed 1 with
+    success >= 98.3 % (kept: seed 0 gave 0.5-0.7 points less success than seed 1 for all
+    three agents evaluated on both); adoption on seed 0 if significantly faster than noise01
+    snap5 and success >= 97.9 %. Results frozen on 2026-12-10 at midday.
+- Pros: the tree was fixed before training and only the limit changes, by outside
+  information. Cons: the change of limit comes after round 1 results; it is declared, with
+  both readings shown (98.3 % and 97.9 %).
+- Files affected: `scripts/M5x_train.m`, `scripts/M5x_evaluate.m`, `PROJECT_LOG.md`.

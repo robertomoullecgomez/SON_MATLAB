@@ -8,6 +8,8 @@
 % Run through the logger, from a fresh MATLAB session, laptop idle and plugged in:
 %   m5xRun = "time035crash625"; tw1_run_logged("M5x_train", "results/M5/M5x_time035crash625_train_log.txt")
 %   m5xRun = "noise01";         tw1_run_logged("M5x_train", "results/M5/M5x_noise01_train_log.txt")
+%   m5xRun = "time035noise01";  tw1_run_logged("M5x_train", "results/M5/M5x_time035noise01_train_log.txt")
+%   m5xRun = "noise01lr";       tw1_run_logged("M5x_train", "results/M5/M5x_noise01lr_train_log.txt")
 % Round 2 runs are added to the table below, with their prediction, before they are trained.
 %
 % Runs (each one change with respect to its starting agent):
@@ -16,6 +18,10 @@
 %       M5_agent_chunk2.mat (saved without buffer) with NumWarmStartSteps = 10000, as chunk 1.
 %   noise01 (round 1, Roberto): exploration noise StandardDeviation 0.3 -> 0.1, same reward;
 %       starts from M5_agent_chunk2_buffer.mat (buffer of 350 816 experiences).
+%   time035noise01 (round 2, Victor): time035crash625 snapshot 5 (M5x_time035crash625_buffer.mat,
+%       same reward, buffer kept) with exploration noise 0.3 -> 0.1 (the change that worked in noise01).
+%   noise01lr (round 2, Roberto): noise01 snapshot 5 (M5x_noise01_buffer.mat, buffer kept) with
+%       the actor and critic learning rates 5e-5 -> 2.5e-5.
 % Files (results/M5/): M5x_<run>_snap<b>.mat (b = 1..5, agent without buffer, cumulative
 % 15 000 + 1000 b episodes) and M5x_<run>_buffer.mat (agent with buffer, after block 5,
 % for round 2; committed only if < 100 MB). Writes only to results/M5/; no course file is
@@ -32,6 +38,20 @@
 % significantly faster than chunk 2 (CI of the difference, Q3) and has success >= 98.3 %.
 % Otherwise chunk 2 stays the final agent. The 15 000-episode agent (chunk 2) stays the
 % main result; any adopted agent is reported with its extra episodes and hours.
+%
+% Round 2 (decided 2026-12-08 after round 1: noise01 adopted, 98.5 %, 6.090 +/- 0.041 s on
+% seed 0; branch "both improve" of the tree, because the professor confirmed the 97.9 %
+% limit, OPEN_QUESTIONS Q10; PROJECT_LOG M5). Predictions (written before training,
+% 2026-12-08), selected snapshot vs noise01 snapshot 5 on seed 0:
+%   time035noise01: mean time -0.03 to -0.12 s (about 5.97-6.06 s, -16.2 % to -17.5 % vs
+%       trained15); success 97.5-98.5 % (time035crash625 had 98.0 %; lower noise did not
+%       cost success in noise01); about 35 % chance of adoption; wall-clock 6-9 h (Victor).
+%   noise01lr: mean time -0.03 to -0.10 s (about 5.99-6.06 s); success about 98.5 %; about
+%       40 % chance of adoption; wall-clock 2.5-3.5 h (Roberto).
+% Rule for round 2, fixed before training: selection on seed 1 as in round 1 (success
+% >= 98.3 %); adopted only if, on seed 0, significantly faster than noise01 snapshot 5 (the
+% current final agent; CI of the difference, Q3) and success >= 97.9 % (Q10). If both are
+% adopted, the faster on seed 0 is the final agent. Results frozen on 2026-12-10 at midday.
 
 P = tw1_setup("M5");    % paths, Simulink cache folder, results/M5/
 nBlocks = 5; blockEpisodes = 1000;
@@ -39,7 +59,7 @@ if ~exist("m5xRun", "var"), error("Set m5xRun first (see the header)."); end
 runName = string(m5xRun);
 
 %% Run table (one change per run; see the header)
-noise = []; warmStart = [];                  % [] = keep the starting agent's value
+noise = []; warmStart = []; lr = [];         % [] = keep the starting agent's value
 switch runName
     case "time035crash625"
         variant = "time035crash625";
@@ -51,6 +71,16 @@ switch runName
         src = fullfile(P.results, "M5_agent_chunk2_buffer.mat");   % same reward: keep buffer
         noise = 0.1;
         rngSeed = 12;
+    case "time035noise01"
+        variant = "time035crash625";
+        src = fullfile(P.results, "M5x_time035crash625_buffer.mat"); % same reward: keep buffer
+        noise = 0.1;
+        rngSeed = 21;
+    case "noise01lr"
+        variant = "time028crash5";
+        src = fullfile(P.results, "M5x_noise01_buffer.mat");        % same reward: keep buffer
+        lr = 2.5e-5;
+        rngSeed = 22;
     otherwise
         error("Unknown run %s (add it to the run table first).", runName);
 end
@@ -73,17 +103,21 @@ set_param("whrobot/visualization", "Commented", "on");
 %% Agent: the starting agent, with the run's one change
 S = load(src);
 agent = S.agent;
-startEpisodes = S.cumEpisodes;              % 15 000 for chunk 2
+startEpisodes = S.cumEpisodes;              % 15 000 for chunk 2, 20 000 for round 1 runs
 if ~isempty(noise),     agent.AgentOptions.NoiseOptions.StandardDeviation = noise; end
 if ~isempty(warmStart), agent.AgentOptions.NumWarmStartSteps = warmStart;          end
+if ~isempty(lr)                             % as the course sets them (M3_train.m): both
+    agent.AgentOptions.ActorOptimizerOptions.LearnRate  = lr;
+    agent.AgentOptions.CriticOptimizerOptions.LearnRate = lr;
+end
 
 % check, printed in the log: what the run starts from and the options really applied
 fprintf("Starting agent: %s (%d episodes)\n", src, startEpisodes);
 fprintf("Experience buffer at start: %d | NumWarmStartSteps = %d\n", ...
     agent.ExperienceBuffer.Length, agent.AgentOptions.NumWarmStartSteps);
-fprintf("MaxMiniBatchPerEpoch = %d | LearnRate = %g | noise StandardDeviation = %g\n", ...
+fprintf("MaxMiniBatchPerEpoch = %d | LearnRate actor %g, critic %g | noise StandardDeviation = %g\n", ...
     agent.AgentOptions.MaxMiniBatchPerEpoch, agent.AgentOptions.ActorOptimizerOptions.LearnRate, ...
-    agent.AgentOptions.NoiseOptions.StandardDeviation);
+    agent.AgentOptions.CriticOptimizerOptions.LearnRate, agent.AgentOptions.NoiseOptions.StandardDeviation);
 
 %% Training in blocks of 1000 episodes (as M5_train.m: stop by episode count; A + B)
 dt = 0.25;

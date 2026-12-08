@@ -15,15 +15,28 @@
 % (read from the seed 1 file), with the figure, and prints the adoption rule: significantly
 % faster than chunk 2 on seed 0 (95 % CI of the difference, Q3) and success >= 98.3 %.
 % TW1_evaluate unmodified, N = 1000, with the run's own reward first on the path (Q2).
+% Round 2 runs (time035noise01, noise01lr; decided 2026-12-08) are compared with noise01
+% snapshot 5, the final agent after round 1, and adopted with success >= 97.9 % on seed 0
+% (professor's confirmation, Q10); selection on seed 1 keeps >= 98.3 %. Round 1 runs keep
+% their rule (chunk 2, 98.3 %).
 % Writes only to results/M5/.
 
 P = tw1_setup("M5");    % paths, Simulink cache folder, results/M5/
 N = 1000;               % assignment: N = 1000 for anything reported
-minSucc = 98.3;         % professor's baseline 99.3 % minus 1 point (stricter than 97.9 %)
+minSucc = 98.3;         % selection on seed 1 (and adoption in round 1): 99.3 % minus 1 point
 if ~exist("m5xRun", "var") || ~exist("m5xSeed", "var"), error("Set m5xRun and m5xSeed first (see the header)."); end
 runName = string(m5xRun);
 seed    = double(m5xSeed);
 assert(ismember(seed, [0 1]), "m5xSeed must be 1 (selection) or 0 (report).");
+round2 = ismember(runName, ["time035noise01", "noise01lr"]);
+if round2
+    refName = "noise01 snap 5"; adoptSucc = 97.9;   % our baseline 98.9 % minus 1 (Q10)
+    prevHours = containers.Map(["time035noise01", "noise01lr"], {9.06, 2.60}); % round 1 run it starts from
+    prevText = sprintf("18.08 h of chunk 2 + %.2f h of round 1", prevHours(char(runName)));
+else
+    refName = "chunk 2"; adoptSucc = minSucc;
+    prevText = "18.08 h of chunk 2";
+end
 
 %% Which agents to evaluate
 if runName == "chunk2"
@@ -66,17 +79,26 @@ if seed == 1
         if bdIsLoaded("whrobot"), close_system("whrobot", 0); end
         return
     end
-    C = load(fullfile(P.results, "M5x_chunk2_seed1.mat"), "res");
-    ref = struct("succ", C.res.succ, "time", C.res.time, "ci", C.res.ci);
+    if round2
+        C = load(fullfile(P.results, "M5x_noise01_seed1.mat"), "res");
+        c = C.res([C.res.snap] == 5);
+    else
+        C = load(fullfile(P.results, "M5x_chunk2_seed1.mat"), "res");
+        c = C.res;
+    end
+    ref = struct("succ", c.succ, "time", c.time, "ci", c.ci);
+elseif round2
+    C = load(fullfile(P.results, "M5x_noise01_seed0.mat"), "res");
+    ref = struct("succ", C.res(1).succ, "time", C.res(1).time, "ci", C.res(1).ci);
 else
     C = load(fullfile(P.results, "M5_evaluate_chunk2.mat"), "R");
     ref = struct("succ", 100*C.R.Nsuccess/N, "time", C.R.MeanTime, "ci", C.R.CI95);
 end
-fprintf("\nChunk 2 on seed %d: success %.1f %%, mean time %.3f +/- %.3f s\n", seed, ref.succ, ref.time, ref.ci);
+fprintf("\n%s on seed %d: success %.1f %%, mean time %.3f +/- %.3f s\n", refName, seed, ref.succ, ref.time, ref.ci);
 for k = 1:numel(res)
     dTime = res(k).time - ref.time; ciTime = sqrt(res(k).ci^2 + ref.ci^2);
-    fprintf("  Snapshot %d vs chunk 2: %+.3f +/- %.3f s (significantly lower: %d) | success %+.1f points\n", ...
-        res(k).snap, dTime, ciTime, (dTime + ciTime) < 0, res(k).succ - ref.succ);
+    fprintf("  Snapshot %d vs %s: %+.3f +/- %.3f s (significantly lower: %d) | success %+.1f points\n", ...
+        res(k).snap, refName, dTime, ciTime, (dTime + ciTime) < 0, res(k).succ - ref.succ);
     res(k).dTime = dTime; res(k).ciTime = ciTime;
 end
 
@@ -95,16 +117,16 @@ end
 %% Seed 0: report and adoption rule
 if seed == 0
     r = res(1);
-    adopted = (r.dTime + r.ciTime) < 0 && r.succ >= minSucc;
-    fprintf("\nAdoption rule (significantly faster than chunk 2 and success >= %.1f %%): %d\n", minSucc, adopted);
+    adopted = (r.dTime + r.ciTime) < 0 && r.succ >= adoptSucc;
+    fprintf("\nAdoption rule (significantly faster than %s and success >= %.1f %%): %d\n", refName, adoptSucc, adopted);
     fprintf("Mean time vs trained15 (7.235 s): %+.1f %% (assignment: -10 %% good, -20 %% excellent)\n", ...
         100*(r.time - 7.235)/7.235);
-    fprintf("Training cost: %d episodes; this run %.2f h on top of the 18.08 h of chunk 2\n", r.cum, r.hours);
+    fprintf("Training cost: %d episodes; this run %.2f h on top of the %s\n", r.cum, r.hours, prevText);
     figEval = findall(0, "Type", "figure", "Name", "TW1 evaluation - " + "M5x " + runName + " snap " + r.snap + " (N=1000, seed 0)");
     if ~isempty(figEval)
         savefig(figEval(1), fullfile(P.results, "M5x_" + runName + "_seed0.fig"));
         exportgraphics(figEval(1), fullfile(P.results, "M5x_" + runName + "_seed0.png"), "Resolution", 200);
     end
-    save(fullfile(P.results, "M5x_" + runName + "_seed0.mat"), "res", "adopted", "N", "seed", "minSucc");
+    save(fullfile(P.results, "M5x_" + runName + "_seed0.mat"), "res", "adopted", "N", "seed", "minSucc", "adoptSucc", "refName");
 end
 if bdIsLoaded("whrobot"), close_system("whrobot", 0); end
