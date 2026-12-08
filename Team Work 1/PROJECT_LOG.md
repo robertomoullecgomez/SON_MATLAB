@@ -1108,3 +1108,40 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Verification: `checkcode` reports nothing for the three new files; files checked on disk
   byte by byte (CRLF).
 - Links: `propuestas_mejora_roberto.md`; OPEN_QUESTIONS Q2, Q3, Q10; entry of 2026-12-07.
+
+### 2026-12-08 - M5x round 1: time035crash625 trained and evaluated (not adopted)
+- Type: experiment
+- Author: Victor Gargallo with Claude
+- Training (`scripts/M5x_train.m`, run time035crash625): chunk 2 agent without buffer,
+  reward time -0.35 / crash -6.25, NumWarmStartSteps 10000; 5 blocks of 1000 episodes
+  (15 000 -> 20 000) on Victor's laptop (R2024b): 543.6 min = 9.06 h (9.2 episodes/min),
+  174 453 steps (34.9 per episode; per block 34.9, 35.1, 35.1, 33.6, 35.7). Start checked in
+  the log (rewardfun time035crash625, buffer 0, noise 0.3). Mean reward of the last 100
+  episodes per block: -7.77, -6.98, -8.51, -7.27, -10.45 (not comparable with earlier rewards:
+  other time and crash terms). Saved buffer: 174 453 experiences, 16 MB (committed).
+- Reference: chunk 2 on seed 1 was evaluated by both members at the same time (Roberto,
+  R2025b, committed in ace5b6e; Victor, R2024b): identical results (99.3 %, 6.196 +/- 0.044 s),
+  one more check that the evaluation does not depend on the machine. Victor's log is kept as
+  `M5x_chunk2_seed1_R2024b_log.txt`; his duplicate `.mat` was dropped (Roberto's is used).
+- Selection on seed 1 (N = 1000; vs chunk 2, 6.196 s):
+  snap1 98.7 %, 6.286 s (+0.091 +/- 0.062); snap2 99.0 %, 6.212 s (+0.017 +/- 0.063);
+  snap3 98.8 %, 6.144 s (-0.052 +/- 0.061); snap4 98.8 %, 6.144 s (-0.052 +/- 0.062);
+  snap5 98.5 %, 6.128 s (-0.067 +/- 0.062). Selected: snap5. Snap3 and snap4 give identical
+  numbers: checked in MATLAB that their actor parameters differ (isequal = 0), so it is a
+  coincidence of the 0.25 s grid, not a block without learning.
+- Report on seed 0 (N = 1000, reward time035crash625, Q2): success 98.0 %, crash 2.0 %,
+  timeout 0 %; mean time 6.131 +/- 0.042 s (-15.3 % vs trained15); vs chunk 2: time
+  -0.090 +/- 0.059 s (significantly lower), success -0.6 points.
+- Decision (rule fixed before training): **not adopted**, success 98.0 % < 98.3 %. It would
+  meet the assignment objective with our baseline (>= 97.9 %, Q10) but not with the
+  professor's (99.3 % - 1); the rule was not changed after seeing the result. Reported as a
+  finding: more time pressure gives a faster agent (-0.09 s) at the cost of more crashes
+  (+0.6 points), the expected speed/safety trade-off. Chunk 2 stays the final agent unless
+  noise01 (Roberto) is adopted.
+- Prediction check: gain -0.09 s vs -0.15 to -0.25 s predicted (below); more crashes, the
+  stated risk, happened; wall-clock 9.06 h vs 6-7 h (underestimated: 9.2 episodes/min, not
+  about 12, with the same steps per episode as M5; cause not known).
+- Round 2 depends on noise01 (tree in the entry above).
+- Files affected: `results/M5/M5x_time035crash625_*` (5 snapshots, buffer, training log,
+  seed 1 and seed 0 evaluations, figure), `results/M5/M5x_chunk2_seed1_R2024b_log.txt`,
+  `PROJECT_LOG.md`.

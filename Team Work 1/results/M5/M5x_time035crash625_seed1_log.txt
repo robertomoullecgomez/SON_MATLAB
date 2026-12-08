@@ -1,0 +1,92 @@
+=== M5x_evaluate | started 2026-12-08 09:41:32 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035crash625_snap1.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035crash625 snap 1 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035crash625 snap 1 (N=1000, seed 1)   (N = 1000, 720 s wall clock)
+--------------------------------------------------------
+  Success              987     98.7 %
+  Crash                 13      1.3 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.286 s   (95% CI +/- 0.044)
+  Median / std        6.250 s / 0.707 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.595 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 1 (16000 episodes): success 98.7 %, mean time 6.286 +/- 0.044 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035crash625_snap2.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035crash625 snap 2 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035crash625 snap 2 (N=1000, seed 1)   (N = 1000, 660 s wall clock)
+--------------------------------------------------------
+  Success              990     99.0 %
+  Crash                 10      1.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.212 s   (95% CI +/- 0.045)
+  Median / std        6.250 s / 0.726 s
+  Min / max            4.00 s / 9.00 s
+  Penalised mean      6.450 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 2 (17000 episodes): success 99.0 %, mean time 6.212 +/- 0.045 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035crash625_snap3.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035crash625 snap 3 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035crash625 snap 3 (N=1000, seed 1)   (N = 1000, 645 s wall clock)
+--------------------------------------------------------
+  Success              988     98.8 %
+  Crash                 12      1.2 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.144 s   (95% CI +/- 0.043)
+  Median / std        6.250 s / 0.687 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.430 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 3 (18000 episodes): success 98.8 %, mean time 6.144 +/- 0.043 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035crash625_snap4.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035crash625 snap 4 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035crash625 snap 4 (N=1000, seed 1)   (N = 1000, 648 s wall clock)
+--------------------------------------------------------
+  Success              988     98.8 %
+  Crash                 12      1.2 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.144 s   (95% CI +/- 0.043)
+  Median / std        6.250 s / 0.697 s
+  Min / max            4.00 s / 8.75 s
+  Penalised mean      6.430 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 4 (19000 episodes): success 98.8 %, mean time 6.144 +/- 0.043 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035crash625_snap5.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035crash625 snap 5 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035crash625 snap 5 (N=1000, seed 1)   (N = 1000, 656 s wall clock)
+--------------------------------------------------------
+  Success              985     98.5 %
+  Crash                 15      1.5 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.128 s   (95% CI +/- 0.044)
+  Median / std        6.250 s / 0.699 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.486 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 5 (20000 episodes): success 98.5 %, mean time 6.128 +/- 0.044 s
+
+Chunk 2 on seed 1: success 99.3 %, mean time 6.196 +/- 0.044 s
+  Snapshot 1 vs chunk 2: +0.091 +/- 0.062 s (significantly lower: 0) | success -0.6 points
+  Snapshot 2 vs chunk 2: +0.017 +/- 0.063 s (significantly lower: 0) | success -0.3 points
+  Snapshot 3 vs chunk 2: -0.052 +/- 0.061 s (significantly lower: 0) | success -0.5 points
+  Snapshot 4 vs chunk 2: -0.052 +/- 0.062 s (significantly lower: 0) | success -0.5 points
+  Snapshot 5 vs chunk 2: -0.067 +/- 0.062 s (significantly lower: 1) | success -0.8 points
+
+Selected snapshot (lowest mean time with success >= 98.3 % on seed 1): 5
+
+=== finished | wall clock 3339.5 s | status OK ===
