@@ -1,0 +1,18 @@
+=== M5x_train | started 2026-12-08 10:06:14 | MATLAB 25.2.0.2998904 (R2025b) ===
+Run: noise01 | reward: time028crash5 | rewardfun used: C:\Users\rober\SON_MATLAB\Team Work 1\rewards\time028crash5\rewardfun.m
+Starting agent: C:\Users\rober\SON_MATLAB\Team Work 1\results\M5\M5_agent_chunk2_buffer.mat (15000 episodes)
+Experience buffer at start: 350816 | NumWarmStartSteps = 10000
+MaxMiniBatchPerEpoch = 100 | LearnRate = 5e-05 | noise StandardDeviation = 0.1
+Block 1: 1000 episodes (cumulative 16000), 35.3 min so far, mean reward last 100 -0.61, buffer 377520 | saved M5x_noise01_snap1.mat
+Block 2: 1000 episodes (cumulative 17000), 65.8 min so far, mean reward last 100 -0.68, buffer 403864 | saved M5x_noise01_snap2.mat
+Block 3: 1000 episodes (cumulative 18000), 95.2 min so far, mean reward last 100 -0.46, buffer 430291 | saved M5x_noise01_snap3.mat
+Block 4: 1000 episodes (cumulative 19000), 125.5 min so far, mean reward last 100 -0.64, buffer 456508 | saved M5x_noise01_snap4.mat
+Block 5: 1000 episodes (cumulative 20000), 156.1 min so far, mean reward last 100 -0.52, buffer 482787 | saved M5x_noise01_snap5.mat
+
+=== Training: M5x noise01 ===
+  Episodes run                    5000 (cumulative 20000)
+  Agent steps run                 131971
+  Wall-clock time                 156.1 min (32.0 episodes/min)
+  Saved: M5x_noise01_buffer.mat, buffer 482787 experiences, 43 MB
+
+=== finished | wall clock 9409.1 s | status OK ===

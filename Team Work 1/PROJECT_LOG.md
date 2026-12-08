@@ -1145,3 +1145,36 @@ Rule of thumb: would the other team member need this to work correctly, or to un
 - Files affected: `results/M5/M5x_time035crash625_*` (5 snapshots, buffer, training log,
   seed 1 and seed 0 evaluations, figure), `results/M5/M5x_chunk2_seed1_R2024b_log.txt`,
   `PROJECT_LOG.md`.
+
+### 2026-12-08 - M5x round 1: noise01 trained and evaluated (adopted)
+- Type: experiment + decision
+- Author: Roberto Moullec with Claude
+- Training (`scripts/M5x_train.m`, run noise01): chunk 2 agent with its buffer (350 816), same
+  reward time028crash5, exploration noise 0.3 -> 0.1; 5 blocks of 1000 episodes (15 000 ->
+  20 000) on Roberto's laptop (R2025b): 156.1 min = 2.6 h (32.0 episodes/min), 131 971 steps
+  (26.4 per episode). Checked before training: R2025b loads the buffer file, and setting the
+  noise on the loaded agent really changes its exploration noise (std of the exploration
+  actions around the greedy action x 0.32; commit ace5b6e). Mean reward of the last 100
+  episodes per block: -0.61, -0.68, -0.46, -0.64, -0.52 (not comparable with chunk 2: less
+  exploration noise). Saved buffer: 482 787 experiences, 43 MB (committed).
+- Selection on seed 1 (N = 1000; vs chunk 2, 6.196 s): snap1 99.1 %, 6.173 s (-0.023 +/- 0.062);
+  snap2 99.2 %, 6.201 s (+0.005 +/- 0.062); snap3 99.1 %, 6.119 s (-0.076 +/- 0.061);
+  snap4 98.9 %, 6.071 s (-0.125 +/- 0.061); snap5 99.0 %, 6.066 s (-0.129 +/- 0.061).
+  Selected: snap5. Still improving at block 5.
+- Report on seed 0 (N = 1000, reward time028crash5): success 98.5 % (15 crashes, 0 timeouts),
+  mean time 6.090 +/- 0.041 s, penalised 6.449 s; vs chunk 2: -0.131 +/- 0.058 s
+  (significantly lower), success -0.1 points; **-15.8 % vs trained15**. The seed 0 gain equals
+  the seed 1 gain (-0.131 vs -0.129 s): no sign that the selection inflated it.
+- Decision (rule fixed before training, success >= 98.3 %): **adopted**. New final agent:
+  `results/M5/M5x_noise01_snap5.mat`, 20 000 episodes, 20.7 h in total (18.08 + 2.60).
+  Chunk 2 stays the result at equal budget with trained15 (15 000 episodes, -14.0 %).
+- Prediction check: -0.05 to -0.15 s predicted, -0.131 s measured (met); wall-clock 4-6 h
+  predicted, 2.6 h measured.
+- Limits (declared): no control run, so part of the gain may come from training longer (about
+  -0.07 s by the chunk trend). Both round 1 runs trained 5000 more episodes from chunk 2:
+  noise01 gained -0.131 s with the same success, time035crash625 -0.090 s with more crashes.
+- Round 2: per the tree of the plan entry ("only noise01 improves" under the rule fixed before
+  training). Roberto proposes an adjustment after a clarification from the professor about the
+  baseline (`propuestas_mejora_roberto.md`, section 8); Victor decides.
+- Files affected: `results/M5/M5x_noise01_*` (5 snapshots, buffer, training log, seed 1 and
+  seed 0 evaluations, figure), `PROJECT_LOG.md`.
