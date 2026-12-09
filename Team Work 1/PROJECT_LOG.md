@@ -1201,3 +1201,33 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   information. Cons: the change of limit comes after round 1 results; it is declared, with
   both readings shown (98.3 % and 97.9 %).
 - Files affected: `scripts/M5x_train.m`, `scripts/M5x_evaluate.m`, `PROJECT_LOG.md`.
+
+### 2026-12-10 - M5x round 2: noise01lr trained and evaluated (not adopted)
+- Type: experiment + decision
+- Author: Roberto Moullec with Claude
+- Training (`scripts/M5x_train.m`, run noise01lr): noise01 snap5 with its buffer (482 787),
+  same reward time028crash5 and noise 0.1, actor and critic learning rate 5e-5 -> 2.5e-5;
+  5 blocks of 1000 episodes (20 000 -> 25 000) on Roberto's laptop (R2025b): 155.1 min =
+  2.6 h (32.2 episodes/min), 129 518 steps (25.9 per episode). Block 2 took 36.7 min (the
+  others 29-30): a Windows update task ran in the background; no standby. Checked before
+  training (2026-12-08, nothing saved): with one learning update on the same minibatch, the
+  learning rate set on the loaded agent halves the parameter step exactly (actor 0.5001,
+  critic 0.5000). Mean reward of the last 100 episodes per block: -0.50, -0.52, -0.41, -0.41,
+  -0.57. Saved buffer: 612 305 experiences, 54 MB (committed).
+- Selection on seed 1 (N = 1000; vs noise01 snap5, 99.0 %, 6.066 s): snap1 99.2 %, 6.060 s
+  (-0.006 +/- 0.060); snap2 99.3 %, 6.058 s (-0.009 +/- 0.059); snap3 99.0 %, 6.032 s
+  (-0.034 +/- 0.059); snap4 99.3 %, 6.048 s (-0.018 +/- 0.060); snap5 99.2 %, 6.046 s
+  (-0.020 +/- 0.060). Selected: snap3. None significantly faster; the five are within 0.03 s.
+- Report on seed 0 (N = 1000, reward time028crash5): success 98.3 % (17 crashes, 0 timeouts),
+  mean time 6.056 +/- 0.041 s, penalised 6.463 s; vs noise01 snap5: -0.034 +/- 0.058 s (not
+  significant), success -0.2 points; -16.3 % vs trained15.
+- Decision (rule fixed before training: significantly faster than noise01 snap5 and success
+  >= 97.9 %): **not adopted**. noise01 snap5 stays the final agent (20 000 episodes, 20.7 h,
+  -15.8 %). Cost of this run: 2.6 h (the selected snapshot after 1.6 h).
+- Prediction check: -0.03 to -0.10 s predicted, -0.034 s measured (inside the range, at its
+  weak end, not significant); success about 98.5 % predicted, 98.3 % measured; about 40 %
+  chance of adoption predicted, not adopted; wall-clock 2.5-3.5 h predicted, 2.6 h measured.
+- Reading: halving the learning rate for 5000 more episodes gave no measurable gain; the flat
+  seed 1 results suggest that this agent gains little from more training at noise 0.1.
+- Files affected: `results/M5/M5x_noise01lr_*` (5 snapshots, buffer, training log, seed 1 and
+  seed 0 evaluations, figure), `PROJECT_LOG.md`.
