@@ -282,6 +282,8 @@ Tools: Claude (desktop app), Claude Opus 5.5. Sessions on 2026-11-23 (logged her
 - 2026-12-03, Victor Gargallo: Claude designed the reward variants time028 (time term -0.28) and crash10 (crash term -10), one change each, with the bounds of the terminal-step sign (Q2) in each `rewardfun.m` header and the predictions in the header of `scripts/M4_train.m`, written before training; wrote `scripts/M4_train.m` and `scripts/M4_evaluate.m` (comparison with `M2_agent_original` and trained15, objective check) and the task for Roberto in PROJECT_LOG.
 - 2026-12-04, Victor Gargallo: Claude read the time028 training and evaluation logs (80.0 %, 6.199 +/- 0.059 s: faster than trained15 by 1.04 s, success 18.9 points lower) and its learning curve (episodes 1000-3000 end in early crashes after about 14 steps), and proposed the variant time028crash10 with its prediction (bound argument: with time028 an early crash and the worst success can be almost equal).
 - 2026-12-04, Victor Gargallo: Claude drafted and wrote the PROJECT_LOG M4 entries (2026-12-03 and 2026-12-04) and these notes; Victor validated each text before it was written.
+- 2026-12-04, Victor Gargallo: Claude proposed time028crash5 (time -0.28, crash -5) as a hedge trained in parallel on Roberto's laptop, with its prediction written before training, and wrote the task for Roberto in PROJECT_LOG.
+- 2026-12-06, Victor Gargallo: Claude read the time028crash10 logs and learning curve (92.7 %, 9.231 s: cautious agent that drifts to longer episodes), built the M4 result table of the five variants and the reading "the agent always finds the cheapest failure the reward leaves"; time028crash5 became the M4 reward. Claude drafted the PROJECT_LOG entry; Victor validated it before it was written.
 
 Victor's rows continue from M4-06; stage summary when both are done.
 
@@ -306,3 +308,15 @@ Tools: Claude (desktop app), Claude Opus 5.5; one session also used a claude.ai 
 - Run long trainings in Roberto's own MATLAB, plugged in, with sleep set to Never (Roberto).
 - Evaluate crash10 although the training looked bad, to test the prediction (Roberto).
 - Report results to Victor through the repository, not by message (Roberto).
+
+## M5 - Final long training
+
+### Session notes (draft)
+- 2026-12-06, Victor Gargallo: Claude proposed the M5 plan (continue the M4 agent time028crash5 in chunks of 5000 episodes on Victor's laptop, only the end-of-chunk agent evaluated, NumWarmStartSteps = 10000 because the saved M4 agent had an empty buffer, buffer saved with the agent) and wrote `scripts/M5_train.m` and `scripts/M5_evaluate.m` with the predictions in the header; read chunk 1 (98.5 %, 6.359 s) and proposed chunk 2.
+- 2026-12-07, Victor Gargallo: Claude read chunk 2 (98.6 %, 6.221 +/- 0.042 s, -14.0 % vs trained15, 15 000 episodes, 18.08 h) and closed M5; updated OPEN_QUESTIONS (Q2 summary row, Q12 decided: lab VDI not used, Q13 with the M4-M5 speeds, next blocking points).
+- 2026-12-08, Victor Gargallo: after the team decided to aim at -20 %, Claude proposed an improvement plan; its first version reused the chunk 2 buffer with a changed reward, and Roberto's plan (empty buffer when the reward changes, select on seed 1 and report on seed 0) was adopted instead. Claude wrote `scripts/M5x_train.m` and `scripts/M5x_evaluate.m` (one change per run, snapshots every 1000 episodes, predictions and adoption rule in the header) and the reward `rewards/time035crash625/rewardfun.m` with its terminal-step bounds (Q2).
+- 2026-12-08, Victor Gargallo: Claude read round 1: time035crash625 (98.0 %, 6.131 s, -15.3 %; faster but not adopted under the 98.3 % rule, snapshots 3 and 4 checked to be different agents) and Roberto's noise01 (98.5 %, 6.090 s, -15.8 %; adopted); proposed round 2 (time035noise01 and noise01lr, one change each, predictions and rule written before training).
+- 2026-12-09/10, Victor Gargallo: Claude found in the Windows System log that a Windows Update restart at 03:08 had killed the first time035noise01 training (nothing saved) and gave the steps to relaunch it safely; read the training and both evaluations (98.4 %, 6.006 +/- 0.040 s, -0.084 +/- 0.057 s vs noise01 snap5, -17.0 % vs trained15: adopted, final agent); Claude drafted the PROJECT_LOG entries of 2026-12-06 to 2026-12-10, and Victor validated each before it was written.
+- AI errors noticed in these sessions (for the closing rows): the first improvement plan reused a buffer collected with another reward (corrected by Roberto's plan); Claude said the training progress would appear on screen, but `tw1_run_logged` shows it only at the end (progress is seen through the snapshot files); Claude referred to "the commands above" and Victor could not find them (since then the commands are repeated in full in the closing message).
+
+Victor's rows and Roberto's rows are written at the closing routine; stage summary when both are done.
