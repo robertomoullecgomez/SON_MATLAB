@@ -1269,3 +1269,29 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   stops here; -20 % (5.79 s) is not reached.
 - Files affected: `results/M5/M5x_time035noise01_*` (5 snapshots, buffer, training log,
   seed 1 and seed 0 evaluations, figure), `PROJECT_LOG.md`.
+
+## M6 - Presentation
+
+### 2026-12-10 - M6: presentation created (PowerPoint, 10 slides, about 8 min)
+- Type: decision + deliverable
+- Author: Victor Gargallo with Claude
+- Format (team decision): PowerPoint, in English (project rule: every deliverable in English),
+  about 8 minutes, half each: Victor slides 1-5 and 10, Roberto slides 6-9; timed speaker
+  notes on every slide. File: `presentation/TW1_presentation.pptx`.
+- Content (the four points the professor asks for): the result first (trained15 7.235 s,
+  98.9 % vs ours 6.006 s, 98.4 %); the strategy (milestones M0-M5x and the four rules); one
+  slide per stage (M0-M1, M2-M3, M4, M5 and M5x); the comparison with trained15 (gains and
+  costs, with the two `TW1_evaluate` figures); our code; lessons and AI use.
+- Own figures (closes Q9): native PowerPoint charts built from the saved N = 1000
+  `TW1_evaluate` results, without new simulations (M1 speed, M3 success rates, M5 mean-time
+  evolution with the -10 % and -20 % lines). Pros: much clearer than the `TW1_evaluate`
+  figure (overlapping pie labels, histogram bins off the 0.25 s grid). Cons: they are ours,
+  not the course tool's; every value was checked against its log.
+- Derived numbers (not printed by any log): ours vs trained15, mean time
+  -1.229 +/- 0.075 s and success -0.5 +/- 1.0 points, computed from the two seed-0 logs with
+  the Q3 method (normal CI of the difference; the same computation gives the +/-0.076 s of
+  the chunk 2 log). Penalised mean -1.10 s (7.486 -> 6.390 s).
+- Verification: the deck was opened in PowerPoint and exported slide by slide (no overflow
+  or overlap); all numbers checked against `results/` logs and this log.
+- Files affected: `presentation/TW1_presentation.pptx` (commit 3e2187a), `PROJECT_LOG.md`,
+  `OPEN_QUESTIONS.md`.

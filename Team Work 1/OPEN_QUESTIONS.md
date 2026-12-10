@@ -28,7 +28,7 @@ Questions that block or condition decisions. Update the status when something ch
 | Q12 | B | Is it worth training on the lab's remote virtual desktop (Terra VDI, announced on ATENEA) instead of Victor's laptop? | Team | decided | Not used: all trainings ran on the two laptops | - |
 | Q13 | A | Long trainings take 5-12 s per episode (end-of-episode learning, default agent options; speed varies 2.5x between runs): do we change the learning options, and why does the speed vary? | Team | decided | 5000 episodes; first M3 variant tests `MaxMiniBatchPerEpoch` = 30 and is adopted if not significantly worse; trainings split between both laptops | - |
 | Q14 | B | Which reward do later milestones train with: the course `rewardfun` (sign bug, faster agent in M2) or the sign-fixed one? | Team | decided | Original course `rewardfun` in M3; final reward decided in M4 | - |
-| Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | Use only the `TW1_evaluate` figure | - |
+| Q9 | C | May we present results with a clearer figure than the one produced by `TW1_evaluate`? | Team (ask professor) | decided | `TW1_evaluate` figures plus own PowerPoint charts from saved N = 1000 results (presentation) | - |
 
 ## Details
 
@@ -97,6 +97,7 @@ Questions that block or condition decisions. Update the status when something ch
 - **Question:** is it acceptable (or preferable) to add our own figure, built from the saved results without new simulations, for the report and presentation?
 - **Working assumption:** use only the `TW1_evaluate` figure (team decision, 2026-11-20).
 - **Answer:** Team decision (Roberto, 2026-11-20): not needed for now; use the tools the course provides. Maybe at the end, if time allows.
+- **Update (Victor, 2026-12-10):** for the presentation (M6) we add our own native PowerPoint charts, built from the saved N = 1000 `TW1_evaluate` results without new simulations, next to the `TW1_evaluate` figures (PROJECT_LOG, M6).
 
 ### Q10 (A) - Which baseline value defines the "1 point below" limit?
 - **Context:** one of the two ways to be "better" is *"a lower mean time to goal, with a success rate no more than 1 point below the baseline"*. Our measured baseline (N = 1000, seed 0) is 98.9 %; the professor's reference is 99.3 %. The limit is therefore 97.9 % (ours) or 98.3 % (professor's). The same question applies to the mean time used as the reference (7.235 s vs 7.24 s), although there the difference is negligible.
