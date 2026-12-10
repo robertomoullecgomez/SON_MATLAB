@@ -380,3 +380,30 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Sessions on 2026-12-06, 
 - Adopt Roberto's plan instead of Claude's first one (Victor, 2026-12-08).
 - Apply the professor's success limit (>= 97.9 %) to adoption in round 2, keeping >= 98.3 % for selection; branch "both improve" (Victor, 2026-12-08).
 - Relaunch time035noise01 by day with Windows Update paused; adopt it as the final agent (Victor, 2026-12-09/10).
+
+## M6 - Presentation
+
+### 2026-12-10 - Sessions of Victor Gargallo
+Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Session on 2026-12-10. Rows built at the closing routine (2026-12-10) from the session itself.
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M6-01 | STRUCT + TEXT + CODE-GEN | Proposed the outline (10 slides, about 8 min, half each), wrote the slide texts and timed speaker notes, and generated the deck with a pptxgenjs script kept outside the repository (own charts from the N = 1000 logs, the two `TW1_evaluate` figures); computed the differences vs trained15 not printed by any log (-1.229 +/- 0.075 s, -0.5 +/- 1.0 points) with the Q3 method; checked the rendered slides in PowerPoint | `presentation/TW1_presentation.pptx` (commit 3e2187a) | Victor recomputed sqrt(0.040^2 + 0.063^2) = 0.0746, i.e. +/- 0.075 s as on slides 2 and 8, and reviewed every slide before accepting the deck | Adopted as the team's presentation (Victor) | verified |
+| M6-02 | TEXT + OTHER: design | Applied Roberto's review (trained from scratch, lesson 2, round 2 run not adopted, total cost and same-budget comparison, scaling line, axis from 0, CI values, cropped histograms); after Victor saw the native charts break in Google Slides, redrew the three charts with shapes (decimal point, same values) | `presentation/TW1_presentation.pptx` (commits 77eb72b, 3e38283) | Victor checked the last upload in Google Drive: slides 4, 5 and 7 show the labels and decimal points; the review points were applied as Roberto proposed, except the decimal comma, accepted and then solved by the shape charts | Review applied; the team presents from Google Drive (Victor) | verified |
+| M6-03 | OTHER: explanations | Explained the slides Victor presents: the evaluation rules (N = 1000, same seed; 95 % CI of the difference), the course reward term by term (M2) and the three learning settings (M3) | Session only | Victor explained rule 4 in his own words and applied it: the success difference (-0.5 +/- 1.0 points) includes 0, so it can be chance; the time difference (-1.229 +/- 0.075 s) excludes 0 | Used to prepare the talk (Victor) | verified |
+| M6-04 | TEXT + TRANS | Drafted and wrote the PROJECT_LOG M6 entries (presentation; correction: charts redrawn with shapes) and the Q9 update | `PROJECT_LOG.md`, `OPEN_QUESTIONS.md` (commits b0b3247, d7cef7e) | Victor validated every text before it was written; Claude read each file back on disk | Adopted | verified |
+
+**AI errors / incidents (Victor's session)**
+- The first build of the deck did not open in PowerPoint (data labels on a combined bar and line chart). Detected by Claude when rendering it; fixed before delivery.
+- Claude did not foresee that native PowerPoint charts lose their labels in Google Slides, where the team presents. Detected by Victor; charts redrawn with shapes.
+- The first title of slide 2 ("same reliability") claimed more than the data show. Detected by Claude during the visual check; changed to "success not significantly lower".
+- Roberto's review found four content problems (wording suggesting we started from trained15, lesson 2 overstated, round 2 shown without the run not adopted, training cost of the final chain only). Detected by Roberto; all corrected.
+- Claude created an empty folder `C:\Temp_tw1` outside the project by mistake and could not delete it (blocked); Victor was told to remove it.
+
+**Team decisions (Victor)**
+- PowerPoint, in English, about 8 minutes, half each; timed speaker notes (Victor, 2026-12-10).
+- Own charts from the saved N = 1000 results (closes Q9) (Victor).
+- Apply Roberto's review; accept the decimal comma (later solved) (Victor).
+- Present from Google Drive; charts redrawn with shapes (Victor).
+
+Roberto's rows (review of the presentation) continue from M6-05; stage summary when both are done.
