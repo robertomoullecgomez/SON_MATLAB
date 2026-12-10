@@ -278,14 +278,7 @@ Tools: Claude (desktop app), Claude Opus 5.5. Sessions on 2026-11-23 (logged her
 
 ## M4 - Redesign the reward function
 
-### Session notes (draft)
-- 2026-12-03, Victor Gargallo: Claude designed the reward variants time028 (time term -0.28) and crash10 (crash term -10), one change each, with the bounds of the terminal-step sign (Q2) in each `rewardfun.m` header and the predictions in the header of `scripts/M4_train.m`, written before training; wrote `scripts/M4_train.m` and `scripts/M4_evaluate.m` (comparison with `M2_agent_original` and trained15, objective check) and the task for Roberto in PROJECT_LOG.
-- 2026-12-04, Victor Gargallo: Claude read the time028 training and evaluation logs (80.0 %, 6.199 +/- 0.059 s: faster than trained15 by 1.04 s, success 18.9 points lower) and its learning curve (episodes 1000-3000 end in early crashes after about 14 steps), and proposed the variant time028crash10 with its prediction (bound argument: with time028 an early crash and the worst success can be almost equal).
-- 2026-12-04, Victor Gargallo: Claude drafted and wrote the PROJECT_LOG M4 entries (2026-12-03 and 2026-12-04) and these notes; Victor validated each text before it was written.
-- 2026-12-04, Victor Gargallo: Claude proposed time028crash5 (time -0.28, crash -5) as a hedge trained in parallel on Roberto's laptop, with its prediction written before training, and wrote the task for Roberto in PROJECT_LOG.
-- 2026-12-06, Victor Gargallo: Claude read the time028crash10 logs and learning curve (92.7 %, 9.231 s: cautious agent that drifts to longer episodes), built the M4 result table of the five variants and the reading "the agent always finds the cheapest failure the reward leaves"; time028crash5 became the M4 reward. Claude drafted the PROJECT_LOG entry; Victor validated it before it was written.
-
-Victor's rows continue from M4-06; stage summary when both are done.
+**Stage summary (closed 2026-12-10):** AI contributions in M4: the design of the reward variants, one change each, with the terminal-step sign bounds in every `rewardfun.m` header (Q2), and the scripts `M4_train.m` and `M4_evaluate.m` (Victor); the predictions, committed before each training; the reading of each result (early crashes with time028, wandering with crash10, excessive caution with time028crash10) and the M4 table with the lesson "the agent always finds the cheapest failure the reward leaves" (Victor, Roberto); the hedge time028crash5 on Roberto's laptop, the only variant that met the objective (98.2 %, -0.59 s vs trained15), which became the M4 reward; the machine check showing that the evaluation does not depend on the laptop (Roberto); the guidance during the MATLAB hangs on Roberto's laptop; the PROJECT_LOG texts. Rows verified by the member who worked with Claude; M4-01 and M4-06 partially verified. Claude's predictions failed for time028, crash10 and time028crash10; for time028crash5 the time held and the success was better than predicted.
 
 ### 2026-12-03 to 2026-12-05 - Sessions of Roberto Moullec
 Tools: Claude (desktop app), Claude Opus 5.5; one session also used a claude.ai chat (Claude Opus 5.5). Sessions on 2026-12-03, 2026-12-04 and 2026-12-05.
@@ -308,6 +301,27 @@ Tools: Claude (desktop app), Claude Opus 5.5; one session also used a claude.ai 
 - Run long trainings in Roberto's own MATLAB, plugged in, with sleep set to Never (Roberto).
 - Evaluate crash10 although the training looked bad, to test the prediction (Roberto).
 - Report results to Victor through the repository, not by message (Roberto).
+
+### 2026-12-03 to 2026-12-06 - Sessions of Victor Gargallo
+Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Sessions on 2026-12-03, 2026-12-04 and 2026-12-06. Rows built at the closing routine (2026-12-10) from the session notes.
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M4-06 | STRUCT + CODE-GEN | Designed the reward variants time028 (time term -0.14 -> -0.28) and crash10 (crash term -2 -> -10), one change each, with the bounds of the terminal-step sign (Q2) in each `rewardfun.m` header; wrote `scripts/M4_train.m` and `scripts/M4_evaluate.m` (comparison with `M2_agent_original` and trained15, objective check) and the task for Roberto | `rewards/time028/`, `rewards/crash10/`, the two scripts; PROJECT_LOG M4 (2026-12-03) | Victor read the header of `rewards/time028/rewardfun.m` and explained that the goal step is always positive because the goal term (+5) outweighs the worst path terms of one step; the exact bound (+4.68) and the crash side were completed by Claude and are now understood. In `M4_evaluate.m` he identified the objective (mean time lower than trained15 and success >= 97.9 %); "significantly" (95 % CI of the difference) was added by Claude | Adopted as the M4 variants and scripts | partially verified (bound and "significantly" completed by Claude) |
+| M4-07 | STRUCT + TEXT | Wrote the predictions of time028, time028crash10 and time028crash5 in the header of `M4_train.m` | `scripts/M4_train.m` (header) | Checked by Victor with `git log`: each prediction was committed before its training (2d5dca1, 2026-12-03 13:54, before time028 at 23:24; 8816a5a, 2026-12-04 07:58, before time028crash10 on 2026-12-05 00:30; 34de42d, 2026-12-04 13:59, before time028crash5 on 2026-12-05 12:09) | Accepted by Victor as the team's predictions | verified |
+| M4-08 | OTHER: analysis | Read the time028 logs (80.0 %, 6.199 +/- 0.059 s) and its learning curve (episodes 1000-3000 end after about 14 steps, 3.5 s: early crashes) and proposed time028crash10 (time -0.28, crash -10), one change with respect to time028 | PROJECT_LOG M4 (2026-12-04) | Victor checked `M4_evaluate_time028_log.txt`: 80.0 %, 6.199 s, fastest success 4.00 s; he explained that episodes of about 3.5 s, shorter than any success and far from the 30 s timeout, can only be early crashes | time028 not adopted; time028crash10 trained next (Victor) | verified |
+| M4-09 | STRUCT | Proposed time028crash5 (time -0.28, crash -5) as a hedge trained in parallel on Roberto's laptop, with its prediction, and wrote the task for Roberto | `rewards/time028crash5/`; PROJECT_LOG M4 (2026-12-04) | Victor checked the first line of `M4_train_time028crash5_log.txt`: MATLAB R2025b, i.e. Roberto's laptop, as decided | Hedge on Roberto's laptop (Victor) | verified |
+| M4-10 | OTHER: analysis | Read the time028crash10 logs and learning curve (92.7 %, 9.231 s: a cautious agent that drifts to longer episodes), built the M4 table of the five variants and the reading "the agent always finds the cheapest failure the reward leaves" | PROJECT_LOG M4 (2026-12-06) | Victor compared two rows of the table with their logs (time028crash10 92.7 %, 9.231 s; time028crash5 98.2 %, 6.645 s): as reported; he agrees with the reading | time028crash5 is the M4 reward (Victor) | verified |
+| M4-11 | TEXT + TRANS | Drafted and wrote the PROJECT_LOG M4 entries of Victor's sessions (2026-12-03, 2026-12-04 x2, 2026-12-06) and the session notes | `PROJECT_LOG.md`, `AI_use_log.md` | Victor validated every text before it was written; Claude read each file back on disk | Adopted | verified |
+
+**AI errors / incidents (Victor's sessions)**
+- Claude's predictions failed for time028 (success >= 97 % predicted, 80.0 %; mean time 6.5-7.0 s predicted, 6.199 s) and time028crash10 (success >= 97 % and 6.2-7.0 s predicted; 92.7 % and 9.231 s). For time028crash5 the mean time held (6.2-6.8 s predicted, 6.645 s) and the success was higher than predicted (90-97 %, 98.2 %). Detected by the evaluations.
+
+**Team decisions (Victor)**
+- Two variants in parallel, one per laptop (Victor, 2026-12-03).
+- time028 not adopted; train time028crash10 next without waiting for crash10 (Victor, 2026-12-04).
+- Train the hedge time028crash5 on Roberto's laptop (Victor, 2026-12-04).
+- time028crash5 is the M4 reward; close M4 without another round of variants (Victor, 2026-12-06).
 
 ## M5 - Final long training
 
