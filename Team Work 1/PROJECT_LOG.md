@@ -1295,3 +1295,18 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   or overlap); all numbers checked against `results/` logs and this log.
 - Files affected: `presentation/TW1_presentation.pptx` (commit 3e2187a), `PROJECT_LOG.md`,
   `OPEN_QUESTIONS.md`.
+
+### 2026-12-10 - M6: charts redrawn with shapes for Google Slides (correction)
+- Type: correction
+- Author: Victor Gargallo with Claude
+- Corrects the M6 entry above ("native PowerPoint charts"). The team presents from Google
+  Drive (Google Slides). There the three native PowerPoint charts (slides 4, 5 and 7) lost
+  their category labels (shown as 1-4), as seen by Victor in the uploaded file.
+- Change: the three charts are now drawn with shapes and text boxes (bars, gridlines, the
+  dashed -10 % / -20 % lines and a manual legend), which Google Slides shows as PowerPoint
+  does. Numbers are written with a decimal point, so the decimal comma that PowerPoint took
+  from the Spanish regional setting is gone too. Same values as before; Q9 unchanged (still
+  our own charts from the saved N = 1000 results).
+- Verification: deck opened in PowerPoint, slides 4, 5 and 7 exported and checked; no native
+  chart left in the file. The view in Google Slides is checked by Victor after the upload.
+- Files affected: `presentation/TW1_presentation.pptx`, `PROJECT_LOG.md`.
