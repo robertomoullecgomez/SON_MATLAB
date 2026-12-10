@@ -1231,3 +1231,39 @@ Rule of thumb: would the other team member need this to work correctly, or to un
   seed 1 results suggest that this agent gains little from more training at noise 0.1.
 - Files affected: `results/M5/M5x_noise01lr_*` (5 snapshots, buffer, training log, seed 1 and
   seed 0 evaluations, figure), `PROJECT_LOG.md`.
+
+### 2026-12-10 - M5x round 2: time035noise01 trained and evaluated (adopted)
+- Type: experiment + decision + incident
+- Author: Victor Gargallo with Claude
+- Incident: the first launch (evening of 2026-12-08, Victor's laptop) was lost: Windows Update
+  restarted the laptop at 03:08-03:14 on 2026-12-09 (System event 1074, TrustedInstaller,
+  "planned operating-system update"); no snapshot or log had been saved. Relaunched on
+  2026-12-09 at 16:57 after pausing Windows Update and setting sleep to "never" when plugged
+  in. At relaunch Simulink offered to restore an autosave copy of `whrobot.slx` left by the
+  restart; not restored (the course file is unchanged, `*.autosave` is git-ignored).
+- Training (`scripts/M5x_train.m`, run time035noise01): time035crash625 snap5 with its buffer
+  (174 453), same reward time035crash625, noise 0.3 -> 0.1; 5 blocks of 1000 episodes
+  (20 000 -> 25 000) on Victor's laptop (R2024b): 447.2 min = 7.45 h (11.2 episodes/min),
+  129 996 steps (26.0 per episode). Mean reward of the last 100 episodes per block: -2.54,
+  -2.44, -2.13, -2.46, -2.46. Saved buffer: 304 449 experiences, 27 MB (committed).
+- Selection on seed 1 (N = 1000; vs noise01 snap5, 99.0 %, 6.066 s): snap1 99.0 %, 6.102 s
+  (+0.036 +/- 0.060); snap2 99.0 %, 6.041 s (-0.026 +/- 0.059); snap3 98.9 %, 6.068 s
+  (+0.002 +/- 0.060); snap4 99.2 %, 6.016 s (-0.051 +/- 0.059); snap5 98.8 %, 5.995 s
+  (-0.071 +/- 0.059, significant). Selected: snap5.
+- Report on seed 0 (N = 1000, reward time035crash625): success 98.4 % (16 crashes,
+  0 timeouts), mean time 6.006 +/- 0.040 s, penalised 6.390 s; vs noise01 snap5:
+  -0.084 +/- 0.057 s (significant), success -0.1 points; -17.0 % vs trained15.
+- Decision (rule fixed before training: significantly faster than noise01 snap5 and success
+  >= 97.9 %): **adopted**. noise01lr was not adopted, so time035noise01 snap5 is the
+  **final agent**: `results/M5/M5x_time035noise01_snap5.mat` (25 000 episodes; training
+  chain chunk 2 18.08 h + time035crash625 9.06 h + this run 7.45 h = 34.6 h, without the
+  lost launch).
+- Prediction check: -0.03 to -0.12 s predicted, -0.084 s measured; success 97.5-98.5 %
+  predicted, 98.4 % measured; about 35 % chance of adoption predicted, adopted; wall-clock
+  6-9 h predicted, 7.45 h measured.
+- Reading: the faster reward (time035crash625) gave the speed and lowering the exploration
+  noise recovered the success rate (98.0 % -> 98.4 %), so the two round 1 changes add up.
+  The seed 1 time still falls at snap5, but results are frozen on 2026-12-10, so training
+  stops here; -20 % (5.79 s) is not reached.
+- Files affected: `results/M5/M5x_time035noise01_*` (5 snapshots, buffer, training log,
+  seed 1 and seed 0 evaluations, figure), `PROJECT_LOG.md`.

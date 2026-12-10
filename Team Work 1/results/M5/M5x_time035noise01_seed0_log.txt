@@ -1,0 +1,26 @@
+=== M5x_evaluate | started 2026-12-10 07:59:30 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap5.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 5 (N=1000, seed 0)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 5 (N=1000, seed 0)   (N = 1000, 373 s wall clock)
+--------------------------------------------------------
+  Success              984     98.4 %
+  Crash                 16      1.6 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.006 s   (95% CI +/- 0.040)
+  Median / std        6.000 s / 0.639 s
+  Min / max            3.75 s / 8.00 s
+  Penalised mean      6.390 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 5 (25000 episodes): success 98.4 %, mean time 6.006 +/- 0.040 s
+
+noise01 snap 5 on seed 0: success 98.5 %, mean time 6.090 +/- 0.041 s
+  Snapshot 5 vs noise01 snap 5: -0.084 +/- 0.057 s (significantly lower: 1) | success -0.1 points
+
+Adoption rule (significantly faster than noise01 snap 5 and success >= 97.9 %): 1
+Mean time vs trained15 (7.235 s): -17.0 % (assignment: -10 % good, -20 % excellent)
+Training cost: 25000 episodes; this run 7.45 h on top of the 18.08 h of chunk 2 + 9.06 h of round 1
+
+=== finished | wall clock 378.1 s | status OK ===

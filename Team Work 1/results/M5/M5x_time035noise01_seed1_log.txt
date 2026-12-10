@@ -1,0 +1,92 @@
+=== M5x_evaluate | started 2026-12-10 07:25:51 | MATLAB 24.2.0.2712019 (R2024b) ===
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap1.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 1 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 1 (N=1000, seed 1)   (N = 1000, 386 s wall clock)
+--------------------------------------------------------
+  Success              990     99.0 %
+  Crash                 10      1.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.102 s   (95% CI +/- 0.042)
+  Median / std        6.250 s / 0.681 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.341 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 1 (21000 episodes): success 99.0 %, mean time 6.102 +/- 0.042 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap2.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 2 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 2 (N=1000, seed 1)   (N = 1000, 355 s wall clock)
+--------------------------------------------------------
+  Success              990     99.0 %
+  Crash                 10      1.0 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.041 s   (95% CI +/- 0.041)
+  Median / std        6.000 s / 0.664 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.280 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 2 (22000 episodes): success 99.0 %, mean time 6.041 +/- 0.041 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap3.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 3 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 3 (N=1000, seed 1)   (N = 1000, 362 s wall clock)
+--------------------------------------------------------
+  Success              989     98.9 %
+  Crash                 11      1.1 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.068 s   (95% CI +/- 0.043)
+  Median / std        6.000 s / 0.685 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.332 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 3 (23000 episodes): success 98.9 %, mean time 6.068 +/- 0.043 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap4.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 4 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 4 (N=1000, seed 1)   (N = 1000, 352 s wall clock)
+--------------------------------------------------------
+  Success              992     99.2 %
+  Crash                  8      0.8 %
+  Timeout                0      0.0 %
+  Mean time to goal   6.016 s   (95% CI +/- 0.042)
+  Median / std        6.000 s / 0.668 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.208 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 4 (24000 episodes): success 99.2 %, mean time 6.016 +/- 0.042 s
+
+=== C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\results\M5\M5x_time035noise01_snap5.mat | rewardfun used: C:\Users\Víctor\Desktop\SON\TW_1\SON_MATLAB\Team Work 1\rewards\time035crash625\rewardfun.m ===
+
+Evaluating "M5x time035noise01 snap 5 (N=1000, seed 1)" over 1000 simulations...
+--------------------------------------------------------
+ M5x time035noise01 snap 5 (N=1000, seed 1)   (N = 1000, 347 s wall clock)
+--------------------------------------------------------
+  Success              988     98.8 %
+  Crash                 12      1.2 %
+  Timeout                0      0.0 %
+  Mean time to goal   5.995 s   (95% CI +/- 0.041)
+  Median / std        6.000 s / 0.660 s
+  Min / max            4.00 s / 8.50 s
+  Penalised mean      6.284 s   (failures counted as 30 s)
+--------------------------------------------------------
+  Snapshot 5 (25000 episodes): success 98.8 %, mean time 5.995 +/- 0.041 s
+
+noise01 snap 5 on seed 1: success 99.0 %, mean time 6.066 +/- 0.042 s
+  Snapshot 1 vs noise01 snap 5: +0.036 +/- 0.060 s (significantly lower: 0) | success +0.0 points
+  Snapshot 2 vs noise01 snap 5: -0.026 +/- 0.059 s (significantly lower: 0) | success +0.0 points
+  Snapshot 3 vs noise01 snap 5: +0.002 +/- 0.060 s (significantly lower: 0) | success -0.1 points
+  Snapshot 4 vs noise01 snap 5: -0.051 +/- 0.059 s (significantly lower: 0) | success +0.2 points
+  Snapshot 5 vs noise01 snap 5: -0.071 +/- 0.059 s (significantly lower: 1) | success -0.2 points
+
+Selected snapshot (lowest mean time with success >= 98.3 % on seed 1): 5
+
+=== finished | wall clock 1809.2 s | status OK ===
