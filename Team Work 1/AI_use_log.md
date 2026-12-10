@@ -383,6 +383,8 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Sessions on 2026-12-06, 
 
 ## M6 - Presentation
 
+**Stage summary (closed 2026-12-10):** AI contributions in M6: the outline, slide texts, timed speaker notes and the generation of the deck with own charts from the N = 1000 logs, and the derived differences vs trained15 (-1.229 +/- 0.075 s; -0.5 +/- 1.0 points) (Victor); the review of the deck against the logs (Roberto); the changes from that review and the charts redrawn with shapes for Google Slides (Victor); the explanations used to prepare the talk; the PROJECT_LOG and Q9 texts. M6-01 to M6-04 verified by Victor; M6-05 partially verified. AI errors: a first build that PowerPoint could not open, charts that broke in Google Slides, a slide title that overstated the result.
+
 ### 2026-12-10 - Sessions of Victor Gargallo
 Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Session on 2026-12-10. Rows built at the closing routine (2026-12-10) from the session itself.
 
@@ -406,4 +408,8 @@ Tools: Claude (desktop app, Code tab), Claude Opus 5.5. Session on 2026-12-10. R
 - Apply Roberto's review; accept the decimal comma (later solved) (Victor).
 - Present from Google Drive; charts redrawn with shapes (Victor).
 
-Roberto's rows (review of the presentation) continue from M6-05; stage summary when both are done.
+### 2026-12-10 - Session of Roberto Moullec (row added by Victor at the closing routine)
+
+| ID | Annex 2 scope | What the AI did | Output | Human verification | Decision | Status |
+|---|---|---|---|---|---|---|
+| M6-05 | OTHER: analysis + TEXT | Reviewed the first version of the deck (commit 3e2187a): checked every number against the logs and proposed four content changes (trained from scratch, lesson 2, round 2 run not adopted, total cost) and five minor ones | `presentation/review_roberto.md` (commit 2326188) | Victor checked that each point was applied in commit 77eb72b (see M6-02); Roberto's own check of the review was not recorded before the submission deadline | Applied by Victor, except the decimal comma (accepted, then solved by the shape charts) | partially verified (Roberto's check not recorded) |
